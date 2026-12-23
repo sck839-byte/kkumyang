@@ -193,6 +193,11 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 #gate input{width:100%;height:50px;font-size:16px;padding:0 14px;border:1px solid var(--bar);border-radius:8px;background:none}
 #gate button{min-height:44px;padding:0 12px;color:var(--soft)}#gate button.go{width:100%;height:50px;border-radius:8px;background:var(--act);color:var(--onact);font-weight:600}#gate button:disabled{opacity:.55}#gate #gmsg{color:var(--red)}
 #iot{width:100%;height:110px;min-height:0;border:1px solid var(--bar);border-radius:8px;padding:8px;margin:8px 0;font-size:16px}#iof{width:100%;margin:8px 0}
+#usl p{margin:10px 0 4px}#usl a{color:var(--act)}.fam>div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;border-bottom:1px solid var(--line)}.fam span{overflow-wrap:anywhere}.fam small{display:block;font-size:13px;color:var(--soft)}
+.fam button,#cdf button{flex:none;height:40px;padding:0 12px;border:1px solid var(--bar);border-radius:8px}.fam [data-sure]{color:#fff;background:#b93a22;border-color:#b93a22}
+#cdf{display:flex;align-items:center;gap:8px;margin-top:12px}#cdf label{flex:none;margin:0}#cdf input{flex:1;width:0;height:44px;margin:0;padding:0 10px;font-size:16px;border:1px solid var(--bar);border-radius:8px;background:none}
+#mnm{width:170px;height:42px;padding:0 10px;font-size:16px;border:1px solid var(--bar);border-radius:8px;background:none}
+.pl p[role]{cursor:pointer}#scl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}#scl input{height:44px;width:100%;margin:0;padding:0 10px;font-size:16px;border:1px solid var(--bar);border-radius:8px;background:none}#scl [type=text]{grid-column:span 2}
 #apps3 a{display:inline-flex;align-items:center;height:40px;padding:0 10px;color:var(--act);font-weight:600;text-decoration:none}.one #apps3{display:none}
 #newapk{display:block;width:100%;padding:10px;text-align:center;font-weight:600;color:var(--onact);background:var(--act);border-radius:8px}
 @media(max-width:680px){#apps3{display:none}}
@@ -237,14 +242,17 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <form id="gf" hidden><p>다이어리와 성경읽기, 기도하기를 함께 써요. 적은 글은 내 계정에 저장돼요.</p>
 <input id="gem" type="email" autocomplete="username" inputmode="email" placeholder="이메일" aria-label="이메일" required><input id="gpw" type="password" autocomplete="current-password" aria-label="비밀번호" required>
 <button id="gin" class="go">로그인</button><button type="button" id="gsw"></button><button type="button" id="gfg">비밀번호를 잊었어요</button></form>
-<form id="gj" hidden><h3 id="gjt" style="margin:0"></h3><p id="gjp"></p><input id="gcode" autocomplete="off" autocapitalize="off" aria-labelledby="gjt" maxlength="60" required><button id="gjb" class="go">시작하기</button><button type="button" id="gjo">다른 이메일로 로그인</button></form>
+<form id="gj" hidden><h3 id="gjt" style="margin:0"></h3><p id="gjp"></p><input id="gname" autocomplete="name" placeholder="이름" aria-label="이름" maxlength="20" required><input id="gcode" placeholder="가족 코드" autocomplete="off" autocapitalize="off" aria-labelledby="gjt" maxlength="60" required><button id="gjb" class="go">시작하기</button><button type="button" id="gjo">다른 이메일로 로그인</button></form>
 <p id="gmsg" role="alert" hidden></p></div></div>
+<dialog id="scd" aria-labelledby="sct"><form id="scf"><h3 id="sct">PLAN 나누기</h3><p class="sum">세 묶음의 이름과 시간을 내 생활에 맞게 정하세요. 나에게만 적용되고, 적어 둔 플랜은 그 줄에 그대로 있어요.</p><div id="scl"></div><p id="sce" role="alert" style="color:var(--red)" hidden></p>
+<div class="act"><button type="button" id="scx" style="margin-left:auto">취소</button><button style="background:var(--act);color:var(--onact)">저장</button></div></form></dialog>
+<dialog id="usd" aria-labelledby="ust"><h3 id="ust">가족 관리</h3><div id="usl"></div><div class="act"><button type="button" id="usx" style="margin-left:auto">닫기</button></div></dialog>
 <dialog id="iod" aria-labelledby="iot0"><form id="iofm"><h3 id="iot0">기록 가져오기</h3><p class="sum">받은 기록 파일을 고르거나, 파일 속 글을 아래에 붙여 넣으세요. 앱에 같은 칸이 이미 있으면 가져온 글로 바뀝니다.</p>
 <input type="file" id="iof" accept=".json,.txt,application/json,text/plain" aria-label="기록 파일"><textarea id="iot" aria-label="기록 붙여 넣기" placeholder="여기에 붙여 넣기"></textarea><p id="ioe" role="alert" style="color:var(--red)" hidden></p>
 <div class="act"><button type="button" id="ioc" style="margin-left:auto">취소</button><button id="iok" style="background:var(--act);color:var(--onact)">가져오기</button></div></form></dialog>
 <script src="./config.js"></script>
-<script>window.KK_V=29967003;window.KK_PAGE="diary"</script>
-<script src="./app.1e744ebc36.js"></script>
+<script>window.KK_V=29967024;window.KK_PAGE="diary"</script>
+<script src="./app.a158791ce7.js"></script>
 <script>
 {
 const KK=window.KK;
@@ -330,7 +338,7 @@ function listen(force){
   off=db.collection('data/users/'+uid).where('w','in',ws).onSnapshot(s=>{
     for(const d of s.docs){let v=d.data();if(fly[d.id])v=merge(v,fly[d.id]);if(Q[d.id])v=merge(v,Q[d.id]);D[d.id]=v;if(!s.metadata.fromCache)exists[d.id]=true}
     if(!s.metadata.fromCache&&!ready){ready=true;tries=0;clearTimeout(timer);$('book').inert=false;const wait=Object.keys(Q).length;status(wait?'저장 중':'저장됨');say('');if(wait)flush()}
-    paint();if(!s.metadata.fromCache){seed();pour();ringSync()}
+    paint();if(!s.metadata.fromCache){seed();pour();ringSync();hint()}
   },()=>{clearTimeout(timer);ready=false;$('book').inert=true;status('연결 끊김');say('다이어리 연결이 끊어져 다시 연결하고 있어요. 적은 내용은 연결되면 저장됩니다.');clearTimeout(again);again=setTimeout(()=>listen(true),Math.min(30000,1500*2**tries++))});
 }
 
@@ -366,7 +374,7 @@ function routine(id){
 // PLAN은 세 묶음, 묶음마다 제목 1줄과 플랜 7줄. 묶음의 이름과 시간은 루틴의 '일' 구간에서 가져온다
 const SEC=[{n:'오전업무',s:30,e:54},{n:'오후업무',s:63,e:87},{n:'저녁업무',s:96,e:120}];
 function sects(id){
-  const w=routine(id).filter(x=>x.k===0),a=w.length>=3?w.slice(0,3):SEC;
+  const own=doc('s-app').sc,w=routine(id).filter(x=>x.k===0),a=own?.[2]?[0,1,2].map(i=>({n:T(own[i].n),s:+own[i].s,e:+own[i].e})):w.length>=3?w.slice(0,3):SEC;
   return a.map((x,i)=>({...x,a:i?x.s:0,z:i<2?a[i+1].s:144}));      // a~z: 묶음이 맡는 시간. 업무 앞뒤 시간도 빈틈없이 나눈다
 }
 // 문서의 q가 플랜 21칸. 예전에 시간 줄(p)에 적은 플랜은 그 시각이 속한 묶음으로 옮겨 보여준다
@@ -428,7 +436,7 @@ function weekly(){
 ${Array.from({length:12},(_,h)=>line('w',h,'주간계획 '+(h+1))).join('')}
 <div class="see"><label for="memo">메모</label><textarea id="memo" maxlength="5000"></textarea></div>
 <div class="days">${[...W].map((x,i)=>`<button data-go="${key(add(week,i))}"><span>${x}</span><span class="meter"><i id="g${i}"></i></span><span id="gt${i}"></span></button>`).join('')}</div>
-<div class="apps"><p>성경읽기와 기도</p><label>성경읽기 시작일<input type="date" id="bst"></label><label>하루 분량<select id="bpc"><option value="1">1줄 (6개월에 1독)</option><option value="2">2줄 (3개월에 1독)</option><option value="6">6줄 (1개월에 1독)</option></select></label><label${KK.native?'':' hidden'}>기도 플랜을 휴대폰 알림으로 받기<input type="checkbox" id="alm"></label><button data-rep="1">매일 하는 일 정하기</button> <button id="redit">생활 루틴 바꾸기</button><p style="margin-top:12px">내 계정 <span style="font-weight:400">${esc(KK.email())}</span></p><button data-io="inv">가족 초대하기</button> <button data-io="in">기록 가져오기</button> <button data-io="save">파일로 보관하기</button> <button data-io="exit">로그아웃</button></div>
+<div class="apps"><p>성경읽기와 기도</p><label>성경읽기 시작일<input type="date" id="bst"></label><label>하루 분량<select id="bpc"><option value="1">1줄 (6개월에 1독)</option><option value="2">2줄 (3개월에 1독)</option><option value="6">6줄 (1개월에 1독)</option></select></label><label${KK.native?'':' hidden'}>기도 플랜을 휴대폰 알림으로 받기<input type="checkbox" id="alm"></label><button data-rep="1">매일 하는 일 정하기</button> <button id="redit">생활 루틴 바꾸기</button><p style="margin-top:12px">내 계정 <span style="font-weight:400">${esc(KK.email())}</span></p><label>내 이름<input id="mnm" type="text" maxlength="20" autocomplete="name"></label><button data-io="inv">가족 초대하기</button> <button data-io="use" id="usb" hidden>가족 관리</button> <button data-io="in">기록 가져오기</button> <button data-io="save">파일로 보관하기</button> <button data-io="exit">로그아웃</button></div>
 <div class="cal"><p>${y}년 ${m+1}월</p><div>${[...W].map(x=>`<span>${x}</span>`).join('')}</div>${c}</div></section>`;
 }
 const goals=(i,n,l)=>Array.from({length:n},(_,h)=>line(i,h,l+' '+(h+1))).join('');
@@ -465,7 +473,7 @@ function daily(i){
   return`<section class="day d${i}"><h2 id="t${i}">${EN[i]} <span>· ${d.getMonth()+1} / ${d.getDate()}</span><span id="n${i}"></span></h2>
 <div class="rd"><label class="ck" id="rk${i}"><input type="checkbox" id="rc${i}" aria-label="성경읽기 완료"></label><a class="rl" id="ra${i}" ></a><a class="pr" id="pg${i}" href="./pray/#note" ></a><button class="pr" id="pb${i}" hidden>${KK.native?'기도 알림 켜기':'캘린더에 넣기'}</button></div>
 <div class="cols"><em><button data-sum="${i}">PLAN<b id="r${i}"></b></button><button class="tm" id="tm${i}" hidden></button></em><em></em><em><button data-sum="${i}">DO<b id="s${i}"></b></button></em>
-<div class="pl">${[0,1,2].map(j=>`<div class="sc w${j}"><p id="sh${i}-${j}"></p>${Array.from({length:7},(_,h)=>line(i,j*7+h,SEC[j].n+' 플랜 '+(h+1))).join('')}</div>`).join('')}</div>
+<div class="pl">${[0,1,2].map(j=>`<div class="sc w${j}"><p id="sh${i}-${j}" role="button" tabindex="0"></p>${Array.from({length:7},(_,h)=>line(i,j*7+h,SEC[j].n+' 플랜 '+(h+1))).join('')}</div>`).join('')}</div>
 <div class="hrs">${Array.from({length:24},(_,h)=>`<button id="h${i}-${h}" class="${h12(h)===12?'noon':''}" aria-label="${tlab(h*6)} 실제로 한 일 적기">${h12(h)}${h===0||h===21?'<small>am</small>':h===9?'<small>pm</small>':''}</button>`).join('')}</div>
 <div class="do" id="do${i}"></div></div>
 <div class="see"><label for="see${i}">SEE(돌아보기)</label><button class="fin" data-end="1">다 적었어요</button><textarea id="see${i}" maxlength="10000"></textarea></div></section>`;
@@ -497,7 +505,7 @@ function lines(i,get){
 function paint(){
   if(pan<0){if($('memo'))paintPlan();return}
   if($('wr')){
-    val($('bst'),LK.start);val($('bpc'),String(LK.pace));$('alm').checked=KK.alarm.on();
+    val($('bst'),LK.start);val($('bpc'),String(LK.pace));$('alm').checked=KK.alarm.on();mine();
     const w=doc(wid());lines('w',w.g||{});val($('memo'),w.memo||'');
     let n=0,d=0,on=0,all=0;
     for(let i=0;i<7;i++){const c=calc(did(i));n+=c.n;d+=c.d;on+=c.m.on;all+=c.all;$('g'+i).style.width=(c.r||0)+'%';$('gt'+i).textContent=c.r===null?'–':c.r+'%'}
@@ -555,6 +563,7 @@ $('book').addEventListener('input',e=>{
   const x=e.target,a=at(x);
   if(/^rc\d$/.test(x.id)){const R=reading(did(+x.id.slice(2)));if(R)KK.read(R.a,R.b,x.checked);return}
   if(x.id==='alm')return setAlarm(x.checked);
+  if(x.id==='mnm'){myn=x.value;clearTimeout(mine.t);mine.t=setTimeout(()=>KK.name(T(myn)),700);return}
   if(x.id==='bpc')return KK.setBible({pace:+x.value});
   if(x.id==='bst')return KK.setBible({start:x.value});
   if(a?.k==='p'&&!T(x.value))was='';                    // 다 지우고 새로 적으면 다른 플랜이니 남긴 기록의 이름은 그대로 둔다
@@ -761,7 +770,65 @@ function pour(){
     put(id,{b:{[k]:run[1]>run[0]?{s:run[0],e:run[1],t:q?q.t:'기도'}:null}},1);if(q)putPlan(id,{[q.h]:{d:true,x:false}},{},1);
   }
 }
+// PLAN의 색 제목을 누르면 세 묶음을 고친다
+const hhmm=s=>{const m=(s*10+180)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},toCell=v=>{const[h,m]=v.split(':').map(Number);return Math.floor(((h*60+m-180+1440)%1440)/10)};
+function split(id){
+  $('scl').innerHTML=sects(id).map((c,i)=>`<div><input type="text" maxlength="12" aria-label="${i+1}번째 묶음 이름" value="${esc(c.n)}" required><input type="time" step="600" aria-label="시작" value="${hhmm(c.s)}" required><input type="time" step="600" aria-label="끝" value="${hhmm(c.e)}" required></div>`).join('');
+  $('sce').hidden=true;$('scd').showModal();
+}
+const head=e=>/^sh(\d)-\d$/.exec(e.target.closest?.('p[role]')?.id||'');
+$('book').addEventListener('click',e=>{const m=head(e);if(m)split(did(+m[1]))});
+$('book').addEventListener('keydown',e=>{const m=e.key==='Enter'&&head(e);if(m)split(did(+m[1]))});
+$('scx').onclick=()=>$('scd').close();
+$('scf').onsubmit=e=>{
+  e.preventDefault();
+  const a=[...$('scl').children].map(d=>{const[n,s,z]=[...d.children].map(x=>x.value);return{n:T(n),s:toCell(s),e:toCell(z)||144}});
+  const bad=a.some(x=>!x.n)?'이름을 모두 적어 주세요.':a.some((x,i)=>x.e<=x.s||(i&&x.s<a[i-1].e))?'시간이 겹치거나 순서가 바뀌었어요. 하루는 새벽 3시에 시작해요.':'';
+  $('sce').textContent=bad;$('sce').hidden=!bad;if(bad)return;
+  put('s-app',{sc:a},1);$('scd').close();toast('PLAN을 내 생활에 맞게 바꿨어요');
+};
+// 처음 쓰는 사람에게 한 번만 알려 준다
+function hint(){
+  const k='kk-hint-'+uid;if(doc('s-app').sc||doc('s-app').rt||pan<1)return;
+  try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch{return}toast('PLAN의 색 제목을 누르면 이름과 시간을 내 생활에 맞게 바꿀 수 있어요');
+}
+// 가족 목록과 사용량은 관리자에게만 보인다
+let boss=null;
+let myn=null;
+const mine=()=>{if(uid&&$('mnm')){if(myn===null){myn='';KK.name().then(v=>{myn=v;val($('mnm'),v)},()=>myn=null)}val($('mnm'),myn)}const f=()=>{if($('usb'))$('usb').hidden=!boss};if(boss===null&&uid&&$('usb')){boss=false;KK.owner().then(v=>{boss=v;f()},()=>boss=null)}f()};
+const LIM={r:50000,w:20000},won=n=>n.toLocaleString('ko');
+const ymd=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()}`};
+async function usage(){
+  if(!$('usd').open){$('usl').innerHTML='<p class="sum">불러오는 중이에요</p>';$('usd').showModal()}
+  try{
+    const u=await KK.family(),t=u.days[0],pc=(n,m)=>Math.round(n/m*1000)/10,row=(n,v,m)=>`<p>${n} <b>약 ${won(v)}번</b> <span class="sum">하루 ${won(m)}번 중 ${pc(v,m)}%</span></p><div class="meter"><i style="width:${Math.min(100,v/m*100)}%"></i></div>`;
+    // 한 사람이 하루에 가장 많이 쓴 날을 기준으로, 무료로 몇 명까지 쓸 수 있는지 어림한다
+    const part=x=>Math.max(x.r/LIM.r,x.w/LIM.w),past=u.days.slice(1).filter(x=>x.n),one=Math.max(0,...past.map(x=>part(x)/x.n)),top=Math.max(0,...past.map(part)),n=Math.floor(1/one);
+    const ago=x=>{if(!x.last)return'아직 안 씀';const k=Math.round((parse(key(new Date()))-parse(x.last))/864e5);return k<1?'오늘 씀':k===1?'어제 씀':k<30?k+'일 전에 씀':ymd(parse(x.last))+'에 씀'};
+    const L=u.people.sort((a,b)=>b.me-a.me||a.last.localeCompare(b.last)||a.at-b.at);
+    $('usl').innerHTML=`<p><b>함께 쓰는 사람 ${L.length}명</b> <span class="sum">오래 안 쓴 사람부터</span></p>
+<div class="fam">${L.map(x=>`<div><span>${esc(x.name||'이름 없음')}${x.me?' (나)':''}<small>${ago(x)}${x.at?', '+ymd(x.at)+' 가입':''}</small></span>${x.me?'':`<button data-kick="${esc(x.id)}">내보내기</button>`}</div>`).join('')}</div>
+<form id="cdf"><label for="cdi">가족 코드</label><input id="cdi" value="${esc(u.code)}" minlength="6" maxlength="60" autocomplete="off" autocapitalize="off" required><button>바꾸기</button></form>
+<p class="sum">내보내면 바로 못 쓰게 되고, 적은 글은 남아 있어요. 같은 코드를 적으면 다시 들어올 수 있으니, 못 들어오게 하려면 코드도 바꾸세요. 이미 쓰는 가족은 코드를 바꿔도 그대로 써요.</p>
+${row('오늘 읽기',t.r,LIM.r)}${row('오늘 적기',t.w,LIM.w)}
+<p>${one?`지난 6일 가운데 가장 많이 쓴 날은 무료 한도의 <b>${Math.round(top*1000)/10}%</b>였어요. 이렇게 쓰면 무료로 <b>약 ${won(Math.max(1,n>=10?Math.floor(n/10)*10:n))}명</b>까지 쓸 수 있어요.`:'몇 명까지 무료로 쓸 수 있는지는 하루를 다 써 본 뒤, 내일부터 나와요.'}</p>
+<p class="sum">횟수는 앱이 스스로 센 어림값이에요. 가족이 적은 내용은 여기서 보이지 않아요. <a href="https://console.firebase.google.com/project/kkumyang-ebaad/firestore/databases/-default-/usage" target="_blank" rel="noopener">정확한 숫자는 Firebase에서 보기</a></p>`;
+  }catch{$('usl').innerHTML='<p>지금은 볼 수 없어요. 인터넷에 연결한 뒤 다시 눌러 주세요.</p>'}
+}
+const oops=e=>toast(/[가-힣]/.test(e?.message)?e.message:'하지 못했어요. 잠시 뒤 다시 눌러 주세요');
+// 한 번 누르면 되묻고, 한 번 더 누르면 내보낸다
+$('usl').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-kick]');if(!b)return;
+  if(!b.dataset.sure){for(const o of $('usl').querySelectorAll('[data-sure]')){delete o.dataset.sure;o.textContent='내보내기'}b.dataset.sure=1;b.textContent='정말 내보내기';return}
+  b.disabled=true;try{await KK.kick(b.dataset.kick);await usage()}catch(x){b.disabled=false;oops(x)}
+});
+$('usl').addEventListener('submit',async e=>{
+  e.preventDefault();const b=e.target.querySelector('button'),c=$('cdi').value.trim();if(c.length<6)return;
+  b.disabled=true;try{await KK.setCode(c);b.textContent='바꿨어요'}catch(x){oops(x)}b.disabled=false;
+});
+$('usx').onclick=()=>$('usd').close();
 async function io(k){
+  if(k==='use')return usage();
   if(k==='in'){$('iot').value='';$('iof').value='';$('ioe').hidden=true;return $('iod').showModal()}
   try{
     if(k==='inv'){

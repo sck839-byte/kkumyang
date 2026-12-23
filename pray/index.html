@@ -568,8 +568,8 @@ h2.bh .btn{margin-left:auto}
 <div class="toast" id="toast" hidden></div>
 
 <script src="../config.js"></script>
-<script>window.KK_V=29967387;window.KK_PAGE="pray"</script>
-<script src="../app.cc35288007.js"></script>
+<script>window.KK_V=29967443;window.KK_PAGE="pray"</script>
+<script src="../app.1013acd9b8.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -688,6 +688,7 @@ function card(p,i){
 const rdL=p=>[...(p.who?[forWho(p.who)]:[]),...String(p.title||'').split(/\n+|[.!?。]\s+/),...(p.ref?[p.vtext,p.ref]:[])].filter(x=>x&&/[0-9A-Za-z가-힣]/.test(x)).flatMap(x=>x.match(/.{1,160}(?:\s|$)|.{1,160}/gs)).map(x=>({text:x.trim(),id:p.id,local:true}));
 let rd='';
 const rdMark=()=>{document.querySelectorAll('.pc').forEach(c=>c.classList.toggle('rdn',!!rd&&c.dataset.id===rd));$('rdGo').textContent=rd?'■ 그만 읽기':'▶ 읽어 주기'};
+KK.tts&&(KK.tts.title='기도제목',KK.tts.halt=()=>rd?rdStop():KK.tts.stop());
 function rdStop(){if(rd){rd='';KK.tts.stop();rdMark()}}
 function rdSay(L){
  const a=L.flatMap(rdL);if(!a.length)return toast('읽을 기도제목이 없어요');rd=a[0].id;rdMark();

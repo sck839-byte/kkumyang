@@ -363,8 +363,8 @@ body.playing #vRead{padding-bottom:170px}
 </div>
 
 <script src="../config.js"></script>
-<script>window.KK_V=29967387;window.KK_PAGE="bible"</script>
-<script src="../app.cc35288007.js"></script>
+<script>window.KK_V=29967443;window.KK_PAGE="bible"</script>
+<script src="../app.1013acd9b8.js"></script>
 <script>
 {
 try{history.scrollRestoration='manual'}catch(e){}
@@ -737,6 +737,7 @@ function chJump(st){
   const t=chAdj(+now.dataset.b,+now.dataset.c,st);if(!t){toast(st>0?'마지막 장이에요.':'첫 장이에요.',1800);return}autoPlay=true;location.hash='#ch-'+t[0]+'-'+t[1]}}
 function verseJump(step){const all=[...$('rText').querySelectorAll('.vs')];let i=all.findIndex(x=>x.dataset.lid===curLid);if(i<0)i=all.findIndex(x=>x.classList.contains('now'));const t=all[Math.max(0,Math.min(all.length-1,(i<0?0:i)+step))];if(t)startPlay(t)}
 function msStart(){
+  if(tts){tts.title=playInfo||'말씀 듣기';tts.halt=stopPlay;if(tts.bg)return}
   try{if(!msAudio){msAudio=new Audio(silentWav());msAudio.loop=true;msAudio.volume=1}const p=msAudio.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
   const ms=navigator.mediaSession;if(!ms)return;
   try{ms.metadata=new MediaMetadata({title:playInfo||'말씀 듣기',artist:'꿈양 성경읽기',album:'개역한글'})}catch(e){}
@@ -747,7 +748,7 @@ function msStart(){
   h('nexttrack',()=>verseJump(1));h('previoustrack',()=>verseJump(-1));
 }
 let wl=null,wlNote=false;
-async function wakeOn(){if(wl||!('wakeLock' in navigator))return;try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}catch(e){wl=null;if(!wlNote){wlNote=true;toast('이 화면에서는 화면 켜두기가 막혀 있어요. 들을 때는 화면을 켜 두세요.',5000)}}}
+async function wakeOn(){if(tts?.bg||wl||!('wakeLock' in navigator))return;try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}catch(e){wl=null;if(!wlNote){wlNote=true;toast('이 화면에서는 화면 켜두기가 막혀 있어요. 들을 때는 화면을 켜 두세요.',5000)}}}
 function wakeOff(){try{wl&&wl.release()}catch(e){}wl=null}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(ttsState!=='idle')wakeOn();lsUpd()}});
 function msSync(){if(amode==='file')return;const ms=navigator.mediaSession;
@@ -793,6 +794,7 @@ async function startPlay(fromEl){
     else{let b=cur.b,c=cur.c+1;if(c>NCH[b-1]){b++;c=1}if(b<=66){autoPlay=true;location.hash='#ch-'+b+'-'+c}}
   }catch(e){if(my!==playTok)return;const c=e&&e.code;
     if(c==='rate_limited')toast('잠깐 쉬었다가 다시 눌러 주세요.');
+    else if(c==='failed')toast('읽어 주지 못했어요. 듣기를 다시 눌러 주세요.',4000);
     else if(c==='busy')toast('다른 음성 기능을 쓰는 중이에요. 잠시 후 다시 눌러 주세요.');
     else if(c==='not_granted'){toast('음성 읽기가 꺼져 있어요.');tts=null;lsUpd()}
   }

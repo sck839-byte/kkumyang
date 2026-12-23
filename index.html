@@ -211,7 +211,7 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <button id="today">오늘</button>
 <button id="next" aria-label="다음 주"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <button id="full" aria-pressed="false" aria-label="전체화면"><svg class="o" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
-<span id="apps3"><a href="./bible/">성경읽기</a><a href="./pray/">기도하기</a></span></div>
+<span id="apps3"><a href="./bible/index.html">성경읽기</a><a href="./pray/index.html">기도하기</a></span></div>
 <button id="msg" hidden></button><button id="newapk" hidden>새 앱이 나왔어요. 눌러서 설치하세요</button>
 </header>
 <main><nav id="tabs" aria-label="요일"></nav><div id="book" inert></div></main>
@@ -235,7 +235,7 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <dialog id="mvd" aria-labelledby="mt"><form id="mf"><h3 id="mt"></h3><div id="ml"></div>
 <div class="act"><button type="button" id="mcan" style="margin-left:auto">취소</button><button id="mok" style="background:var(--act);color:var(--onact)">옮기기</button></div></form></dialog>
 <dialog id="pray" aria-labelledby="prt"><h3 id="prt">기도할 시간이에요</h3><p id="prp"></p>
-<a href="./pray/#note"  id="prgo">꿈양 기도하기 열기</a><button id="prl">10분 뒤 다시 알리기</button><button id="prx">닫기</button></dialog>
+<a href="./pray/index.html#note"  id="prgo">꿈양 기도하기 열기</a><button id="prl">10분 뒤 다시 알리기</button><button id="prx">닫기</button></dialog>
 <div id="toast" role="status" hidden><span></span><button>되돌리기</button></div>
 <div id="gate" hidden><div><img src="./img/logo.png" alt=""><h2>꿈양 다이어리</h2>
 <p id="gw" role="status">여는 중이에요</p>
@@ -251,8 +251,8 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <input type="file" id="iof" accept=".json,.txt,application/json,text/plain" aria-label="기록 파일"><textarea id="iot" aria-label="기록 붙여 넣기" placeholder="여기에 붙여 넣기"></textarea><p id="ioe" role="alert" style="color:var(--red)" hidden></p>
 <div class="act"><button type="button" id="ioc" style="margin-left:auto">취소</button><button id="iok" style="background:var(--act);color:var(--onact)">가져오기</button></div></form></dialog>
 <script src="./config.js"></script>
-<script>window.KK_V=29967024;window.KK_PAGE="diary"</script>
-<script src="./app.a158791ce7.js"></script>
+<script>window.KK_V=29967257;window.KK_PAGE="diary"</script>
+<script src="./app.538a4a1dcb.js"></script>
 <script>
 {
 const KK=window.KK;
@@ -344,7 +344,7 @@ function listen(force){
 
 /* ---------- 성경읽기 ---------- */
 // 꿈양 성경읽기의 180일 읽기표. 한 줄이 PART 1~4
-const BIBLE='./bible/';
+const BIBLE='./bible/index.html';
 let LK={start:'',pace:1,done:new Set()};
 const readOn=id=>{const R=reading(id);if(!R)return false;for(let i=R.a;i<=R.b;i++)if(!LK.done.has(i))return false;return true};
 const RP='시 1|창 1-3|욥 1-2|마 1-2;시 2|창 4-5|욥 3-4|마 3-4;시 3-4|창 6-7|욥 5-6|마 5;시 5|창 8-9|욥 7-8|마 6-7;시 6|창 10-11|욥 9|마 8-9;잠 1|창 12-14|욥 10-11|마 10;시 7|창 15-18|욥 12|마 11;시 8|창 19-21|욥 13|마 12;시 9|창 22-23|욥 14-15|마 13;시 10|창 24|욥 16-17|마 14;시 11-12|창 25-26|욥 18-19|마 15;잠 2|창 27-28|욥 20|마 16-17;시 13-14|창 29-30|욥 21|마 18;시 15-16|창 31-32|욥 22|마 19;시 17|창 33-34|욥 23-26|마 20;시 18:1-30|창 35-36|욥 27|마 21;시 18:31-50|창 37-39|욥 28|마 22;잠 3|창 40-41|욥 29|마 23;시 19|창 42-43|욥 30|마 24;시 20-21|창 44-45|욥 31|마 25;시 22|창 46|욥 32|마 26;시 23-24|창 47-48|욥 33|마 27;시 25|창 49-50|욥 34-35|마 28;잠 4|출 1-2|욥 36-37|막 1;시 26|출 3-5|욥 38-39|막 2;시 27|출 6-8|욥 40|막 3;시 28|출 9-11|욥 41|막 4;시 29|출 12-14|욥 42|막 5;시 30|출 15-17|전 1|막 6;잠 5|출 18-20|전 2|막 7;시 31|출 21-22|전 3-4|막 8;시 32|출 23-24|전 5-7|막 9;시 33|출 25-27|전 8|막 10;시 34|출 28-29|전 9-10|막 11;시 35|출 30-32|전 11-12|막 12;잠 6|출 33-34|아 1-3|막 13;시 36|출 35-36|아 4|막 14;시 37:1-22|출 37-38|아 5-6|막 15;시 37:23-40|출 39-40|아 7-8|막 16;시 38|레 1-3|사 1|눅 1;시 39|레 4-6|사 2|눅 2;잠 7|레 7|사 3-5|눅 3;시 40|레 8-10|사 6-7|눅 4;시 41|레 11-13|사 8|눅 5;시 42-43|레 14|사 9-10|눅 6;시 44|레 15-17|사 11-12|눅 7;시 45|레 18|사 13-14|눅 8;잠 8|레 19-20|사 15-16|눅 9;시 46|레 21-23|사 17-18|눅 10;시 47|레 24-25|사 19-20|눅 11;시 48|레 26|사 21-23|눅 12;시 49|레 27|사 24-27|눅 13;시 50|민 1-2|사 28|눅 14;잠 9|민 3-4|사 29|눅 15;시 51|민 5-6|사 30-32|눅 16;시 52|민 7|사 33-35|눅 17;시 53-54|민 8장-10:10|사 36-37|눅 18;시 55|민 10:11-12장|사 38-39|눅 19;시 56|민 13-14|사 40|눅 20;잠 10|민 15|사 41-42|눅 21;시 57|민 16|사 43|눅 22;시 58|민 17-19|사 44-45|눅 23;시 59|민 20-21|사 46-47|눅 24;시 60|민 22-23|사 48-49|요 1;시 61|민 24-25|사 50-53|요 2-3;잠 11|민 26|사 54|요 4;시 62|민 27-29|사 55|요 5;시 63|민 30-31|사 56-57|요 6;시 64|민 32-33|사 58|요 7;시 65|민 34-36|사 59|요 8;시 66|신 1-2|사 60-61|요 9;잠 12|신 3-4|사 62-63|요 10;시 67|신 5-7|사 64-65|요 11;시 68|신 8-9|사 66|요 12;시 69|신 10-11|렘 1-2|요 13;시 70-71|신 12-13|렘 3-4|요 14;시 72|신 14-16|렘 5-6|요 15;잠 13|신 17-20|렘 7|요 16;시 73|신 21-24|렘 8|요 17;시 74|신 25-27|렘 9-10|요 18;시 75|신 28-29|렘 11|요 19;시 76|신 30-32|렘 12|요 20;시 77|신 33-34|렘 13-15|요 21;잠 14|수 1-3|렘 16-17|행 1;시 78:1-8|수 4-6|렘 18-20|행 2;시 78:9-39|수 7-8|렘 21-22|행 3;시 78:40-72|수 9-10|렘 23|행 4;시 79|수 11-13|렘 24-25|행 5;시 80|수 14-16|렘 26-27|행 6;잠 15|수 17-18|렘 28|행 7;시 81|수 19-20|렘 29-30|행 8;시 82|수 21-22|렘 31|행 9;시 83|수 23-24|렘 32-33|행 10;시 84|삿 1-3|렘 34|행 11-12;시 85|삿 4-5|렘 35-36|행 13;잠 16|삿 6-8|렘 37|행 14;시 86|삿 9-10|렘 38-39|행 15;시 87|삿 11-12|렘 40-41|행 16-17;시 88|삿 13-16|렘 42-43|행 18;시 89:1-37|삿 17-18|렘 44-45|행 19;시 89:38-52|삿 19-21|렘 46|행 20;잠 17|룻 1-2|렘 47-48|행 21;시 90|룻 3-4|렘 49|행 22-23;시 91|삼상 1-2|렘 50|행 24-25;시 92-93|삼상 3-4|렘 51|행 26;시 94|삼상 5-7|렘 52|행 27-28;시 95|삼상 8-11|애 1-2|롬 1;잠 18|삼상 12-13|애 3|롬 2;시 96|삼상 14-15|애 4-5|롬 3;시 97|삼상 16-18|겔 1|롬 4;시 98|삼상 19-21|겔 2-3|롬 5-6;시 99|삼상 22-24|겔 4-5|롬 7-8;시 100-101|삼상 25-27|겔 6-7|롬 9;잠 19|삼상 28-31|겔 8-10|롬 10;시 102|삼하 1-3|겔 11|롬 11;시 103|삼하 4-6|겔 12-13|롬 12-13;시 104|삼하 7-9|겔 14|롬 14-15;시 105:1-22|삼하 10-11|겔 15-16|롬 16;시 105:23-45|삼하 12-14|겔 17|고전 1;잠 20|삼하 15-17|겔 18-19|고전 2;시 106:1-15|삼하 18-19|겔 20|고전 3;시 106:16-33|삼하 20-22|겔 21|고전 4;시 106:34-48|삼하 23-24|겔 22|고전 5-7;시 107:1-22|왕상 1|겔 23|고전 8-9;시 107:23-43|왕상 2-3|겔 24|고전 10-11;잠 21|왕상 4-6|겔 25|고전 12-13;시 108|왕상 7|겔 26-27|고전 14;시 109|왕상 8|겔 28|고전 15;시 110|왕상 9-11|겔 29-30|고전 16;시 111|왕상 12-14|겔 31-32|고후 1;시 112|왕상 15-16|겔 33|고후 2-4;잠 22|왕상 17-18|겔 34|고후 5-7;시 113|왕상 19-20|겔 35-36|고후 8-9;시 114|왕상 21-22|겔 37|고후 10-11;시 115|왕하 1-3|겔 38-39|고후 12-13;시 116-117|왕하 4-5|겔 40|갈 1-2;시 118|왕하 6-8|겔 41|갈 3;잠 23|왕하 9-10|겔 42|갈 4;시 119:1-16|왕하 11-13|겔 43|갈 5-6;시 119:17-40|왕하 14-15|겔 44|엡 1-3;시 119:41-56|왕하 16-17|겔 45-46|엡 4;시 119:57-72|왕하 18-20|겔 47|엡 5;시 119:73-88|왕하 21-23|겔 48|엡 6;잠 24|왕하 24-25|단 1-2|빌 1;시 119:89-104|대상 1-2|단 3|빌 2;시 119:105-120|대상 3-5|단 4|빌 3-4;시 119:121-136|대상 6|단 5|골 1-2;시 119:137-160|대상 7-8|단 6|골 3-4;시 119:161-176|대상 9-11|단 7|살전 1-3;잠 25|대상 12-13|단 8-9|살전 4-5;시 120-121|대상 14|단 10-12|살후 1-3;시 122-123|대상 15-17|호 1|딤전 1-3;시 124-125|대상 18-21|호 2-3|딤전 4-6;시 126-127|대상 22-24|호 4-5|딤후 1-2;시 128-129|대상 25-27|호 6-7|딤후 3-4;잠 26|대상 28-29|호 8-10|딛 1-3;시 130-131|대하 1-5|호 11-14|몬 1;시 132|대하 6-7|욜 1-3|히 1-2;시 133-134|대하 8-9|암 1-4|히 3-5;시 135|대하 10-13|암 5-6|히 6-7;시 136|대하 14-17|암 7-8|히 8-9;잠 27|대하 18-20|암 9|히 10;시 137|대하 21-25|옵 1|히 11;시 138|대하 26-29|욘 1-2|히 12-13;시 139|대하 30-32|욘 3-4|약 1-2;시 140|대하 33-34|미 1-3|약 3-5;시 141|대하 35-36|미 4-5|벧전 1-3;잠 28|스 1-2|미 6-7|벧전 4-5;시 142|스 3-4|나 1-3|벧후 1-3;시 143|스 5-6|합 1-3|요일 1-3;시 144|스 7-8|습 1-3|요일 4-5;시 145|스 9-10|학 1-2|요이,요삼,유;시 146|느 1-3|슥 1-2|계 1-3;잠 29|느 4-6|슥 3-4|계 4-7;잠 30|느 7|슥 5-6|계 8-9;시 147|느 8-10|슥 7-8|계 10-11;시 148|느 11-13|슥 9|계 12-13;시 149|에 1-4|슥 10-11|계 14-16;시 150|에 5-7|슥 12-14|계 17-19;잠 31|에 8-10|말 1-4|계 20-22'.split(';').map(x=>x.split('|'));
@@ -471,7 +471,7 @@ function paintPlan(){
 function daily(i){
   const d=add(week,i);
   return`<section class="day d${i}"><h2 id="t${i}">${EN[i]} <span>· ${d.getMonth()+1} / ${d.getDate()}</span><span id="n${i}"></span></h2>
-<div class="rd"><label class="ck" id="rk${i}"><input type="checkbox" id="rc${i}" aria-label="성경읽기 완료"></label><a class="rl" id="ra${i}" ></a><a class="pr" id="pg${i}" href="./pray/#note" ></a><button class="pr" id="pb${i}" hidden>${KK.native?'기도 알림 켜기':'캘린더에 넣기'}</button></div>
+<div class="rd"><label class="ck" id="rk${i}"><input type="checkbox" id="rc${i}" aria-label="성경읽기 완료"></label><a class="rl" id="ra${i}" ></a><a class="pr" id="pg${i}" href="./pray/index.html#note" ></a><button class="pr" id="pb${i}" hidden>${KK.native?'기도 알림 켜기':'캘린더에 넣기'}</button></div>
 <div class="cols"><em><button data-sum="${i}">PLAN<b id="r${i}"></b></button><button class="tm" id="tm${i}" hidden></button></em><em></em><em><button data-sum="${i}">DO<b id="s${i}"></b></button></em>
 <div class="pl">${[0,1,2].map(j=>`<div class="sc w${j}"><p id="sh${i}-${j}" role="button" tabindex="0"></p>${Array.from({length:7},(_,h)=>line(i,j*7+h,SEC[j].n+' 플랜 '+(h+1))).join('')}</div>`).join('')}</div>
 <div class="hrs">${Array.from({length:24},(_,h)=>`<button id="h${i}-${h}" class="${h12(h)===12?'noon':''}" aria-label="${tlab(h*6)} 실제로 한 일 적기">${h12(h)}${h===0||h===21?'<small>am</small>':h===9?'<small>pm</small>':''}</button>`).join('')}</div>
@@ -614,7 +614,7 @@ document.addEventListener('click',e=>{
   }
   else if(/^pb\d$/.test(b.id))KK.native?setAlarm(true):toCal(did(+b.id.slice(2)));
   else if(b.dataset.io)io(b.dataset.io);
-  else if(b.dataset.app)location.href='./'+b.dataset.app+'/';
+  else if(b.dataset.app)location.href='./'+b.dataset.app+'/index.html';
   else if(b.id==='redit'){$('rday').value='base';rload();$('rdl').showModal()}
   else if(b.dataset.rep)repeat();
   else if(b.dataset.end)document.activeElement.blur?.();

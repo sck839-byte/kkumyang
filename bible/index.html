@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>꿈양 성경읽기</title>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../img/icon-192.png"><link rel="apple-touch-icon" href="../img/icon-180.png">
+<meta name="theme-color" content="#efeae0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Gowun+Batang&family=Nanum+Myeongjo&display=swap">
+<style>
+:root{color-scheme:light;--desk:#efeae0;--paper:#fffefb;--ink:#1f1d19;--mut:#7a7363;--line:#2b2823;--hair:#e2dccd;--yel:#f6c453;--yel2:#fff6dc;--grn:#f2f6df;--sky:#e4f2fb;--blue:#3b8ee0;--done:#2f9a5b;--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root[data-theme=dark]{--desk:#2a2722}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.6 var(--sans);letter-spacing:-.01em;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+.hand{font-family:Gaegu,var(--sans);font-weight:700}
+[hidden]{display:none!important}
+.sprout{display:inline-block;width:30px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 24'%3E%3Cg fill='none' stroke='%232b2823' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 23V12M20 23V9M32 23V12M40 23v-8'/%3E%3C/g%3E%3Cg fill='%2389c540' stroke='%232b2823' stroke-width='1.4'%3E%3Cpath d='M8 13C3 13 1 9 2 6c4 0 6 3 6 7zM8 13c5 0 7-4 6-7-4 0-6 3-6 7zM20 10c-5 0-7-4-6-7 4 0 6 3 6 7zM20 10c5 0 7-4 6-7-4 0-6 3-6 7zM32 13c-4 0-6-3-5-6 3 0 5 3 5 6zM32 13c4 0 6-3 5-6-3 0-5 3-5 6zM40 16c-3 0-5-3-4-5 3 0 4 2 4 5zM40 16c3 0 5-3 4-5-3 0-4 2-4 5z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>#kkn{display:flex;gap:2px;max-width:1200px;margin:auto;padding:8px 12px 0;font:600 15px/1 var(--sans)}#kkn a{display:flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none}#kkn a[aria-current]{background:var(--yel)}.reading #kkn{display:none}</style>
+<nav id="kkn" aria-label="꿈양 앱"><a href="../">다이어리</a><a href="../bible/" aria-current="page">성경읽기</a><a href="../pray/">기도하기</a></nav>
+
+<style>
+.book{position:relative;max-width:1200px;margin:24px auto 40px;background:var(--paper);border:1.5px solid var(--line);border-radius:26px;box-shadow:-7px 8px 0 -1.5px #d8d0c0,-7px 8px 0 0 #9b927f,0 20px 50px -20px rgba(70,50,20,.35);padding:0 32px 36px 32px}
+@media(max-width:720px){.book{margin:12px 12px 24px 14px;padding:0 16px 24px 16px;border-radius:20px;box-shadow:-5px 6px 0 -1.5px #d8d0c0,-5px 6px 0 0 #9b927f}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 0 18px}
+.title{position:relative;margin:0;font-size:38px;font-weight:800;line-height:1.1;letter-spacing:-.04em}
+.title svg{position:absolute;left:30px;top:-20px;width:30px}
+.title small{display:block;font:500 14px var(--sans);letter-spacing:0;color:var(--mut);margin-top:8px}
+.seg{display:inline-flex;padding:4px;gap:2px;border:1.5px solid var(--line);border-radius:999px;background:#fff}
+.seg a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.seg a[aria-current=page]{background:var(--yel)}
+.seg button{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;font-weight:600;font-size:15px;white-space:nowrap}
+.seg a{white-space:nowrap}
+.seg button svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.seg>*+*{position:relative}.seg a+a::before,.seg a+button::before,.seg button+a::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;border-left:1px solid var(--hair)}
+.seg [aria-current=page]::before,.seg [aria-current=page]+*::before{display:none}
+#nPrv{color:#fff;background:#2f6fd6;font-weight:800;margin-left:4px}#nPrv::before{display:none}
+.prv{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:#2f6fd6;color:#fff;text-decoration:none;box-shadow:0 4px 0 #1d4f9e}
+.prv:active{transform:translateY(2px);box-shadow:0 2px 0 #1d4f9e}
+.pv-d{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;flex:none;border-radius:12px;background:#fff;color:#2f6fd6;line-height:1}
+.pv-d small{font-size:11px;font-weight:700;margin-bottom:3px}.pv-d b{font-size:22px;font-weight:800}
+.pv-t{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.pv-t small,.pv-t b{white-space:nowrap}.pv-t small{font-size:13px;opacity:.85;font-weight:600}.pv-t b{font-size:21px;font-weight:800}
+.pv-p{width:44px;height:44px;flex:none;border-radius:50%;background:#f1c75b;display:flex;align-items:center;justify-content:center}.pv-p svg{width:22px;height:22px;fill:#1f2a37;margin-left:2px}
+@media(max-width:420px){.seg a,.seg button{padding:0 10px;font-size:14px}.seg button svg{width:14px;height:14px}}
+@media(max-width:375px){.seg a,.seg button{padding:0 8px;font-size:13.5px}.seg button{gap:3px}}
+@media(max-width:340px){.seg a,.seg button{padding:0 9px;font-size:13.5px}.seg button svg{display:none}}
+.head{position:relative;padding-right:88px}.logo{position:absolute;right:0;top:50%;margin-top:-36px;width:72px;height:72px;border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+@media(max-width:520px){.head{padding-right:0}.logo{width:62px;height:62px;top:20px;margin-top:0}.title{font-size:31px}.title svg{left:24px;width:26px;top:-17px}.head{padding:24px 0 14px}}
+</style>
+<div class="book">
+<header class="head">
+ <img class="logo" src="../img/logo.png" alt="꿈꾸는양치기 로고" width="96" height="96">
+ <h1 class="title"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M8 26c-6-5-8-9-5-12 2-2 5-1 5 2 0-3 3-4 5-2 3 3 0 7-5 12z" fill="#ef4058" stroke="#2b2823" stroke-width="1.3"/><path d="M28 14c-5-4-6-7-4-9 2-2 4-1 4 1 0-2 3-3 4-1 2 2 0 5-4 9z" fill="#ef4058" stroke="#2b2823" stroke-width="1.3"/></svg>꿈양 성경읽기표<small>개역한글 · 1년 2독 성경읽기</small></h1>
+ <nav class="seg"><a href="#plan" id="nPlan">읽기표</a><a href="#bible" id="nBible">성경 목차</a><button id="fsMain" aria-label="전체화면으로 보기"><svg viewBox="0 0 24 24" id="fsIco"></svg><span id="fsTxt">전체화면</span></button><a href="#ch-20-1" id="nPrv" aria-label="오늘의 잠언 듣기">잠1</a></nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding:4px 0 32px;align-items:start}
+@media(max-width:840px){.hero{grid-template-columns:minmax(0,1fr)}}
+.todaybox{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:20px 20px 20px;box-shadow:5px 6px 0 var(--line);overflow:hidden}
+.todaybox>*{position:relative}
+.kick{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--mut)}
+.kick2{margin:0 0 16px;font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.kick2 b{color:var(--blue)}
+.sheet{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.hrow,.brow{display:grid;grid-template-columns:84px repeat(4,minmax(0,1fr))}
+.hrow{background:var(--yel);border-bottom:1.5px solid var(--line);text-align:center;font-size:12px;color:#5b4a1d}
+.hrow div{padding:7px 2px;line-height:1.25;border-left:1px solid rgba(43,40,35,.25)}.hrow div:first-child{border-left:0;display:grid;place-items:center}
+.hrow b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:.02em}
+.brow .num{background:var(--sky);display:grid;place-items:center;text-align:center;border-right:1px solid var(--hair)}
+.brow .num span{display:block;font-size:12px;font-weight:600;color:var(--mut)}.brow .num b{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.04em}
+.brow button{word-break:keep-all;border:0;border-left:1px solid var(--hair);background:var(--grn);min-height:92px;padding:10px 8px;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.02em;transition:background .15s}
+.brow button:first-of-type{border-left:0}
+.brow button:hover{background:var(--yel2)}
+.brow button i{display:block;font:500 11px var(--sans);color:var(--blue);margin-top:4px;font-style:normal}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;box-shadow:0 4px 0 rgba(0,0,0,.25);width:100%;min-height:56px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:17px;font-weight:700}
+.go:hover{background:#000}
+@media(max-width:520px){.todaybox{padding:16px 14px;border-radius:18px;box-shadow:4px 5px 0 var(--line)}.kick2{font-size:25px}.hrow,.brow{grid-template-columns:56px repeat(4,minmax(0,1fr))}.hrow{font-size:10.5px}.hrow b{font-size:12px}.brow .num b{font-size:26px}.brow button{font-size:15px;padding:8px 3px;min-height:76px}}
+.note{position:relative;border:1.5px solid var(--line);border-radius:18px;padding:20px;background:#fff}
+.note h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px;font-weight:700}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:8px;align-items:end}
+.big{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.04em}.big small{font-size:18px;font-weight:600;color:var(--mut);letter-spacing:0}
+.bar{height:10px;border-radius:99px;overflow:hidden;margin:12px 0 6px;background:#efebe1}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;width:0}
+.meter img{width:128px;margin:-22px -4px -8px 0}
+.mut{font-size:13.5px;color:var(--mut)}
+.set{display:grid;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--hair)}
+.set label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:600}
+.set input,.set select{font:500 16px var(--sans);min-height:42px;padding:4px 10px;border:1px solid #cfc8b8;border-radius:10px;background:#faf8f2;color:var(--ink)}
+@media(max-width:400px){.meter{grid-template-columns:minmax(0,1fr) 100px}.meter img{width:100px}.big{font-size:38px}}
+</style>
+<main id="vPlan">
+<section class="hero">
+ <div class="todaybox">
+  <p class="kick"><span class="sprout"></span><span id="tK">다음 읽을 분량</span></p>
+  <p class="kick2" id="tK2"></p>
+  <div class="sheet">
+   <div class="hrow"><div>통독분량</div><div><b>PART 1</b>시가서</div><div><b>PART 2</b>역사서</div><div><b>PART 3</b>시가·예언서</div><div><b>PART 4</b>신약</div></div>
+   <div class="brow" id="tRow"></div>
+  </div>
+  <button class="go" id="tGo">PART 1부터 읽기 <span aria-hidden="true">→</span></button>
+ </div>
+ <aside class="note">
+  <div class="meter">
+   <div><h3><span class="sprout"></span>지금까지 읽은 분량</h3><div class="big" id="mBig">0<small> / 180</small></div><div class="bar"><i id="mBar"></i></div><div class="mut" id="mTxt"></div></div>
+   <img src="../img/c1.png" alt="책을 안고 행복해하는 캐릭터 '내 마음이 너무 행복해!'">
+  </div>
+  <div class="set">
+   <label>시작일 <input type="date" id="sStart"></label>
+   <label>하루 분량 <select id="sPace"><option value="1">1줄 · 6개월에 1독</option><option value="2">2줄 · 3개월에 1독</option><option value="6">6줄 · 1개월에 1독</option></select></label>
+   <div class="mut" id="sync">저장 확인 중…</div>
+  </div>
+ </aside>
+</section>
+
+<style>
+.bh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.bh h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}.bh p{margin:0;color:var(--mut);font-size:13.5px}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px}
+.tbl{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.th,.row{display:grid;grid-template-columns:26px repeat(4,minmax(0,1fr)) 36px}
+.th{background:var(--yel);border-bottom:1.5px solid var(--line);text-align:center;font-size:10.5px;line-height:1.2;color:#5b4a1d;grid-template-columns:62px repeat(4,minmax(0,1fr)) 36px}
+.th div{padding:6px 1px;border-left:1px solid rgba(43,40,35,.22)}.th div:first-child,.th div:last-child{display:grid;place-items:center;font-size:11px}.th div:first-child{border-left:0}
+.th b{display:block;font-size:12px;font-weight:800;color:var(--ink)}
+.grp{display:grid;grid-template-columns:36px minmax(0,1fr);border-top:1.5px solid var(--line)}
+.th+.grp{border-top:0}
+.gn{background:var(--sky);border-right:1px solid var(--hair);display:grid;place-items:center;font-size:17px;font-weight:800;color:#2a5d86;letter-spacing:-.03em}
+.row{border-top:1px solid var(--hair)}
+.row:first-child{border-top:0}
+.row:nth-child(even){background:var(--grn)}
+.row .no{display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+.row .c{border:0;border-left:1px solid var(--hair);background:none;text-align:left;padding:5px 5px;min-height:42px;font-size:13.5px;font-weight:500;line-height:1.25;letter-spacing:-.03em;word-break:keep-all}
+.row .c:hover{background:var(--yel2)}
+.row .c em{font-style:normal;font-size:10px;font-weight:600;color:var(--blue);display:block}
+.ck{border:0;border-left:1px solid var(--hair);background:none;display:grid;place-items:center;padding:0}
+.ck i{width:22px;height:22px;border:1.5px solid #8f8774;border-radius:50%;display:grid;place-items:center;font:700 13px var(--sans);font-style:normal;color:transparent;background:#fff;transition:.15s}
+.row.done .ck i{background:var(--done);border-color:var(--done);color:#fff}
+.row.done,.row.done:nth-child(even){background:repeating-linear-gradient(-45deg,#efece5 0 6px,#e9e5dc 6px 12px)}
+.row.done .c{color:#a8a192}
+.row.done .c em{color:#b4ad9e}
+.row.done .no{color:var(--done);font-weight:800}
+.row.done .ck i{width:24px;height:24px;font-size:14px;box-shadow:0 0 0 3px rgba(47,154,91,.18)}
+.row:not(.done) .c{color:var(--ink)}
+.row.now{background:#ffeab0;box-shadow:inset 4px 0 0 var(--blue)}
+.row.now .c{font-weight:700}
+.row.now .no{color:var(--blue);font-weight:800}
+</style>
+<section>
+ <div class="bh"><h2><span class="sprout"></span>성경읽기표 180</h2><p>칸을 누르면 그 파트부터 · 동그라미는 다 읽은 날</p></div>
+ <div class="tables" id="grid"></div>
+</section>
+
+<style>
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.info .note p{margin:6px 0;font-size:14.5px;line-height:1.75;color:#3d3a33}
+.parts4{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.parts4 li{background:var(--grn);border-radius:10px;padding:8px 10px;font-size:14.5px;font-weight:600}
+.parts4 span{display:block;font-size:11.5px;font-weight:800;color:var(--blue)}
+.why{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.8;color:#3d3a33}
+.verse{font-family:"Noto Serif KR",serif;font-size:14.5px;line-height:1.9;margin:10px 0 0;color:#3d3a33}
+.verse cite{display:block;font:600 12.5px var(--sans);color:var(--mut);margin-top:4px;font-style:normal}
+.info img{position:absolute;right:10px;bottom:10px;width:104px}
+.info .note.pad{padding-right:122px}
+@media(max-width:520px){.info img{width:84px}.info .note.pad{padding-right:96px}}
+</style>
+<section class="info">
+ <div class="note"><h3><span class="sprout"></span>파트별로 골고루</h3>
+  <p>성경의 순서를 따라 파노라마처럼 성경 전체를 조망하며 신구약 하나님의 말씀을 고르게 읽어요.</p>
+  <ul class="parts4"><li><span>PART 1</span>시가서</li><li><span>PART 2</span>역사서</li><li><span>PART 3</span>예언서</li><li><span>PART 4</span>신약성경</li></ul>
+ </div>
+ <div class="note pad"><h3><span class="sprout"></span>1년 2독 성경읽기</h3>
+  <p>읽기분량 1~180에서 하루 1줄씩 PART 1~4 순서로 읽되, PART 1은 특별히 기도하는 마음으로 소리 내어 읽으시면 좋습니다.</p>
+  <p class="mut">1일 1줄 → 6개월에 1독<br>1일 2줄 → 3개월에 1독<br>1일 6줄 → 1개월에 1독</p>
+  <img src="../img/c2.png" alt="눈을 감고 뿌듯해하는 캐릭터 '짠~'">
+ </div>
+ <div class="note pad"><h3><span class="sprout"></span>성경을 읽고, 읽고, 또 읽으라!</h3>
+  <ol class="why"><li>바르게 기도하기 위해서 (잠 28:9, 약 4:3)</li><li>성숙한 그리스도인이 되기 위하여 (벧전 2:2)</li><li>하나님께 순종하며 자라가기 위해서 (빌 2:12)</li></ol>
+  <p class="verse">그리스도의 말씀이 너희 속에 풍성히 거하여 모든 지혜로 피차 가르치며 권면하고 시와 찬미와 신령한 노래를 부르며 마음에 감사함으로 하나님을 찬양하고 또 무엇을 하든지 말에나 일에나 다 주 예수의 이름으로 하고 그를 힘입어 하나님 아버지께 감사하라<cite>골로새서 3:16-17</cite></p>
+  <img src="../img/c3.png" alt="응원 술을 들고 '화이팅!' 하는 캐릭터">
+ </div>
+</section>
+</main>
+
+<style>
+.rbar{position:sticky;top:0;z-index:5;margin:0 -32px;padding:10px 32px;background:rgba(255,254,251,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);border-radius:24px 24px 0 0}
+.rbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--yel)}
+.rin{display:flex;align-items:center;gap:6px}
+.rin .t{flex:1;text-align:center;line-height:1.2}
+.rin .t small{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.rin .t b{font-size:17px;font-weight:800;letter-spacing:-.03em}
+.ib{display:grid;place-items:center;width:42px;height:42px;border:1px solid #d6cfbf;border-radius:50%;background:#fff;padding:0;flex:none}
+.ib svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.aa{font-weight:700;font-size:15px;width:auto;padding:0 12px;border-radius:999px}
+@media(max-width:720px){.rbar{margin:0 -16px;padding:8px 16px;border-radius:18px 18px 0 0}.ib{width:40px;height:40px}}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:18px auto 4px;max-width:680px;padding:4px;border:1.5px solid var(--line);border-radius:14px;background:var(--grn)}
+.ptabs button{border:0;border-radius:10px;background:none;min-height:52px;padding:4px 2px;line-height:1.25;font-size:14px;font-weight:600;letter-spacing:-.03em;word-break:keep-all}
+.ptabs button span{display:block;font-size:10.5px;font-weight:800;color:var(--mut);letter-spacing:.02em}
+.ptabs button[aria-selected=true]{background:var(--yel);box-shadow:0 1px 0 rgba(0,0,0,.15)}.ptabs button[aria-selected=true] span{color:#5b4a1d}
+@media(max-width:400px){.ptabs button{font-size:12.5px}}
+.text{max-width:680px;margin:0 auto;padding:12px 4px 10px;font-family:var(--bf,"Noto Serif KR"),serif;font-size:var(--fs,18px);line-height:var(--lh,1.9);color:#26231e;word-break:keep-all;overflow-wrap:anywhere}
+.text h3{display:flex;align-items:center;gap:8px;font:800 1.2em/1.3 var(--sans);letter-spacing:-.03em;margin:2.2em 0 .9em;padding-bottom:.55em;border-bottom:1px solid var(--hair)}
+.text h3:first-child{margin-top:1em}
+.text h3 small{font-size:.62em;font-weight:600;color:var(--mut)}
+.text p{margin:0 0 .55em}
+.vs{cursor:pointer;border-radius:6px;margin-inline:-6px!important;padding-inline:6px;transition:background .3s;-webkit-tap-highlight-color:transparent}
+.vs:hover{background:rgba(246,196,83,.12)}
+.text .vs{margin-bottom:0!important;padding-block:.15em .4em;border-radius:0}
+.text .vs.sel:not(.sel + .sel){border-top-left-radius:8px;border-top-right-radius:8px}
+#vRead{padding-bottom:90px}
+.vs{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vs.sel{background:rgba(246,196,83,.42);box-shadow:inset 3px 0 0 var(--yel)}
+.vs.sel+.vs.sel{border-top-left-radius:0;border-top-right-radius:0}
+.selbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;width:min(480px,calc(100% - 24px));display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-radius:16px;background:var(--ink);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.selbar{flex-wrap:wrap}.selbar div{flex:1 1 100%;margin-bottom:2px;line-height:1.3;font-size:13px;color:#d9d3c4}.selbar b{display:block;color:#fff;font-size:15px}
+.selbar button{min-height:44px;border:0;border-radius:12px;padding:0 16px;font-weight:700}
+#selCopy{background:#fff;color:var(--ink)}
+#selPlay{display:inline-flex;align-items:center;gap:4px;background:var(--blue);color:#fff;margin-right:auto}#selPlay svg{width:16px;height:16px;fill:#fff}
+.selbar>button{flex:none}
+#selKakao{display:inline-flex;align-items:center;gap:5px;background:#fee500;color:#191600}#selKakao svg{width:18px;height:18px;fill:#191600}
+@media(max-width:360px){.selbar{padding-left:12px}.selbar button{padding:0 11px}}#selX{background:#3a362e;color:#fff;padding:0 12px}
+.listen{max-width:680px;margin:10px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+#lsRestart{padding:0 16px;font-weight:600;color:var(--mut)}
+.srcseg{display:inline-flex;margin-left:auto;padding:3px;border:1.5px solid var(--line);border-radius:999px;background:#fff}.srcseg button{min-height:38px;padding:0 12px;border:0;border-radius:999px;background:none;font-weight:600;font-size:13.5px}.srcseg button[aria-pressed=true]{background:var(--sky);color:#1f3b55}
+.text .vs.resume{box-shadow:inset 3px 0 0 #ffd25e;background:rgba(246,196,83,.15)}
+.listen button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:15px}
+.listen button svg{width:20px;height:20px;fill:var(--blue)}
+.listen button.on{background:var(--sky)}
+.player{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;width:min(480px,calc(100% - 24px));display:flex;align-items:center;gap:8px;padding:8px;border-radius:18px;background:#1f3b55;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.pbar{position:relative;height:16px;margin:3px 0 1px;cursor:pointer;touch-action:none}.pbar::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:#3d5f7e}
+.pbar i{position:absolute;left:0;top:6px;height:4px;border-radius:2px;background:#ffd25e;width:0;transition:width .4s linear}.pbar i::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#ffd25e}
+.player .pi{flex:1;line-height:1.3;font-size:12.5px;color:#bcd4ea;overflow:hidden}.player .pi b{display:block;color:#fff;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player .pi span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pb{display:grid;place-items:center;width:46px;height:46px;flex:none;border:0;border-radius:50%;background:#fff;padding:0}
+.pb svg{width:22px;height:22px;fill:#1f3b55}
+.player{flex-direction:column;align-items:stretch;gap:6px;padding:10px 10px 10px}.player .pi{padding:0 6px}
+.pctl{display:flex;align-items:center;justify-content:space-between;gap:4px}.pctl .pr{white-space:nowrap;padding:0 9px;font-size:13.5px}
+.pn{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;padding:0}.pn svg{width:26px;height:26px;fill:#fff}.pn:active{background:#33536f}
+.player{position:fixed}.player .pi{padding-right:40px}
+.pmin{position:absolute;top:6px;right:6px;width:38px;height:38px;border:0;border-radius:50%;background:none;color:#bcd4ea;display:grid;place-items:center;padding:0}.pmin svg{width:24px;height:24px}.pmin:active{background:#33536f}
+.pmax{display:none}
+.player.mini{left:auto;right:16px;transform:none;width:64px;height:64px;padding:0;border-radius:50%;background:conic-gradient(#f1c75b calc(var(--pc,0)*1%),#33536f 0);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.player.mini>*{display:none!important}
+.player.mini .pmax{display:grid!important;place-items:center;position:absolute;inset:5px;border:0;border-radius:50%;background:#1f3b55;color:#fff;padding:0}.pmax svg{width:26px;height:26px;fill:#fff}
+#plPP{width:54px;height:54px}#plPP svg{width:26px;height:26px}
+.pr[aria-pressed=true]{background:#f1c75b;border-color:#f1c75b;color:#1f3b55}
+#plStop{background:#33536f}#plStop svg{fill:#fff;width:18px;height:18px}
+.pr{min-height:40px;padding:0 10px;border:1px solid #4d6f8e;border-radius:999px;background:none;color:#fff;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+body.playing .selbar{bottom:calc(86px + env(safe-area-inset-bottom))}
+body.playing .text .vs{cursor:pointer}
+.ratemenu{position:fixed;right:max(12px,calc(50% - 228px));bottom:calc(84px + env(safe-area-inset-bottom));z-index:26;display:grid;gap:4px;padding:6px;border-radius:14px;background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ratemenu button{min-width:96px;min-height:44px;border:0;border-radius:10px;background:none;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.ratemenu button[aria-pressed=true]{background:var(--yel)}
+body.playing #vRead{padding-bottom:170px}
+.text .vs.now{background:rgba(59,142,224,.13);box-shadow:inset 3px 0 0 var(--blue)}
+#oVoice{grid-template-columns:repeat(4,minmax(0,1fr))}#oVoice button{font-size:14px}
+.hint{margin:-.2em 0 1.2em;font:500 12.5px var(--sans);color:var(--mut)}
+.text sup{display:inline-block;min-width:1.4em;margin-right:.3em;font:700 .6em var(--sans);color:var(--blue);vertical-align:.5em;line-height:0;font-variant-numeric:tabular-nums}
+.text .ps{display:block;font-size:.82em;color:var(--mut);font-style:italic;margin-bottom:.4em}
+.next{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:680px;margin:30px auto 0;min-height:64px;padding:8px 20px;border:1.5px solid var(--line);border-radius:16px;background:var(--yel);font-size:15px;font-weight:700;text-align:left;line-height:1.35}
+.next small{display:block;font-size:12px;font-weight:600;color:#5b4a1d}
+.fin{display:flex;align-items:center;gap:12px;max-width:680px;margin:30px auto 0;border:1.5px solid var(--line);border-radius:18px;background:var(--grn);padding:12px 16px}
+.fin img{width:96px;flex:none}
+.fin div{flex:1}.fin p{margin:0 0 8px;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.fin button{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--done);color:#fff;font-size:16px;font-weight:700}
+.rbar{transition:transform .25s}
+.rbar.hide{transform:translateY(-110%)}
+@media(max-width:720px){
+ body.reading{background:var(--paper)}
+ body.reading .book{margin:0;border:0;border-radius:0;box-shadow:none;padding:0 18px 28px}
+ body.reading .rbar{margin:0 -18px;padding:8px 12px calc(8px);border-radius:0}
+ body.reading .ptabs{margin-top:12px}
+ body.reading .text{padding:6px 0 10px}
+}
+.fs-b{margin-top:10px;width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700}
+.load{color:var(--mut);padding:48px 0;text-align:center;font-family:var(--sans);font-size:15px}
+.sheetbg{position:fixed;inset:0;z-index:20;background:rgba(30,25,15,.35);display:flex;align-items:flex-end;justify-content:center}
+.pop{width:min(520px,100%);background:#fff;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+@media(min-width:700px){.sheetbg{align-items:center}.pop{border-radius:22px}}
+.pop h4{margin:0 0 14px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.pop .lb{font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#oFont,#oSize{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:420px){#oFont{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opts button{min-height:56px;border:1.5px solid var(--hair);border-radius:12px;background:#faf8f2;font-size:16px;line-height:1.2}
+.opts button small{display:block;font:600 11px var(--sans);color:var(--mut);margin-top:3px}
+.opts button[aria-pressed=true]{border-color:var(--line);background:var(--yel2)}
+.prev{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--grn);font-family:var(--bf,"Noto Serif KR"),serif;font-size:var(--fs,18px);line-height:var(--lh,1.9)}
+.done-b{margin-top:16px;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:700}
+</style>
+<main id="vRead" hidden>
+ <div class="rbar"><div class="rin">
+  <button class="ib" id="rBack" aria-label="목록으로"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <button class="ib" id="rPrev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="t" id="rT"></div>
+  <button class="ib" id="rNext" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="ib aa" id="rFs" aria-label="글꼴 설정">가가</button>
+ </div></div>
+ <div class="ptabs" id="rTabs" role="tablist"></div>
+ <div class="listen" id="lsRow" hidden><button id="lsPlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span id="lsTxt">이 파트 듣기</span></button><button id="lsRestart" hidden>처음부터</button><span class="srcseg" id="srcSeg" hidden><button data-src="file">녹음</button><button data-src="tts">목소리</button></span></div>
+ <article class="text" id="rText"></article>
+</main>
+
+<style>
+.books h2{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;margin:8px 0 12px}
+.books h2+.bk{margin-bottom:26px}
+.bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}
+.bk button{min-height:48px;border:1px solid var(--hair);border-radius:12px;background:#fff;font-size:14.5px;font-weight:600;padding:4px;letter-spacing:-.03em}
+.bk button:hover{border-color:var(--line)}
+.bk button[aria-expanded=true]{background:var(--yel);border-color:var(--line)}
+.chs{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--sky)}
+.chs a{display:grid;place-items:center;min-height:44px;border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.chs a:hover{background:var(--yel2)}
+</style>
+<main id="vBible" hidden>
+ <section class="books">
+  <h2><span class="sprout"></span>구약</h2><div class="bk" id="ot"></div>
+  <h2><span class="sprout"></span>신약</h2><div class="bk" id="nt"></div>
+ </section>
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="ratemenu" id="rateMenu" hidden></div>
+<div class="player" id="player" hidden><button id="plMin" class="pmin" aria-label="플레이어 작게 접기"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="plMax" class="pmax" aria-label="플레이어 펼치기"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><div class="pi"><b id="plT">듣는 중</b><div class="pbar" id="pBar" role="slider" aria-label="이 장에서 듣는 위치" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i id="pFill"></i></div><span id="plS"></span></div><div class="pctl"><button id="plRep" class="pr" aria-pressed="false" aria-label="한 장 반복">↻ 1장</button><button id="plPrev" class="pn" aria-label="이전 장"><svg viewBox="0 0 24 24"><path d="M6 5h2.2v14H6zM19 5v14L9.5 12z"/></svg></button><button id="plPP" class="pb" aria-label="일시정지"><svg viewBox="0 0 24 24" id="plIco"></svg></button><button id="plNext" class="pn" aria-label="다음 장"><svg viewBox="0 0 24 24"><path d="M15.8 5H18v14h-2.2zM5 5v14l9.5-7z"/></svg></button><button id="plRate" class="pr">1.0x</button><button id="plStop" class="pb" aria-label="듣기 멈춤"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></div></div>
+<div class="selbar" id="selbar" hidden><div><b id="selN"></b><span id="selR"></span></div><button id="selPlay" aria-label="선택한 구절부터 듣기"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>여기부터</button><button id="selKakao" aria-label="카카오톡으로 보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3 3.8-2.5c.6.1 1.2.1 1.9.1 5 0 9-3.1 9-7s-4-6.8-9-6.8z"/></svg>카톡</button><button id="selCopy">복사</button><button id="selX" aria-label="선택 취소">✕</button></div>
+<style>.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(440px,calc(100% - 32px));padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:14.5px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.25)}</style>
+<div class="sheetbg" id="pop" hidden>
+ <div class="pop" role="dialog" aria-label="본문 글꼴 설정">
+  <h4>본문 보기 설정 <button class="ib" id="popX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h4>
+  <div class="lb">글꼴</div><div class="opts" id="oFont"></div>
+  <div class="lb">글자 크기</div><div class="opts" id="oSize"></div>
+  <div class="lb">줄 간격</div><div class="opts" id="oLh"></div>
+  <div class="lb" id="oVoiceL">읽어주는 목소리</div><div class="opts" id="oVoice"></div>
+  <div class="prev">태초에 하나님이 천지를 창조하시니라</div>
+  <button class="fs-b" id="fsBtn">전체화면으로 보기</button>
+  <button class="done-b" id="popOk">적용</button>
+ </div>
+</div>
+
+<script src="../config.js"></script>
+<script>window.KK_V=29967001;window.KK_PAGE="bible"</script>
+<script src="../app.4bdd3fbcbb.js"></script>
+<script>
+{
+try{history.scrollRestoration='manual'}catch(e){}
+const META={"ab":["창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말","마","막","눅","요","행","롬","고전","고후","갈","엡","빌","골","살전","살후","딤전","딤후","딛","몬","히","약","벧전","벧후","요일","요이","요삼","유","계"],"names":["창세기","출애굽기","레위기","민수기","신명기","여호수아","사사기","룻기","사무엘상","사무엘하","열왕기상","열왕기하","역대상","역대하","에스라","느헤미야","에스더","욥기","시편","잠언","전도서","아가","이사야","예레미야","예레미야애가","에스겔","다니엘","호세아","요엘","아모스","오바댜","요나","미가","나훔","하박국","스바냐","학개","스가랴","말라기","마태복음","마가복음","누가복음","요한복음","사도행전","로마서","고린도전서","고린도후서","갈라디아서","에베소서","빌립보서","골로새서","데살로니가전서","데살로니가후서","디모데전서","디모데후서","디도서","빌레몬서","히브리서","야고보서","베드로전서","베드로후서","요한일서","요한이서","요한삼서","유다서","요한계시록"],"plan":[[{"l":"시 1","n":"1권","s":[[19,1,0,1,0]]},{"l":"창 1-3","n":"","s":[[1,1,0,3,0]]},{"l":"욥 1-2","n":"","s":[[18,1,0,2,0]]},{"l":"마 1-2","n":"","s":[[40,1,0,2,0]]}],[{"l":"시 2","n":"","s":[[19,2,0,2,0]]},{"l":"창 4-5","n":"","s":[[1,4,0,5,0]]},{"l":"욥 3-4","n":"","s":[[18,3,0,4,0]]},{"l":"마 3-4","n":"","s":[[40,3,0,4,0]]}],[{"l":"시 3-4","n":"","s":[[19,3,0,4,0]]},{"l":"창 6-7","n":"","s":[[1,6,0,7,0]]},{"l":"욥 5-6","n":"","s":[[18,5,0,6,0]]},{"l":"마 5","n":"","s":[[40,5,0,5,0]]}],[{"l":"시 5","n":"","s":[[19,5,0,5,0]]},{"l":"창 8-9","n":"","s":[[1,8,0,9,0]]},{"l":"욥 7-8","n":"","s":[[18,7,0,8,0]]},{"l":"마 6-7","n":"","s":[[40,6,0,7,0]]}],[{"l":"시 6","n":"","s":[[19,6,0,6,0]]},{"l":"창 10-11","n":"","s":[[1,10,0,11,0]]},{"l":"욥 9","n":"","s":[[18,9,0,9,0]]},{"l":"마 8-9","n":"","s":[[40,8,0,9,0]]}],[{"l":"잠 1","n":"","s":[[20,1,0,1,0]]},{"l":"창 12-14","n":"","s":[[1,12,0,14,0]]},{"l":"욥 10-11","n":"","s":[[18,10,0,11,0]]},{"l":"마 10","n":"","s":[[40,10,0,10,0]]}],[{"l":"시 7","n":"","s":[[19,7,0,7,0]]},{"l":"창 15-18","n":"","s":[[1,15,0,18,0]]},{"l":"욥 12","n":"","s":[[18,12,0,12,0]]},{"l":"마 11","n":"","s":[[40,11,0,11,0]]}],[{"l":"시 8","n":"","s":[[19,8,0,8,0]]},{"l":"창 19-21","n":"","s":[[1,19,0,21,0]]},{"l":"욥 13","n":"","s":[[18,13,0,13,0]]},{"l":"마 12","n":"","s":[[40,12,0,12,0]]}],[{"l":"시 9","n":"","s":[[19,9,0,9,0]]},{"l":"창 22-23","n":"","s":[[1,22,0,23,0]]},{"l":"욥 14-15","n":"","s":[[18,14,0,15,0]]},{"l":"마 13","n":"","s":[[40,13,0,13,0]]}],[{"l":"시 10","n":"","s":[[19,10,0,10,0]]},{"l":"창 24","n":"","s":[[1,24,0,24,0]]},{"l":"욥 16-17","n":"","s":[[18,16,0,17,0]]},{"l":"마 14","n":"","s":[[40,14,0,14,0]]}],[{"l":"시 11-12","n":"","s":[[19,11,0,12,0]]},{"l":"창 25-26","n":"","s":[[1,25,0,26,0]]},{"l":"욥 18-19","n":"","s":[[18,18,0,19,0]]},{"l":"마 15","n":"","s":[[40,15,0,15,0]]}],[{"l":"잠 2","n":"","s":[[20,2,0,2,0]]},{"l":"창 27-28","n":"","s":[[1,27,0,28,0]]},{"l":"욥 20","n":"","s":[[18,20,0,20,0]]},{"l":"마 16-17","n":"","s":[[40,16,0,17,0]]}],[{"l":"시 13-14","n":"","s":[[19,13,0,14,0]]},{"l":"창 29-30","n":"","s":[[1,29,0,30,0]]},{"l":"욥 21","n":"","s":[[18,21,0,21,0]]},{"l":"마 18","n":"","s":[[40,18,0,18,0]]}],[{"l":"시 15-16","n":"","s":[[19,15,0,16,0]]},{"l":"창 31-32","n":"","s":[[1,31,0,32,0]]},{"l":"욥 22","n":"","s":[[18,22,0,22,0]]},{"l":"마 19","n":"","s":[[40,19,0,19,0]]}],[{"l":"시 17","n":"","s":[[19,17,0,17,0]]},{"l":"창 33-34","n":"","s":[[1,33,0,34,0]]},{"l":"욥 23-26","n":"","s":[[18,23,0,26,0]]},{"l":"마 20","n":"","s":[[40,20,0,20,0]]}],[{"l":"시 18:1-30","n":"","s":[[19,18,1,18,30]]},{"l":"창 35-36","n":"","s":[[1,35,0,36,0]]},{"l":"욥 27","n":"","s":[[18,27,0,27,0]]},{"l":"마 21","n":"","s":[[40,21,0,21,0]]}],[{"l":"시 18:31-50","n":"","s":[[19,18,31,18,50]]},{"l":"창 37-39","n":"","s":[[1,37,0,39,0]]},{"l":"욥 28","n":"","s":[[18,28,0,28,0]]},{"l":"마 22","n":"","s":[[40,22,0,22,0]]}],[{"l":"잠 3","n":"","s":[[20,3,0,3,0]]},{"l":"창 40-41","n":"","s":[[1,40,0,41,0]]},{"l":"욥 29","n":"","s":[[18,29,0,29,0]]},{"l":"마 23","n":"","s":[[40,23,0,23,0]]}],[{"l":"시 19","n":"","s":[[19,19,0,19,0]]},{"l":"창 42-43","n":"","s":[[1,42,0,43,0]]},{"l":"욥 30","n":"","s":[[18,30,0,30,0]]},{"l":"마 24","n":"","s":[[40,24,0,24,0]]}],[{"l":"시 20-21","n":"","s":[[19,20,0,21,0]]},{"l":"창 44-45","n":"","s":[[1,44,0,45,0]]},{"l":"욥 31","n":"","s":[[18,31,0,31,0]]},{"l":"마 25","n":"","s":[[40,25,0,25,0]]}],[{"l":"시 22","n":"","s":[[19,22,0,22,0]]},{"l":"창 46","n":"","s":[[1,46,0,46,0]]},{"l":"욥 32","n":"","s":[[18,32,0,32,0]]},{"l":"마 26","n":"","s":[[40,26,0,26,0]]}],[{"l":"시 23-24","n":"","s":[[19,23,0,24,0]]},{"l":"창 47-48","n":"","s":[[1,47,0,48,0]]},{"l":"욥 33","n":"","s":[[18,33,0,33,0]]},{"l":"마 27","n":"","s":[[40,27,0,27,0]]}],[{"l":"시 25","n":"","s":[[19,25,0,25,0]]},{"l":"창 49-50","n":"","s":[[1,49,0,50,0]]},{"l":"욥 34-35","n":"","s":[[18,34,0,35,0]]},{"l":"마 28","n":"","s":[[40,28,0,28,0]]}],[{"l":"잠 4","n":"","s":[[20,4,0,4,0]]},{"l":"출 1-2","n":"","s":[[2,1,0,2,0]]},{"l":"욥 36-37","n":"","s":[[18,36,0,37,0]]},{"l":"막 1","n":"","s":[[41,1,0,1,0]]}],[{"l":"시 26","n":"","s":[[19,26,0,26,0]]},{"l":"출 3-5","n":"","s":[[2,3,0,5,0]]},{"l":"욥 38-39","n":"","s":[[18,38,0,39,0]]},{"l":"막 2","n":"","s":[[41,2,0,2,0]]}],[{"l":"시 27","n":"","s":[[19,27,0,27,0]]},{"l":"출 6-8","n":"","s":[[2,6,0,8,0]]},{"l":"욥 40","n":"","s":[[18,40,0,40,0]]},{"l":"막 3","n":"","s":[[41,3,0,3,0]]}],[{"l":"시 28","n":"","s":[[19,28,0,28,0]]},{"l":"출 9-11","n":"","s":[[2,9,0,11,0]]},{"l":"욥 41","n":"","s":[[18,41,0,41,0]]},{"l":"막 4","n":"","s":[[41,4,0,4,0]]}],[{"l":"시 29","n":"","s":[[19,29,0,29,0]]},{"l":"출 12-14","n":"","s":[[2,12,0,14,0]]},{"l":"욥 42","n":"","s":[[18,42,0,42,0]]},{"l":"막 5","n":"","s":[[41,5,0,5,0]]}],[{"l":"시 30","n":"","s":[[19,30,0,30,0]]},{"l":"출 15-17","n":"","s":[[2,15,0,17,0]]},{"l":"전 1","n":"","s":[[21,1,0,1,0]]},{"l":"막 6","n":"","s":[[41,6,0,6,0]]}],[{"l":"잠 5","n":"","s":[[20,5,0,5,0]]},{"l":"출 18-20","n":"","s":[[2,18,0,20,0]]},{"l":"전 2","n":"","s":[[21,2,0,2,0]]},{"l":"막 7","n":"","s":[[41,7,0,7,0]]}],[{"l":"시 31","n":"","s":[[19,31,0,31,0]]},{"l":"출 21-22","n":"","s":[[2,21,0,22,0]]},{"l":"전 3-4","n":"","s":[[21,3,0,4,0]]},{"l":"막 8","n":"","s":[[41,8,0,8,0]]}],[{"l":"시 32","n":"","s":[[19,32,0,32,0]]},{"l":"출 23-24","n":"","s":[[2,23,0,24,0]]},{"l":"전 5-7","n":"","s":[[21,5,0,7,0]]},{"l":"막 9","n":"","s":[[41,9,0,9,0]]}],[{"l":"시 33","n":"","s":[[19,33,0,33,0]]},{"l":"출 25-27","n":"","s":[[2,25,0,27,0]]},{"l":"전 8","n":"","s":[[21,8,0,8,0]]},{"l":"막 10","n":"","s":[[41,10,0,10,0]]}],[{"l":"시 34","n":"","s":[[19,34,0,34,0]]},{"l":"출 28-29","n":"","s":[[2,28,0,29,0]]},{"l":"전 9-10","n":"","s":[[21,9,0,10,0]]},{"l":"막 11","n":"","s":[[41,11,0,11,0]]}],[{"l":"시 35","n":"","s":[[19,35,0,35,0]]},{"l":"출 30-32","n":"","s":[[2,30,0,32,0]]},{"l":"전 11-12","n":"","s":[[21,11,0,12,0]]},{"l":"막 12","n":"","s":[[41,12,0,12,0]]}],[{"l":"잠 6","n":"","s":[[20,6,0,6,0]]},{"l":"출 33-34","n":"","s":[[2,33,0,34,0]]},{"l":"아 1-3","n":"","s":[[22,1,0,3,0]]},{"l":"막 13","n":"","s":[[41,13,0,13,0]]}],[{"l":"시 36","n":"","s":[[19,36,0,36,0]]},{"l":"출 35-36","n":"","s":[[2,35,0,36,0]]},{"l":"아 4","n":"","s":[[22,4,0,4,0]]},{"l":"막 14","n":"","s":[[41,14,0,14,0]]}],[{"l":"시 37:1-22","n":"","s":[[19,37,1,37,22]]},{"l":"출 37-38","n":"","s":[[2,37,0,38,0]]},{"l":"아 5-6","n":"","s":[[22,5,0,6,0]]},{"l":"막 15","n":"","s":[[41,15,0,15,0]]}],[{"l":"시 37:23-40","n":"","s":[[19,37,23,37,40]]},{"l":"출 39-40","n":"","s":[[2,39,0,40,0]]},{"l":"아 7-8","n":"","s":[[22,7,0,8,0]]},{"l":"막 16","n":"","s":[[41,16,0,16,0]]}],[{"l":"시 38","n":"","s":[[19,38,0,38,0]]},{"l":"레 1-3","n":"","s":[[3,1,0,3,0]]},{"l":"사 1","n":"","s":[[23,1,0,1,0]]},{"l":"눅 1","n":"","s":[[42,1,0,1,0]]}],[{"l":"시 39","n":"","s":[[19,39,0,39,0]]},{"l":"레 4-6","n":"","s":[[3,4,0,6,0]]},{"l":"사 2","n":"","s":[[23,2,0,2,0]]},{"l":"눅 2","n":"","s":[[42,2,0,2,0]]}],[{"l":"잠 7","n":"","s":[[20,7,0,7,0]]},{"l":"레 7","n":"","s":[[3,7,0,7,0]]},{"l":"사 3-5","n":"","s":[[23,3,0,5,0]]},{"l":"눅 3","n":"","s":[[42,3,0,3,0]]}],[{"l":"시 40","n":"","s":[[19,40,0,40,0]]},{"l":"레 8-10","n":"","s":[[3,8,0,10,0]]},{"l":"사 6-7","n":"","s":[[23,6,0,7,0]]},{"l":"눅 4","n":"","s":[[42,4,0,4,0]]}],[{"l":"시 41","n":"","s":[[19,41,0,41,0]]},{"l":"레 11-13","n":"","s":[[3,11,0,13,0]]},{"l":"사 8","n":"","s":[[23,8,0,8,0]]},{"l":"눅 5","n":"","s":[[42,5,0,5,0]]}],[{"l":"시 42-43","n":"2권","s":[[19,42,0,43,0]]},{"l":"레 14","n":"","s":[[3,14,0,14,0]]},{"l":"사 9-10","n":"","s":[[23,9,0,10,0]]},{"l":"눅 6","n":"","s":[[42,6,0,6,0]]}],[{"l":"시 44","n":"","s":[[19,44,0,44,0]]},{"l":"레 15-17","n":"","s":[[3,15,0,17,0]]},{"l":"사 11-12","n":"","s":[[23,11,0,12,0]]},{"l":"눅 7","n":"","s":[[42,7,0,7,0]]}],[{"l":"시 45","n":"","s":[[19,45,0,45,0]]},{"l":"레 18","n":"","s":[[3,18,0,18,0]]},{"l":"사 13-14","n":"","s":[[23,13,0,14,0]]},{"l":"눅 8","n":"","s":[[42,8,0,8,0]]}],[{"l":"잠 8","n":"","s":[[20,8,0,8,0]]},{"l":"레 19-20","n":"","s":[[3,19,0,20,0]]},{"l":"사 15-16","n":"","s":[[23,15,0,16,0]]},{"l":"눅 9","n":"","s":[[42,9,0,9,0]]}],[{"l":"시 46","n":"","s":[[19,46,0,46,0]]},{"l":"레 21-23","n":"","s":[[3,21,0,23,0]]},{"l":"사 17-18","n":"","s":[[23,17,0,18,0]]},{"l":"눅 10","n":"","s":[[42,10,0,10,0]]}],[{"l":"시 47","n":"","s":[[19,47,0,47,0]]},{"l":"레 24-25","n":"","s":[[3,24,0,25,0]]},{"l":"사 19-20","n":"","s":[[23,19,0,20,0]]},{"l":"눅 11","n":"","s":[[42,11,0,11,0]]}],[{"l":"시 48","n":"","s":[[19,48,0,48,0]]},{"l":"레 26","n":"","s":[[3,26,0,26,0]]},{"l":"사 21-23","n":"","s":[[23,21,0,23,0]]},{"l":"눅 12","n":"","s":[[42,12,0,12,0]]}],[{"l":"시 49","n":"","s":[[19,49,0,49,0]]},{"l":"레 27","n":"","s":[[3,27,0,27,0]]},{"l":"사 24-27","n":"","s":[[23,24,0,27,0]]},{"l":"눅 13","n":"","s":[[42,13,0,13,0]]}],[{"l":"시 50","n":"","s":[[19,50,0,50,0]]},{"l":"민 1-2","n":"","s":[[4,1,0,2,0]]},{"l":"사 28","n":"","s":[[23,28,0,28,0]]},{"l":"눅 14","n":"","s":[[42,14,0,14,0]]}],[{"l":"잠 9","n":"","s":[[20,9,0,9,0]]},{"l":"민 3-4","n":"","s":[[4,3,0,4,0]]},{"l":"사 29","n":"","s":[[23,29,0,29,0]]},{"l":"눅 15","n":"","s":[[42,15,0,15,0]]}],[{"l":"시 51","n":"","s":[[19,51,0,51,0]]},{"l":"민 5-6","n":"","s":[[4,5,0,6,0]]},{"l":"사 30-32","n":"","s":[[23,30,0,32,0]]},{"l":"눅 16","n":"","s":[[42,16,0,16,0]]}],[{"l":"시 52","n":"","s":[[19,52,0,52,0]]},{"l":"민 7","n":"","s":[[4,7,0,7,0]]},{"l":"사 33-35","n":"","s":[[23,33,0,35,0]]},{"l":"눅 17","n":"","s":[[42,17,0,17,0]]}],[{"l":"시 53-54","n":"","s":[[19,53,0,54,0]]},{"l":"민 8장-10:10","n":"","s":[[4,8,0,10,10]]},{"l":"사 36-37","n":"","s":[[23,36,0,37,0]]},{"l":"눅 18","n":"","s":[[42,18,0,18,0]]}],[{"l":"시 55","n":"","s":[[19,55,0,55,0]]},{"l":"민 10:11-12장","n":"","s":[[4,10,11,12,0]]},{"l":"사 38-39","n":"","s":[[23,38,0,39,0]]},{"l":"눅 19","n":"","s":[[42,19,0,19,0]]}],[{"l":"시 56","n":"","s":[[19,56,0,56,0]]},{"l":"민 13-14","n":"","s":[[4,13,0,14,0]]},{"l":"사 40","n":"","s":[[23,40,0,40,0]]},{"l":"눅 20","n":"","s":[[42,20,0,20,0]]}],[{"l":"잠 10","n":"","s":[[20,10,0,10,0]]},{"l":"민 15","n":"","s":[[4,15,0,15,0]]},{"l":"사 41-42","n":"","s":[[23,41,0,42,0]]},{"l":"눅 21","n":"","s":[[42,21,0,21,0]]}],[{"l":"시 57","n":"","s":[[19,57,0,57,0]]},{"l":"민 16","n":"","s":[[4,16,0,16,0]]},{"l":"사 43","n":"","s":[[23,43,0,43,0]]},{"l":"눅 22","n":"","s":[[42,22,0,22,0]]}],[{"l":"시 58","n":"","s":[[19,58,0,58,0]]},{"l":"민 17-19","n":"","s":[[4,17,0,19,0]]},{"l":"사 44-45","n":"","s":[[23,44,0,45,0]]},{"l":"눅 23","n":"","s":[[42,23,0,23,0]]}],[{"l":"시 59","n":"","s":[[19,59,0,59,0]]},{"l":"민 20-21","n":"","s":[[4,20,0,21,0]]},{"l":"사 46-47","n":"","s":[[23,46,0,47,0]]},{"l":"눅 24","n":"","s":[[42,24,0,24,0]]}],[{"l":"시 60","n":"","s":[[19,60,0,60,0]]},{"l":"민 22-23","n":"","s":[[4,22,0,23,0]]},{"l":"사 48-49","n":"","s":[[23,48,0,49,0]]},{"l":"요 1","n":"","s":[[43,1,0,1,0]]}],[{"l":"시 61","n":"","s":[[19,61,0,61,0]]},{"l":"민 24-25","n":"","s":[[4,24,0,25,0]]},{"l":"사 50-53","n":"","s":[[23,50,0,53,0]]},{"l":"요 2-3","n":"","s":[[43,2,0,3,0]]}],[{"l":"잠 11","n":"","s":[[20,11,0,11,0]]},{"l":"민 26","n":"","s":[[4,26,0,26,0]]},{"l":"사 54","n":"","s":[[23,54,0,54,0]]},{"l":"요 4","n":"","s":[[43,4,0,4,0]]}],[{"l":"시 62","n":"","s":[[19,62,0,62,0]]},{"l":"민 27-29","n":"","s":[[4,27,0,29,0]]},{"l":"사 55","n":"","s":[[23,55,0,55,0]]},{"l":"요 5","n":"","s":[[43,5,0,5,0]]}],[{"l":"시 63","n":"","s":[[19,63,0,63,0]]},{"l":"민 30-31","n":"","s":[[4,30,0,31,0]]},{"l":"사 56-57","n":"","s":[[23,56,0,57,0]]},{"l":"요 6","n":"","s":[[43,6,0,6,0]]}],[{"l":"시 64","n":"","s":[[19,64,0,64,0]]},{"l":"민 32-33","n":"","s":[[4,32,0,33,0]]},{"l":"사 58","n":"","s":[[23,58,0,58,0]]},{"l":"요 7","n":"","s":[[43,7,0,7,0]]}],[{"l":"시 65","n":"","s":[[19,65,0,65,0]]},{"l":"민 34-36","n":"","s":[[4,34,0,36,0]]},{"l":"사 59","n":"","s":[[23,59,0,59,0]]},{"l":"요 8","n":"","s":[[43,8,0,8,0]]}],[{"l":"시 66","n":"","s":[[19,66,0,66,0]]},{"l":"신 1-2","n":"","s":[[5,1,0,2,0]]},{"l":"사 60-61","n":"","s":[[23,60,0,61,0]]},{"l":"요 9","n":"","s":[[43,9,0,9,0]]}],[{"l":"잠 12","n":"","s":[[20,12,0,12,0]]},{"l":"신 3-4","n":"","s":[[5,3,0,4,0]]},{"l":"사 62-63","n":"","s":[[23,62,0,63,0]]},{"l":"요 10","n":"","s":[[43,10,0,10,0]]}],[{"l":"시 67","n":"","s":[[19,67,0,67,0]]},{"l":"신 5-7","n":"","s":[[5,5,0,7,0]]},{"l":"사 64-65","n":"","s":[[23,64,0,65,0]]},{"l":"요 11","n":"","s":[[43,11,0,11,0]]}],[{"l":"시 68","n":"","s":[[19,68,0,68,0]]},{"l":"신 8-9","n":"","s":[[5,8,0,9,0]]},{"l":"사 66","n":"","s":[[23,66,0,66,0]]},{"l":"요 12","n":"","s":[[43,12,0,12,0]]}],[{"l":"시 69","n":"","s":[[19,69,0,69,0]]},{"l":"신 10-11","n":"","s":[[5,10,0,11,0]]},{"l":"렘 1-2","n":"","s":[[24,1,0,2,0]]},{"l":"요 13","n":"","s":[[43,13,0,13,0]]}],[{"l":"시 70-71","n":"","s":[[19,70,0,71,0]]},{"l":"신 12-13","n":"","s":[[5,12,0,13,0]]},{"l":"렘 3-4","n":"","s":[[24,3,0,4,0]]},{"l":"요 14","n":"","s":[[43,14,0,14,0]]}],[{"l":"시 72","n":"","s":[[19,72,0,72,0]]},{"l":"신 14-16","n":"","s":[[5,14,0,16,0]]},{"l":"렘 5-6","n":"","s":[[24,5,0,6,0]]},{"l":"요 15","n":"","s":[[43,15,0,15,0]]}],[{"l":"잠 13","n":"","s":[[20,13,0,13,0]]},{"l":"신 17-20","n":"","s":[[5,17,0,20,0]]},{"l":"렘 7","n":"","s":[[24,7,0,7,0]]},{"l":"요 16","n":"","s":[[43,16,0,16,0]]}],[{"l":"시 73","n":"3권","s":[[19,73,0,73,0]]},{"l":"신 21-24","n":"","s":[[5,21,0,24,0]]},{"l":"렘 8","n":"","s":[[24,8,0,8,0]]},{"l":"요 17","n":"","s":[[43,17,0,17,0]]}],[{"l":"시 74","n":"","s":[[19,74,0,74,0]]},{"l":"신 25-27","n":"","s":[[5,25,0,27,0]]},{"l":"렘 9-10","n":"","s":[[24,9,0,10,0]]},{"l":"요 18","n":"","s":[[43,18,0,18,0]]}],[{"l":"시 75","n":"","s":[[19,75,0,75,0]]},{"l":"신 28-29","n":"","s":[[5,28,0,29,0]]},{"l":"렘 11","n":"","s":[[24,11,0,11,0]]},{"l":"요 19","n":"","s":[[43,19,0,19,0]]}],[{"l":"시 76","n":"","s":[[19,76,0,76,0]]},{"l":"신 30-32","n":"","s":[[5,30,0,32,0]]},{"l":"렘 12","n":"","s":[[24,12,0,12,0]]},{"l":"요 20","n":"","s":[[43,20,0,20,0]]}],[{"l":"시 77","n":"","s":[[19,77,0,77,0]]},{"l":"신 33-34","n":"","s":[[5,33,0,34,0]]},{"l":"렘 13-15","n":"","s":[[24,13,0,15,0]]},{"l":"요 21","n":"","s":[[43,21,0,21,0]]}],[{"l":"잠 14","n":"","s":[[20,14,0,14,0]]},{"l":"수 1-3","n":"","s":[[6,1,0,3,0]]},{"l":"렘 16-17","n":"","s":[[24,16,0,17,0]]},{"l":"행 1","n":"","s":[[44,1,0,1,0]]}],[{"l":"시 78:1-8","n":"","s":[[19,78,1,78,8]]},{"l":"수 4-6","n":"","s":[[6,4,0,6,0]]},{"l":"렘 18-20","n":"","s":[[24,18,0,20,0]]},{"l":"행 2","n":"","s":[[44,2,0,2,0]]}],[{"l":"시 78:9-39","n":"","s":[[19,78,9,78,39]]},{"l":"수 7-8","n":"","s":[[6,7,0,8,0]]},{"l":"렘 21-22","n":"","s":[[24,21,0,22,0]]},{"l":"행 3","n":"","s":[[44,3,0,3,0]]}],[{"l":"시 78:40-72","n":"","s":[[19,78,40,78,72]]},{"l":"수 9-10","n":"","s":[[6,9,0,10,0]]},{"l":"렘 23","n":"","s":[[24,23,0,23,0]]},{"l":"행 4","n":"","s":[[44,4,0,4,0]]}],[{"l":"시 79","n":"","s":[[19,79,0,79,0]]},{"l":"수 11-13","n":"","s":[[6,11,0,13,0]]},{"l":"렘 24-25","n":"","s":[[24,24,0,25,0]]},{"l":"행 5","n":"","s":[[44,5,0,5,0]]}],[{"l":"시 80","n":"","s":[[19,80,0,80,0]]},{"l":"수 14-16","n":"","s":[[6,14,0,16,0]]},{"l":"렘 26-27","n":"","s":[[24,26,0,27,0]]},{"l":"행 6","n":"","s":[[44,6,0,6,0]]}],[{"l":"잠 15","n":"","s":[[20,15,0,15,0]]},{"l":"수 17-18","n":"","s":[[6,17,0,18,0]]},{"l":"렘 28","n":"","s":[[24,28,0,28,0]]},{"l":"행 7","n":"","s":[[44,7,0,7,0]]}],[{"l":"시 81","n":"","s":[[19,81,0,81,0]]},{"l":"수 19-20","n":"","s":[[6,19,0,20,0]]},{"l":"렘 29-30","n":"","s":[[24,29,0,30,0]]},{"l":"행 8","n":"","s":[[44,8,0,8,0]]}],[{"l":"시 82","n":"","s":[[19,82,0,82,0]]},{"l":"수 21-22","n":"","s":[[6,21,0,22,0]]},{"l":"렘 31","n":"","s":[[24,31,0,31,0]]},{"l":"행 9","n":"","s":[[44,9,0,9,0]]}],[{"l":"시 83","n":"","s":[[19,83,0,83,0]]},{"l":"수 23-24","n":"","s":[[6,23,0,24,0]]},{"l":"렘 32-33","n":"","s":[[24,32,0,33,0]]},{"l":"행 10","n":"","s":[[44,10,0,10,0]]}],[{"l":"시 84","n":"","s":[[19,84,0,84,0]]},{"l":"삿 1-3","n":"","s":[[7,1,0,3,0]]},{"l":"렘 34","n":"","s":[[24,34,0,34,0]]},{"l":"행 11-12","n":"","s":[[44,11,0,12,0]]}],[{"l":"시 85","n":"","s":[[19,85,0,85,0]]},{"l":"삿 4-5","n":"","s":[[7,4,0,5,0]]},{"l":"렘 35-36","n":"","s":[[24,35,0,36,0]]},{"l":"행 13","n":"","s":[[44,13,0,13,0]]}],[{"l":"잠 16","n":"","s":[[20,16,0,16,0]]},{"l":"삿 6-8","n":"","s":[[7,6,0,8,0]]},{"l":"렘 37","n":"","s":[[24,37,0,37,0]]},{"l":"행 14","n":"","s":[[44,14,0,14,0]]}],[{"l":"시 86","n":"","s":[[19,86,0,86,0]]},{"l":"삿 9-10","n":"","s":[[7,9,0,10,0]]},{"l":"렘 38-39","n":"","s":[[24,38,0,39,0]]},{"l":"행 15","n":"","s":[[44,15,0,15,0]]}],[{"l":"시 87","n":"","s":[[19,87,0,87,0]]},{"l":"삿 11-12","n":"","s":[[7,11,0,12,0]]},{"l":"렘 40-41","n":"","s":[[24,40,0,41,0]]},{"l":"행 16-17","n":"","s":[[44,16,0,17,0]]}],[{"l":"시 88","n":"","s":[[19,88,0,88,0]]},{"l":"삿 13-16","n":"","s":[[7,13,0,16,0]]},{"l":"렘 42-43","n":"","s":[[24,42,0,43,0]]},{"l":"행 18","n":"","s":[[44,18,0,18,0]]}],[{"l":"시 89:1-37","n":"","s":[[19,89,1,89,37]]},{"l":"삿 17-18","n":"","s":[[7,17,0,18,0]]},{"l":"렘 44-45","n":"","s":[[24,44,0,45,0]]},{"l":"행 19","n":"","s":[[44,19,0,19,0]]}],[{"l":"시 89:38-52","n":"","s":[[19,89,38,89,52]]},{"l":"삿 19-21","n":"","s":[[7,19,0,21,0]]},{"l":"렘 46","n":"","s":[[24,46,0,46,0]]},{"l":"행 20","n":"","s":[[44,20,0,20,0]]}],[{"l":"잠 17","n":"","s":[[20,17,0,17,0]]},{"l":"룻 1-2","n":"","s":[[8,1,0,2,0]]},{"l":"렘 47-48","n":"","s":[[24,47,0,48,0]]},{"l":"행 21","n":"","s":[[44,21,0,21,0]]}],[{"l":"시 90","n":"4권","s":[[19,90,0,90,0]]},{"l":"룻 3-4","n":"","s":[[8,3,0,4,0]]},{"l":"렘 49","n":"","s":[[24,49,0,49,0]]},{"l":"행 22-23","n":"","s":[[44,22,0,23,0]]}],[{"l":"시 91","n":"","s":[[19,91,0,91,0]]},{"l":"삼상 1-2","n":"","s":[[9,1,0,2,0]]},{"l":"렘 50","n":"","s":[[24,50,0,50,0]]},{"l":"행 24-25","n":"","s":[[44,24,0,25,0]]}],[{"l":"시 92-93","n":"","s":[[19,92,0,93,0]]},{"l":"삼상 3-4","n":"","s":[[9,3,0,4,0]]},{"l":"렘 51","n":"","s":[[24,51,0,51,0]]},{"l":"행 26","n":"","s":[[44,26,0,26,0]]}],[{"l":"시 94","n":"","s":[[19,94,0,94,0]]},{"l":"삼상 5-7","n":"","s":[[9,5,0,7,0]]},{"l":"렘 52","n":"","s":[[24,52,0,52,0]]},{"l":"행 27-28","n":"","s":[[44,27,0,28,0]]}],[{"l":"시 95","n":"","s":[[19,95,0,95,0]]},{"l":"삼상 8-11","n":"","s":[[9,8,0,11,0]]},{"l":"애 1-2","n":"","s":[[25,1,0,2,0]]},{"l":"롬 1","n":"","s":[[45,1,0,1,0]]}],[{"l":"잠 18","n":"","s":[[20,18,0,18,0]]},{"l":"삼상 12-13","n":"","s":[[9,12,0,13,0]]},{"l":"애 3","n":"","s":[[25,3,0,3,0]]},{"l":"롬 2","n":"","s":[[45,2,0,2,0]]}],[{"l":"시 96","n":"","s":[[19,96,0,96,0]]},{"l":"삼상 14-15","n":"","s":[[9,14,0,15,0]]},{"l":"애 4-5","n":"","s":[[25,4,0,5,0]]},{"l":"롬 3","n":"","s":[[45,3,0,3,0]]}],[{"l":"시 97","n":"","s":[[19,97,0,97,0]]},{"l":"삼상 16-18","n":"","s":[[9,16,0,18,0]]},{"l":"겔 1","n":"","s":[[26,1,0,1,0]]},{"l":"롬 4","n":"","s":[[45,4,0,4,0]]}],[{"l":"시 98","n":"","s":[[19,98,0,98,0]]},{"l":"삼상 19-21","n":"","s":[[9,19,0,21,0]]},{"l":"겔 2-3","n":"","s":[[26,2,0,3,0]]},{"l":"롬 5-6","n":"","s":[[45,5,0,6,0]]}],[{"l":"시 99","n":"","s":[[19,99,0,99,0]]},{"l":"삼상 22-24","n":"","s":[[9,22,0,24,0]]},{"l":"겔 4-5","n":"","s":[[26,4,0,5,0]]},{"l":"롬 7-8","n":"","s":[[45,7,0,8,0]]}],[{"l":"시 100-101","n":"","s":[[19,100,0,101,0]]},{"l":"삼상 25-27","n":"","s":[[9,25,0,27,0]]},{"l":"겔 6-7","n":"","s":[[26,6,0,7,0]]},{"l":"롬 9","n":"","s":[[45,9,0,9,0]]}],[{"l":"잠 19","n":"","s":[[20,19,0,19,0]]},{"l":"삼상 28-31","n":"","s":[[9,28,0,31,0]]},{"l":"겔 8-10","n":"","s":[[26,8,0,10,0]]},{"l":"롬 10","n":"","s":[[45,10,0,10,0]]}],[{"l":"시 102","n":"","s":[[19,102,0,102,0]]},{"l":"삼하 1-3","n":"","s":[[10,1,0,3,0]]},{"l":"겔 11","n":"","s":[[26,11,0,11,0]]},{"l":"롬 11","n":"","s":[[45,11,0,11,0]]}],[{"l":"시 103","n":"","s":[[19,103,0,103,0]]},{"l":"삼하 4-6","n":"","s":[[10,4,0,6,0]]},{"l":"겔 12-13","n":"","s":[[26,12,0,13,0]]},{"l":"롬 12-13","n":"","s":[[45,12,0,13,0]]}],[{"l":"시 104","n":"","s":[[19,104,0,104,0]]},{"l":"삼하 7-9","n":"","s":[[10,7,0,9,0]]},{"l":"겔 14","n":"","s":[[26,14,0,14,0]]},{"l":"롬 14-15","n":"","s":[[45,14,0,15,0]]}],[{"l":"시 105:1-22","n":"","s":[[19,105,1,105,22]]},{"l":"삼하 10-11","n":"","s":[[10,10,0,11,0]]},{"l":"겔 15-16","n":"","s":[[26,15,0,16,0]]},{"l":"롬 16","n":"","s":[[45,16,0,16,0]]}],[{"l":"시 105:23-45","n":"","s":[[19,105,23,105,45]]},{"l":"삼하 12-14","n":"","s":[[10,12,0,14,0]]},{"l":"겔 17","n":"","s":[[26,17,0,17,0]]},{"l":"고전 1","n":"","s":[[46,1,0,1,0]]}],[{"l":"잠 20","n":"","s":[[20,20,0,20,0]]},{"l":"삼하 15-17","n":"","s":[[10,15,0,17,0]]},{"l":"겔 18-19","n":"","s":[[26,18,0,19,0]]},{"l":"고전 2","n":"","s":[[46,2,0,2,0]]}],[{"l":"시 106:1-15","n":"","s":[[19,106,1,106,15]]},{"l":"삼하 18-19","n":"","s":[[10,18,0,19,0]]},{"l":"겔 20","n":"","s":[[26,20,0,20,0]]},{"l":"고전 3","n":"","s":[[46,3,0,3,0]]}],[{"l":"시 106:16-33","n":"","s":[[19,106,16,106,33]]},{"l":"삼하 20-22","n":"","s":[[10,20,0,22,0]]},{"l":"겔 21","n":"","s":[[26,21,0,21,0]]},{"l":"고전 4","n":"","s":[[46,4,0,4,0]]}],[{"l":"시 106:34-48","n":"","s":[[19,106,34,106,48]]},{"l":"삼하 23-24","n":"","s":[[10,23,0,24,0]]},{"l":"겔 22","n":"","s":[[26,22,0,22,0]]},{"l":"고전 5-7","n":"","s":[[46,5,0,7,0]]}],[{"l":"시 107:1-22","n":"5권","s":[[19,107,1,107,22]]},{"l":"왕상 1","n":"","s":[[11,1,0,1,0]]},{"l":"겔 23","n":"","s":[[26,23,0,23,0]]},{"l":"고전 8-9","n":"","s":[[46,8,0,9,0]]}],[{"l":"시 107:23-43","n":"","s":[[19,107,23,107,43]]},{"l":"왕상 2-3","n":"","s":[[11,2,0,3,0]]},{"l":"겔 24","n":"","s":[[26,24,0,24,0]]},{"l":"고전 10-11","n":"","s":[[46,10,0,11,0]]}],[{"l":"잠 21","n":"","s":[[20,21,0,21,0]]},{"l":"왕상 4-6","n":"","s":[[11,4,0,6,0]]},{"l":"겔 25","n":"","s":[[26,25,0,25,0]]},{"l":"고전 12-13","n":"","s":[[46,12,0,13,0]]}],[{"l":"시 108","n":"","s":[[19,108,0,108,0]]},{"l":"왕상 7","n":"","s":[[11,7,0,7,0]]},{"l":"겔 26-27","n":"","s":[[26,26,0,27,0]]},{"l":"고전 14","n":"","s":[[46,14,0,14,0]]}],[{"l":"시 109","n":"","s":[[19,109,0,109,0]]},{"l":"왕상 8","n":"","s":[[11,8,0,8,0]]},{"l":"겔 28","n":"","s":[[26,28,0,28,0]]},{"l":"고전 15","n":"","s":[[46,15,0,15,0]]}],[{"l":"시 110","n":"","s":[[19,110,0,110,0]]},{"l":"왕상 9-11","n":"","s":[[11,9,0,11,0]]},{"l":"겔 29-30","n":"","s":[[26,29,0,30,0]]},{"l":"고전 16","n":"","s":[[46,16,0,16,0]]}],[{"l":"시 111","n":"","s":[[19,111,0,111,0]]},{"l":"왕상 12-14","n":"","s":[[11,12,0,14,0]]},{"l":"겔 31-32","n":"","s":[[26,31,0,32,0]]},{"l":"고후 1","n":"","s":[[47,1,0,1,0]]}],[{"l":"시 112","n":"","s":[[19,112,0,112,0]]},{"l":"왕상 15-16","n":"","s":[[11,15,0,16,0]]},{"l":"겔 33","n":"","s":[[26,33,0,33,0]]},{"l":"고후 2-4","n":"","s":[[47,2,0,4,0]]}],[{"l":"잠 22","n":"","s":[[20,22,0,22,0]]},{"l":"왕상 17-18","n":"","s":[[11,17,0,18,0]]},{"l":"겔 34","n":"","s":[[26,34,0,34,0]]},{"l":"고후 5-7","n":"","s":[[47,5,0,7,0]]}],[{"l":"시 113","n":"","s":[[19,113,0,113,0]]},{"l":"왕상 19-20","n":"","s":[[11,19,0,20,0]]},{"l":"겔 35-36","n":"","s":[[26,35,0,36,0]]},{"l":"고후 8-9","n":"","s":[[47,8,0,9,0]]}],[{"l":"시 114","n":"","s":[[19,114,0,114,0]]},{"l":"왕상 21-22","n":"","s":[[11,21,0,22,0]]},{"l":"겔 37","n":"","s":[[26,37,0,37,0]]},{"l":"고후 10-11","n":"","s":[[47,10,0,11,0]]}],[{"l":"시 115","n":"","s":[[19,115,0,115,0]]},{"l":"왕하 1-3","n":"","s":[[12,1,0,3,0]]},{"l":"겔 38-39","n":"","s":[[26,38,0,39,0]]},{"l":"고후 12-13","n":"","s":[[47,12,0,13,0]]}],[{"l":"시 116-117","n":"","s":[[19,116,0,117,0]]},{"l":"왕하 4-5","n":"","s":[[12,4,0,5,0]]},{"l":"겔 40","n":"","s":[[26,40,0,40,0]]},{"l":"갈 1-2","n":"","s":[[48,1,0,2,0]]}],[{"l":"시 118","n":"","s":[[19,118,0,118,0]]},{"l":"왕하 6-8","n":"","s":[[12,6,0,8,0]]},{"l":"겔 41","n":"","s":[[26,41,0,41,0]]},{"l":"갈 3","n":"","s":[[48,3,0,3,0]]}],[{"l":"잠 23","n":"","s":[[20,23,0,23,0]]},{"l":"왕하 9-10","n":"","s":[[12,9,0,10,0]]},{"l":"겔 42","n":"","s":[[26,42,0,42,0]]},{"l":"갈 4","n":"","s":[[48,4,0,4,0]]}],[{"l":"시 119:1-16","n":"","s":[[19,119,1,119,16]]},{"l":"왕하 11-13","n":"","s":[[12,11,0,13,0]]},{"l":"겔 43","n":"","s":[[26,43,0,43,0]]},{"l":"갈 5-6","n":"","s":[[48,5,0,6,0]]}],[{"l":"시 119:17-40","n":"","s":[[19,119,17,119,40]]},{"l":"왕하 14-15","n":"","s":[[12,14,0,15,0]]},{"l":"겔 44","n":"","s":[[26,44,0,44,0]]},{"l":"엡 1-3","n":"","s":[[49,1,0,3,0]]}],[{"l":"시 119:41-56","n":"","s":[[19,119,41,119,56]]},{"l":"왕하 16-17","n":"","s":[[12,16,0,17,0]]},{"l":"겔 45-46","n":"","s":[[26,45,0,46,0]]},{"l":"엡 4","n":"","s":[[49,4,0,4,0]]}],[{"l":"시 119:57-72","n":"","s":[[19,119,57,119,72]]},{"l":"왕하 18-20","n":"","s":[[12,18,0,20,0]]},{"l":"겔 47","n":"","s":[[26,47,0,47,0]]},{"l":"엡 5","n":"","s":[[49,5,0,5,0]]}],[{"l":"시 119:73-88","n":"","s":[[19,119,73,119,88]]},{"l":"왕하 21-23","n":"","s":[[12,21,0,23,0]]},{"l":"겔 48","n":"","s":[[26,48,0,48,0]]},{"l":"엡 6","n":"","s":[[49,6,0,6,0]]}],[{"l":"잠 24","n":"","s":[[20,24,0,24,0]]},{"l":"왕하 24-25","n":"","s":[[12,24,0,25,0]]},{"l":"단 1-2","n":"","s":[[27,1,0,2,0]]},{"l":"빌 1","n":"","s":[[50,1,0,1,0]]}],[{"l":"시 119:89-104","n":"","s":[[19,119,89,119,104]]},{"l":"대상 1-2","n":"","s":[[13,1,0,2,0]]},{"l":"단 3","n":"","s":[[27,3,0,3,0]]},{"l":"빌 2","n":"","s":[[50,2,0,2,0]]}],[{"l":"시 119:105-120","n":"","s":[[19,119,105,119,120]]},{"l":"대상 3-5","n":"","s":[[13,3,0,5,0]]},{"l":"단 4","n":"","s":[[27,4,0,4,0]]},{"l":"빌 3-4","n":"","s":[[50,3,0,4,0]]}],[{"l":"시 119:121-136","n":"","s":[[19,119,121,119,136]]},{"l":"대상 6","n":"","s":[[13,6,0,6,0]]},{"l":"단 5","n":"","s":[[27,5,0,5,0]]},{"l":"골 1-2","n":"","s":[[51,1,0,2,0]]}],[{"l":"시 119:137-160","n":"","s":[[19,119,137,119,160]]},{"l":"대상 7-8","n":"","s":[[13,7,0,8,0]]},{"l":"단 6","n":"","s":[[27,6,0,6,0]]},{"l":"골 3-4","n":"","s":[[51,3,0,4,0]]}],[{"l":"시 119:161-176","n":"","s":[[19,119,161,119,176]]},{"l":"대상 9-11","n":"","s":[[13,9,0,11,0]]},{"l":"단 7","n":"","s":[[27,7,0,7,0]]},{"l":"살전 1-3","n":"","s":[[52,1,0,3,0]]}],[{"l":"잠 25","n":"","s":[[20,25,0,25,0]]},{"l":"대상 12-13","n":"","s":[[13,12,0,13,0]]},{"l":"단 8-9","n":"","s":[[27,8,0,9,0]]},{"l":"살전 4-5","n":"","s":[[52,4,0,5,0]]}],[{"l":"시 120-121","n":"","s":[[19,120,0,121,0]]},{"l":"대상 14","n":"","s":[[13,14,0,14,0]]},{"l":"단 10-12","n":"","s":[[27,10,0,12,0]]},{"l":"살후 1-3","n":"","s":[[53,1,0,3,0]]}],[{"l":"시 122-123","n":"","s":[[19,122,0,123,0]]},{"l":"대상 15-17","n":"","s":[[13,15,0,17,0]]},{"l":"호 1","n":"","s":[[28,1,0,1,0]]},{"l":"딤전 1-3","n":"","s":[[54,1,0,3,0]]}],[{"l":"시 124-125","n":"","s":[[19,124,0,125,0]]},{"l":"대상 18-21","n":"","s":[[13,18,0,21,0]]},{"l":"호 2-3","n":"","s":[[28,2,0,3,0]]},{"l":"딤전 4-6","n":"","s":[[54,4,0,6,0]]}],[{"l":"시 126-127","n":"","s":[[19,126,0,127,0]]},{"l":"대상 22-24","n":"","s":[[13,22,0,24,0]]},{"l":"호 4-5","n":"","s":[[28,4,0,5,0]]},{"l":"딤후 1-2","n":"","s":[[55,1,0,2,0]]}],[{"l":"시 128-129","n":"","s":[[19,128,0,129,0]]},{"l":"대상 25-27","n":"","s":[[13,25,0,27,0]]},{"l":"호 6-7","n":"","s":[[28,6,0,7,0]]},{"l":"딤후 3-4","n":"","s":[[55,3,0,4,0]]}],[{"l":"잠 26","n":"","s":[[20,26,0,26,0]]},{"l":"대상 28-29","n":"","s":[[13,28,0,29,0]]},{"l":"호 8-10","n":"","s":[[28,8,0,10,0]]},{"l":"딛 1-3","n":"","s":[[56,1,0,3,0]]}],[{"l":"시 130-131","n":"","s":[[19,130,0,131,0]]},{"l":"대하 1-5","n":"","s":[[14,1,0,5,0]]},{"l":"호 11-14","n":"","s":[[28,11,0,14,0]]},{"l":"몬 1","n":"","s":[[57,1,0,1,0]]}],[{"l":"시 132","n":"","s":[[19,132,0,132,0]]},{"l":"대하 6-7","n":"","s":[[14,6,0,7,0]]},{"l":"욜 1-3","n":"","s":[[29,1,0,3,0]]},{"l":"히 1-2","n":"","s":[[58,1,0,2,0]]}],[{"l":"시 133-134","n":"","s":[[19,133,0,134,0]]},{"l":"대하 8-9","n":"","s":[[14,8,0,9,0]]},{"l":"암 1-4","n":"","s":[[30,1,0,4,0]]},{"l":"히 3-5","n":"","s":[[58,3,0,5,0]]}],[{"l":"시 135","n":"","s":[[19,135,0,135,0]]},{"l":"대하 10-13","n":"","s":[[14,10,0,13,0]]},{"l":"암 5-6","n":"","s":[[30,5,0,6,0]]},{"l":"히 6-7","n":"","s":[[58,6,0,7,0]]}],[{"l":"시 136","n":"","s":[[19,136,0,136,0]]},{"l":"대하 14-17","n":"","s":[[14,14,0,17,0]]},{"l":"암 7-8","n":"","s":[[30,7,0,8,0]]},{"l":"히 8-9","n":"","s":[[58,8,0,9,0]]}],[{"l":"잠 27","n":"","s":[[20,27,0,27,0]]},{"l":"대하 18-20","n":"","s":[[14,18,0,20,0]]},{"l":"암 9","n":"","s":[[30,9,0,9,0]]},{"l":"히 10","n":"","s":[[58,10,0,10,0]]}],[{"l":"시 137","n":"","s":[[19,137,0,137,0]]},{"l":"대하 21-25","n":"","s":[[14,21,0,25,0]]},{"l":"옵 1","n":"","s":[[31,1,0,1,0]]},{"l":"히 11","n":"","s":[[58,11,0,11,0]]}],[{"l":"시 138","n":"","s":[[19,138,0,138,0]]},{"l":"대하 26-29","n":"","s":[[14,26,0,29,0]]},{"l":"욘 1-2","n":"","s":[[32,1,0,2,0]]},{"l":"히 12-13","n":"","s":[[58,12,0,13,0]]}],[{"l":"시 139","n":"","s":[[19,139,0,139,0]]},{"l":"대하 30-32","n":"","s":[[14,30,0,32,0]]},{"l":"욘 3-4","n":"","s":[[32,3,0,4,0]]},{"l":"약 1-2","n":"","s":[[59,1,0,2,0]]}],[{"l":"시 140","n":"","s":[[19,140,0,140,0]]},{"l":"대하 33-34","n":"","s":[[14,33,0,34,0]]},{"l":"미 1-3","n":"","s":[[33,1,0,3,0]]},{"l":"약 3-5","n":"","s":[[59,3,0,5,0]]}],[{"l":"시 141","n":"","s":[[19,141,0,141,0]]},{"l":"대하 35-36","n":"","s":[[14,35,0,36,0]]},{"l":"미 4-5","n":"","s":[[33,4,0,5,0]]},{"l":"벧전 1-3","n":"","s":[[60,1,0,3,0]]}],[{"l":"잠 28","n":"","s":[[20,28,0,28,0]]},{"l":"스 1-2","n":"","s":[[15,1,0,2,0]]},{"l":"미 6-7","n":"","s":[[33,6,0,7,0]]},{"l":"벧전 4-5","n":"","s":[[60,4,0,5,0]]}],[{"l":"시 142","n":"","s":[[19,142,0,142,0]]},{"l":"스 3-4","n":"","s":[[15,3,0,4,0]]},{"l":"나 1-3","n":"","s":[[34,1,0,3,0]]},{"l":"벧후 1-3","n":"","s":[[61,1,0,3,0]]}],[{"l":"시 143","n":"","s":[[19,143,0,143,0]]},{"l":"스 5-6","n":"","s":[[15,5,0,6,0]]},{"l":"합 1-3","n":"","s":[[35,1,0,3,0]]},{"l":"요일 1-3","n":"","s":[[62,1,0,3,0]]}],[{"l":"시 144","n":"","s":[[19,144,0,144,0]]},{"l":"스 7-8","n":"","s":[[15,7,0,8,0]]},{"l":"습 1-3","n":"","s":[[36,1,0,3,0]]},{"l":"요일 4-5","n":"","s":[[62,4,0,5,0]]}],[{"l":"시 145","n":"","s":[[19,145,0,145,0]]},{"l":"스 9-10","n":"","s":[[15,9,0,10,0]]},{"l":"학 1-2","n":"","s":[[37,1,0,2,0]]},{"l":"요이,요삼,유","n":"","s":[[63,1,0,1,0],[64,1,0,1,0],[65,1,0,1,0]]}],[{"l":"시 146","n":"","s":[[19,146,0,146,0]]},{"l":"느 1-3","n":"","s":[[16,1,0,3,0]]},{"l":"슥 1-2","n":"","s":[[38,1,0,2,0]]},{"l":"계 1-3","n":"","s":[[66,1,0,3,0]]}],[{"l":"잠 29","n":"","s":[[20,29,0,29,0]]},{"l":"느 4-6","n":"","s":[[16,4,0,6,0]]},{"l":"슥 3-4","n":"","s":[[38,3,0,4,0]]},{"l":"계 4-7","n":"","s":[[66,4,0,7,0]]}],[{"l":"잠 30","n":"","s":[[20,30,0,30,0]]},{"l":"느 7","n":"","s":[[16,7,0,7,0]]},{"l":"슥 5-6","n":"","s":[[38,5,0,6,0]]},{"l":"계 8-9","n":"","s":[[66,8,0,9,0]]}],[{"l":"시 147","n":"","s":[[19,147,0,147,0]]},{"l":"느 8-10","n":"","s":[[16,8,0,10,0]]},{"l":"슥 7-8","n":"","s":[[38,7,0,8,0]]},{"l":"계 10-11","n":"","s":[[66,10,0,11,0]]}],[{"l":"시 148","n":"","s":[[19,148,0,148,0]]},{"l":"느 11-13","n":"","s":[[16,11,0,13,0]]},{"l":"슥 9","n":"","s":[[38,9,0,9,0]]},{"l":"계 12-13","n":"","s":[[66,12,0,13,0]]}],[{"l":"시 149","n":"","s":[[19,149,0,149,0]]},{"l":"에 1-4","n":"","s":[[17,1,0,4,0]]},{"l":"슥 10-11","n":"","s":[[38,10,0,11,0]]},{"l":"계 14-16","n":"","s":[[66,14,0,16,0]]}],[{"l":"시 150","n":"","s":[[19,150,0,150,0]]},{"l":"에 5-7","n":"","s":[[17,5,0,7,0]]},{"l":"슥 12-14","n":"","s":[[38,12,0,14,0]]},{"l":"계 17-19","n":"","s":[[66,17,0,19,0]]}],[{"l":"잠 31","n":"","s":[[20,31,0,31,0]]},{"l":"에 8-10","n":"","s":[[17,8,0,10,0]]},{"l":"말 1-4","n":"","s":[[39,1,0,4,0]]},{"l":"계 20-22","n":"","s":[[66,20,0,22,0]]}]]};
+const NM=META.names,PLAN=META.plan,PN=['시가서','역사서','시가·예언서','신약'];
+const FONTS=[['serif','명조','Noto Serif KR','"Noto Serif KR"'],['batang','바탕','고운바탕','"Gowun Batang"'],['myeongjo','붓명조','나눔명조','"Nanum Myeongjo"'],['sans','고딕','프리텐다드','"Pretendard Variable",Pretendard'],];
+const VOICES=[['rounded','둥글게'],['buttery','부드럽게'],['airy','맑게'],['glassy','또렷하게']],RATES=[0.8,1,1.15,1.3,1.5];
+const SIZES=[[16,'작게'],[18,'보통'],[20,'크게'],[23,'아주 크게']],LHS=[[1.7,'좁게'],[1.9,'보통'],[2.15,'넓게']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='kkumyang-plan-v1-'+localStorage.getItem('kk-uid');
+let S={done:[],start:'',pace:1,last:{d:1,p:0},fs:18,font:'serif',lh:1.9};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!SIZES.some(x=>x[0]===S.fs))S.fs=18;
+let done=new Set(S.done);
+
+/* ---------- 본문 보기 설정 ---------- */
+function applyView(){
+  const f=FONTS.find(x=>x[0]===S.font)||FONTS[0],r=document.documentElement.style;
+  r.setProperty('--bf',f[3]);r.setProperty('--fs',S.fs+'px');r.setProperty('--lh',S.lh);
+}
+function drawPop(){
+  $('oFont').innerHTML=FONTS.map(f=>'<button data-font="'+f[0]+'" aria-pressed="'+(S.font===f[0])+'" style="font-family:'+f[3]+'">'+f[1]+'<small>'+f[2]+'</small></button>').join('');
+  $('oSize').innerHTML=SIZES.map(s=>'<button data-fs="'+s[0]+'" aria-pressed="'+(S.fs===s[0])+'">'+s[1]+'<small>'+s[0]+'px</small></button>').join('');
+  $('oVoice').innerHTML=VOICES.map(v=>'<button data-voice="'+v[0]+'" aria-pressed="'+(curVoice()===v[0])+'">'+v[1]+'</button>').join('');$('oVoice').hidden=$('oVoiceL').hidden=true;
+  $('oLh').innerHTML=LHS.map(s=>'<button data-lh="'+s[0]+'" aria-pressed="'+(S.lh===s[0])+'">'+s[1]+'</button>').join('');
+}
+
+/* ---------- 저장 / 동기화 ---------- */
+let ref=null,ready=false,busy=false,again=false,tm=null;
+function persist(){
+  S.done=[...done].sort((a,b)=>a-b);
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!ref||!ready)return;
+  clearTimeout(tm);tm=setTimeout(push,600);
+}
+async function push(){
+  if(busy){again=true;return}
+  busy=true;
+  try{await ref.set({done:S.done,start:S.start,pace:S.pace,last:S.last,fs:S.fs,font:S.font,lh:S.lh,voice:S.voice||'',rate:S.rate||1,lp:S.lp||null,lpA:S.lpA||null,src:S.src||'file',frate:S.frate||1,at:Date.now()});setSync('모든 기기에 저장됨')}
+  catch(e){setSync('이 기기에만 저장됨')}
+  busy=false;if(again){again=false;push()}
+}
+const setSync=t=>{$('sync').textContent=t};
+async function initSync(){
+  if(!(window.claude&&claude.use)){setSync('이 기기(브라우저)에만 저장됨');return}
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user){setSync('이 기기(브라우저)에만 저장됨');return}
+    const id=await user.id();
+    if(!id){setSync('이 기기(브라우저)에만 저장됨');return}
+    ref=db.doc('data/users/'+id+'/state');
+    const to=setTimeout(()=>{if(!ready)setSync('이 기기에만 저장됨 (연결 지연)')},10000);
+    ref.onSnapshot(s=>{
+      const md=s.metadata||{};
+      if(!s.exists&&md.fromCache)return;
+      clearTimeout(to);
+      if(s.exists){
+        if(!md.hasPendingWrites&&!busy){
+          const v=s.data();
+          done=new Set(v.done||[]);S.start=v.start||'';S.pace=v.pace||1;if(v.last)S.last={...v.last};
+          if(SIZES.some(x=>x[0]===v.fs))S.fs=v.fs;if(v.font)S.font=v.font;if(v.lh)S.lh=v.lh;if(v.voice!==undefined)S.voice=v.voice;if(v.rate)S.rate=v.rate;if(v.lp!==undefined)S.lp=v.lp;if(v.lpA!==undefined)S.lpA=v.lpA;if(v.src)S.src=v.src;if(v.frate)S.frate=v.frate;
+          try{localStorage.setItem(KEY,JSON.stringify({...S,done:[...done]}))}catch(e){}
+          applyView();refresh();
+        }
+        ready=true;setSync('모든 기기에 저장됨');
+      }else if(!ready){ready=true;persist();setSync('모든 기기에 저장됨')}
+    },()=>{clearTimeout(to);setSync('이 기기에만 저장됨')});
+  }catch(e){setSync('이 기기(브라우저)에만 저장됨')}
+}
+
+/* ---------- 날짜 ---------- */
+function todayRange(){
+  if(!S.start)return null;
+  const [y,m,d]=S.start.split('-').map(Number),st=new Date(y,m-1,d),now=new Date(),t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const n=Math.round((t-st)/864e5);if(n<0)return{before:-n};
+  const a=n*S.pace+1;if(a>180)return{after:true};
+  return{a,b:Math.min(180,a+S.pace-1)};
+}
+const firstOpen=()=>{for(let i=1;i<=180;i++)if(!done.has(i))return i;return 0};
+
+/* ---------- 읽기표 ---------- */
+function cell(d,p,tag){const x=PLAN[d-1][p];tag=tag||'em';return esc(x.l)+(x.n?'<'+tag+'>'+esc(x.n)+'</'+tag+'>':'')}
+const pad2=n=>String(n).padStart(2,'0');
+function drawGrid(){
+  const tr=todayRange(),nx=firstOpen();let h='';
+  for(let t=0;t<6;t++){
+    h+='<div class="tbl"><div class="th"><div>통독분량</div>'+PN.map((n,i)=>'<div><b>PART'+(i+1)+'</b>'+n+'</div>').join('')+'<div>확인</div></div>';
+    for(let g=t*5;g<t*5+5;g++){
+      h+='<div class="grp"><div class="gn">'+pad2(g+1)+'</div><div>';
+      for(let d=g*6+1;d<=g*6+6;d++){
+        const now=tr&&tr.a?(d>=tr.a&&d<=tr.b&&!done.has(d)):d===nx;
+        h+='<div class="row'+(done.has(d)?' done':'')+(now?' now':'')+'" id="r'+d+'"><div class="no">'+pad2(d)+'</div>'+[0,1,2,3].map(p=>'<button class="c" data-d="'+d+'" data-p="'+p+'">'+cell(d,p)+'</button>').join('')+'<button class="ck" data-ck="'+d+'" aria-label="'+d+'번 읽음 표시" aria-pressed="'+done.has(d)+'"><i>✓</i></button></div>';
+      }
+      h+='</div></div>';
+    }
+    h+='</div>';
+  }
+  $('grid').innerHTML=h;
+}
+function drawHero(){
+  const tr=todayRange(),nx=firstOpen(),n=done.size;
+  let d=nx||180,k='다음 읽을 분량',k2='<b>'+d+'번</b>을 읽을 차례예요',lab='다음';
+  if(tr&&tr.a){let open=0;for(let i=tr.a;i<=tr.b;i++)if(!done.has(i)){open=i;break}
+    const now=new Date(),md=(now.getMonth()+1)+'월 '+now.getDate()+'일';
+    if(open){d=open;k=md+' 오늘의 분량'+(tr.a!==tr.b?' ('+tr.a+'–'+tr.b+'번)':'');k2='오늘은 <b>'+d+'번</b>을 읽어요';lab='오늘'}
+    else{k=md+' 오늘 분량 완료';k2='오늘 분량을 다 읽었어요 ✓'}
+    if(nx&&nx<tr.a){k+=' · 밀린 분량 '+nx+'번부터'}
+  }else if(tr&&tr.before){k='시작까지 '+tr.before+'일';k2='미리 <b>'+d+'번</b>부터 읽어 볼까요'}
+  if(!nx){k='1독 완료';k2='180번을 모두 읽었어요. 수고하셨어요!'}
+  $('tK').textContent=k;$('tK2').innerHTML=k2;
+  $('tRow').innerHTML='<div class="num"><div><span>'+lab+'</span><b>'+pad2(d)+'</b></div></div>'+[0,1,2,3].map(p=>'<button data-d="'+d+'" data-p="'+p+'">'+cell(d,p,'i')+'</button>').join('');
+  $('tGo').dataset.d=d;
+  $('mBig').innerHTML=n+'<small> / 180</small>';$('mBar').style.width=(n/180*100)+'%';
+  $('mTxt').textContent=Math.round(n/180*100)+'% 읽었어요 · '+(180-n)+'줄 남음';
+  $('sStart').value=S.start;$('sPace').value=String(S.pace);
+}
+
+/* ---------- 본문 ---------- */
+const cache={};
+function book(b){
+  if(!cache[b])cache[b]=fetch('b/'+pad2(b)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[b];throw e});
+  return cache[b];
+}
+const unit=b=>b===19?'편':'장';
+function verses(ch,a,z,b,c){
+  const ref=NM[b-1]+' '+c+':';
+  let h='';for(let v=a;v<=z;v++){let t=esc(ch[v-1]),ps='';
+    const m=t.match(/^\[([^\]]+)\]\s*/);if(m){ps='<span class="ps">'+m[1]+'</span>';t=t.slice(m[0].length)}
+    h+='<p class="vs" data-r="'+ref+v+'" data-b="'+b+'" data-c="'+c+'" data-v="'+v+'">'+ps+'<sup>'+v+'</sup><span class="vt">'+t+'</span></p>'}
+  return h;
+}
+async function segHtml(segs){
+  let h='';
+  for(const [b,c1,v1,c2,v2] of segs){
+    const bk=await book(b);
+    for(let c=c1;c<=c2;c++){
+      const ch=bk[c-1],a=(c===c1&&v1)||1,z=(c===c2&&v2)||ch.length;
+      h+='<h3><span class="sprout"></span>'+NM[b-1]+' '+c+unit(b)+((a>1||z<ch.length)?' <small>'+a+'–'+z+'절</small>':'')+'</h3>'+verses(ch,a,z,b,c);
+    }
+  }
+  return h;
+}
+let cur=null,tok=0;
+async function openDay(d,p){
+  cur={k:'d',d,p};S.last={d,p};persist();
+  show('vRead');$('rT').innerHTML='<small>'+pad2(d)+'번 · PART'+(p+1)+' '+PN[p]+'</small><b>'+esc(PLAN[d-1][p].l)+'</b>';
+  $('rTabs').hidden=false;
+  $('rTabs').innerHTML=PLAN[d-1].map((x,i)=>'<button role="tab" data-p="'+i+'" aria-selected="'+(i===p)+'"><span>PART'+(i+1)+'</span>'+esc(x.l)+'</button>').join('');
+  const my=++tok;$('rText').innerHTML='<div class="load">말씀을 펼치는 중…</div>';scrollTo(0,0);
+  try{
+    let h=await segHtml(PLAN[d-1][p].s);if(my!==tok)return;
+    h+=p<3?'<button class="next" data-np="'+(p+1)+'"><span><small>다음 · PART'+(p+2)+' '+PN[p+1]+'</small>'+esc(PLAN[d-1][p+1].l)+' 이어 읽기</span><span aria-hidden="true">→</span></button>'
+          :'<div class="fin"><img src="../img/c3.png" alt="화이팅! 하는 캐릭터"><div><p>'+pad2(d)+'번 분량 끝까지 왔어요!</p><button id="fin">'+(done.has(d)?'읽음 표시됨 ✓ 읽기표로':'다 읽었어요 ✓')+'</button></div></div>';
+    $('rText').innerHTML=h;addHint();afterRender();
+  }catch(e){if(my===tok)$('rText').innerHTML='<div class="load">본문을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.</div>'}
+}
+async function openCh(b,c){
+  cur={k:'c',b,c};show('vRead');$('rT').innerHTML='<small>성경 목차</small><b>'+NM[b-1]+' '+c+unit(b)+'</b>';$('rTabs').hidden=true;
+  const my=++tok;$('rText').innerHTML='<div class="load">말씀을 펼치는 중…</div>';scrollTo(0,0);
+  try{const bk=await book(b);if(my!==tok)return;
+    $('rText').innerHTML='<h3><span class="sprout"></span>'+NM[b-1]+' '+c+unit(b)+'</h3>'+verses(bk[c-1],1,bk[c-1].length,b,c);addHint();afterRender();
+  }catch(e){if(my===tok)$('rText').innerHTML='<div class="load">본문을 불러오지 못했어요.</div>'}
+}
+const NCH=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+function drawBooks(){
+  const b=i=>'<button data-b="'+(i+1)+'" aria-expanded="false">'+NM[i]+'</button>';
+  $('ot').innerHTML=NM.slice(0,39).map((_,i)=>b(i)).join('');
+  $('nt').innerHTML=NM.slice(39).map((_,i)=>b(i+39)).join('');
+}
+function toggleBook(btn){
+  const open=btn.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('.chs').forEach(x=>x.remove());
+  document.querySelectorAll('.bk button').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(open)return;
+  const b=+btn.dataset.b,box=document.createElement('div');box.className='chs';
+  let h='';for(let c=1;c<=NCH[b-1];c++)h+='<a href="#ch-'+b+'-'+c+'">'+c+'</a>';box.innerHTML=h;
+  let last=btn;const top=btn.offsetTop;let n=btn.nextElementSibling;while(n&&n.offsetTop===top){last=n;n=n.nextElementSibling}
+  last.after(box);btn.setAttribute('aria-expanded','true');
+}
+
+/* ---------- 화면 전환 ---------- */
+function show(v){['vPlan','vRead','vBible'].forEach(x=>$(x).hidden=x!==v);
+  if(v==='vPlan')$('nPlan').setAttribute('aria-current','page');else $('nPlan').removeAttribute('aria-current');
+  {const d=new Date().getDate(),on=cur&&cur.k==='c'&&cur.b===20&&cur.c===d;on?$('nPrv').setAttribute('aria-current','page'):$('nPrv').removeAttribute('aria-current')}
+  if(v==='vBible')$('nBible').setAttribute('aria-current','page');else $('nBible').removeAttribute('aria-current');
+  document.querySelector('.head').hidden=v==='vRead';
+  document.body.classList.toggle('reading',v==='vRead');if(typeof lsUpd==='function')try{lsUpd()}catch(e){}$('vRead').querySelector('.rbar').classList.remove('hide');
+}
+function refresh(){if(!$('vPlan').hidden){drawHero();drawGrid()}}
+function route(){
+  $('selbar').hidden=true;
+  if(!autoPlay&&tts&&ttsState!=='idle'){playTok++;try{tts.stop()}catch(e){}}
+  if(!autoF&&amode==='file'&&fState!=='idle')fileStop();
+  const h=location.hash.slice(1);let m;
+  if(m=h.match(/^day-(\d+)(?:-(\d))?$/)){const d=Math.min(180,Math.max(1,+m[1]));const p=m[2]?Math.min(3,Math.max(0,+m[2]-1)):(S.last&&S.last.d===d?S.last.p:0);openDay(d,p);return}
+  if(m=h.match(/^ch-(\d+)-(\d+)$/)){const b=Math.min(66,Math.max(1,+m[1]));openCh(b,Math.min(NCH[b-1],Math.max(1,+m[2])));return}
+  if(h==='bible'){cur=null;show('vBible');return}
+  cur=null;show('vPlan');drawHero();drawGrid();
+  scrollTo(0,0);
+}
+const go=(d,p)=>{const h='#day-'+d+'-'+(p+1);if(location.hash===h)route();else location.hash=h};
+
+/* ---------- 이벤트 ---------- */
+async function copyText(txt){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);return true}}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}
+}
+
+/* ---------- 녹음 파일 듣기 ---------- */
+const AIDX={"1":[0.0,186.548,321.582,487.049,633.342,731.152,847.039,963.631,1084.585,1243.365,1372.026,1493.947,1607.848,1711.274,1871.621,1995.867,2102.35,2255.331,2450.186,2707.108,2836.422,3026.601,3166.207,3283.53,3683.942,3871.692,4093.897,4413.696,4550.115,4740.085,4994.708,5386.918,5601.73,5729.372,5908.945,6070.076,6283.87,6518.379,6723.108,6876.219,6996.155,7284.45,7522.067,7785.415,8020.995,8217.652,8400.517,8604.907,8759.22,8971.786,9151.464],"2":[0.0,117.323,271.688,465.942,655.808,799.829,969.397,1134.002,1366.708,1601.87,1799.729,1869.771,2160.286,2324.708,2555.298,2747.279,2978.418,3088.897,3260.738,3448.174,3595.669,3795.592,3971.169,4157.403,4253.724,4433.088,4618.304,4737.926,4963.501,5206.082,5390.044,5491.825,5743.914,5916.356,6140.782,6311.735,6500.921,6645.229,6811.401,7013.361,7166.89],"3":[0.0,101.049,201.497,301.893,486.168,622.404,785.99,993.802,1197.748,1335.682,1471.161,1697.284,1751.47,2104.575,2421.317,2608.701,2807.37,2909.333,3055.104,3256.698,3438.499,3562.7,3743.841,3980.387,4100.897,4408.183,4678.636,4855.231],"4":[0.0,250.287,401.544,658.884,905.148,1089.946,1258.052,1687.069,1842.035,1986.839,2169.599,2399.824,2494.186,2639.643,2902.26,3112.893,3425.482,3508.219,3737.347,3882.256,4063.188,4272.985,4530.873,4579.955,4736.305,4839.836,5160.366,5289.027,5440.649,5635.556,5749.98,5995.669,6226.024,6413.173,6540.214,6739.902,6840.298],"5":[0.0,285.474,510.082,553.453,914.525,1120.273,1269.962,1463.432,1592.563,1804.711,1943.35,2138.936,2352.651,2484.133,2622.433,2768.021,2908.829,3048.748,3183.234,3318.347,3455.55,3615.401,3791.578,3933.535,4077.791,4204.989,4348.775,4493.71,4914.132,5101.882,5254.523,5469.675,5761.209,5956.325,6025.27],"6":[0.0,137.098,299.718,412.522,558.11,675.851,865.534,1080.503,1317.781,1505.295,1817.257,1974.94,2081.24,2267.318,2378.816,2609.694,2669.731,2818.506,2975.954,3190.688,3256.211,3477.11,3753.65,3879.724,4127.79],"7":[0.0,214.264,373.775,568.63,738.486,934.908,1217.299,1427.697,1654.5,2028.868,2136.814,2398.046,2502.439,2681.803,2842.516,2992.31,3235.544,3323.427,3529.175,3749.891,4057.882,4229.619],"8":[0.0,150.708,309.305,423.938,564.092],"9":[0.0,173.591,421.448,547.392,704.369,791.704,944.998,1061.773,1172.357,1375.519,1561.518,1664.135,1840.913,1990.158,2351.152,2587.594,2745.721,3097.859,3279.287,3441.541,3718.629,3828.743,3998.677,4186.479,4332.198,4645.388,4836.873,4922.954,5100.882,5197.908,5387.695,5464.006],"10":[0.0,160.661,355.934,616.957,717.536,876.185,1030.994,1207.224,1307.672,1394.929,1528.344,1712.358,1935.399,2170.691,2394.098,2630.54,2802.198,3018.996,3276.205,3586.364,3772.442,3938.223,4162.361,4369.755,4556.486],"11":[0.0,340.279,675.568,859.399,1034.244,1157.55,1356.323,1645.898,2101.664,2282.961,2464.99,2756.968,2983.692,3226.273,3439.387,3641.713,3858.563,4001.565,4312.325,4473.377,4799.576,5001.197,5346.648],"12":[0.0,152.092,346.346,531.797,835.583,1070.144,1305.489,1478.662,1693.71,1958.939,2230.803,2373.57,2520.307,2684.86,2876.11,3093.874,3229.588,3512.658,3781.675,4019.423,4164.697,4318.096,4462.43,4765.484,4892.447,5075.442],"13":[0.0,175.89,395.509,498.073,714.557,867.12,1192.822,1391.856,1521.431,1739.117,1823.134,2052.209,2284.001,2370.866,2456.555,2618.025,2814.761,2987.699,3086.345,3220.23,3283.167,3489.829,3625.543,3768.597,3898.694,4028.687,4193.005,4365.264,4536.739,4746.249],"14":[0.0,110.401,249.955,341.313,466.891,565.563,880.32,1038.081,1153.837,1343.833,1480.487,1607.215,1717.616,1856.752,1960.178,2073.348,2173.979,2283.779,2529.494,2616.698,2871.556,3007.975,3115.189,3277.051,3481.806,3687.319,3838.915,3891.246,4082.731,4326.644,4528.839,4686.234,4921.892,5083.127,5340.519,5550.447,5715.862],"15":[0.0,79.498,295.277,403.04,578.669,706.18,878.465,1064.334,1290.823,1439.049,1657.519],"16":[0.0,85.898,243.058,455.154,608.448,745.781,881.834,1128.986,1275.88,1574.963,1741.919,1943.696,2196.099,2420.368],"17":[0.0,141.591,297.341,401.185,509.0,608.508,710.367,789.682,913.771,1118.579,1138.544],"18":[0.0,139.136,227.62,339.719,431.939,546.18,670.243,768.549,857.268,1005.494,1115.425,1202.525,1302.791,1417.894,1516.958,1659.516,1753.173,1819.061,1897.54,2019.148,2147.26,2294.05,2411.243,2480.083,2595.682,2623.379,2680.229,2779.92,2881.283,2983.56,3115.956,3300.336,3400.732,3539.998,3695.695,3766.285,3901.555,4010.859,4168.62,4298.952,4388.142,4511.918,4616.781],"19":[0.0,31.799,83.633,119.167,161.806,227.642,273.886,350.485,393.96,491.065,590.625,625.114,663.234,698.559,738.952,766.754,820.835,902.188,1131.159,1199.581,1242.873,1305.026,1454.95,1491.424,1539.706,1638.378,1687.626,1774.125,1830.609,1885.421,1948.41,2078.455,2135.775,2220.106,2310.68,2449.685,2508.886,2667.196,2752.232,2822.692,2925.152,2992.373,3069.468,3107.51,3235.988,3330.977,3385.946,3429.656,3491.13,3579.614,3681.055,3770.062,3815.705,3855.811,3890.927,3996.574,4058.544,4122.003,4175.405,4265.822,4321.653,4357.239,4422.03,4474.962,4528.39,4598.144,4694.935,4730.835,4916.965,5094.004,5123.007,5244.066,5333.569,5442.821,5553.353,5599.911,5653.339,5740.439,6047.725,6120.902,6203.77,6278.018,6313.787,6387.747,6449.064,6506.515,6593.667,6627.79,6715.308,6943.495,7023.594,7093.505,7155.945,7183.042,7279.833,7330.649,7393.533,7444.114,7488.321,7536.786,7562.185,7605.242,7717.811,7809.117,7964.083,8136.002,8331.092,8498.91,8559.025,8681.965,8717.839,8763.665,8808.159,8841.577,8871.547,8941.824,9014.922,9026.763,9141.5,9821.788,9846.769,9878.019,9912.743,9933.805,9965.29,9990.741,10016.505,10043.654,10068.922,10100.694,10132.362,10151.125,10225.503,10241.08,10254.201,10335.998,10436.629,10481.071,10524.781,10633.014,10702.037,10758.156,10801.684,10870.394,10951.512,11044.993,11093.092,11173.374,11230.041,11271.818,11300.221],"20":[0.0,136.236,212.678,345.492,446.541,536.279,668.022,763.376,901.075,971.038,1096.747,1228.699,1345.683,1457.364,1614.158,1757.813,1896.635,2015.944,2114.956,2249.938,2383.222,2516.924,2630.93,2767.349,2903.663,3026.054,3146.146,3265.768,3396.048,3509.349,3657.993,3776.283],"21":[0.0,91.802,261.423,379.426,470.732,598.191,673.823,820.926,933.809,1069.523,1165.818,1229.46,1314.731],"22":[0.0,82.581,173.103,238.025,330.166,434.167,515.102,589.376,681.152],"23":[0.0,184.092,296.191,428.587,473.865,686.013,776.587,915.305,1044.619,1179.967,1387.961,1492.145,1530.135,1648.556,1838.944,1894.958,1997.157,2095.385,2150.354,2304.928,2349.135,2444.855,2591.462,2713.122,2846.955,2933.454,3058.51,3145.427,3343.181,3515.623,3754.102,3829.812,3931.593,4080.446,4193.512,4264.468,4430.667,4667.866,4802.9,4864.139,5057.975,5250.244,5407.143,5576.946,5780.656,5965.767,6051.535,6160.369,6308.595,6501.412,6587.911,6759.099,6865.66,6966.735,7084.738,7173.457,7252.537,7387.571,7504.79,7643.638,7792.779,7877.711,7959.43,8083.519,8164.167,8342.356,8534.703],"24":[0.0,107.214,352.015,537.309,747.707,959.803,1165.917,1370.359,1527.571,1701.397,1857.356,2029.746,2155.559,2315.54,2476.07,2631.95,2787.595,2971.374,3130.135,3238.838,3373.219,3480.302,3678.527,3969.173,4045.484,4279.862,4445.016,4601.131,4720.1,4949.071,5108.399,5387.473,5668.663,5840.034,6002.053,6144.193,6358.143,6486.986,6699.186,6812.617,6954.887,7078.245,7240.264,7333.973,7588.413,7631.993,7807.152,7856.296,8124.294,8408.671,8732.571,9127.628,9322.979],"25":[0.0,184.693,375.212,580.385,707.426,787.159],"26":[0.0,160.034,220.75,395.177,487.083,608.743,708.251,885.525,1012.618,1101.442,1225.897,1377.206,1547.375,1718.981,1891.24,1938.32,2327.996,2495.814,2701.51,2776.437,3129.568,3331.058,3517.501,3801.59,3970.192,4086.079,4239.19,4446.584,4624.459,4770.7,4926.841,5067.675,5308.244,5548.709,5756.808,5846.729,6108.327,6291.688,6452.087,6649.841,6946.286,7095.897,7205.567,7392.533,7603.767,7787.415,7956.304,8109.729,8321.172],"27":[0.0,126.858,465.569,702.951,998.717,1226.12,1444.407,1637.538,1815.518,2044.593,2180.045,2503.657,2590.339],"28":[0.0,75.763,219.287,252.836,369.454,463.659,524.898,622.219,707.333,823.167,927.377,1013.014,1089.691,1188.598,1253.703],"29":[0.0,122.679,336.473,467.955],"30":[0.0,98.907,195.019,279.872,386.224,538.865,631.32,735.347,828.272,940.972],"31":[0.0,158.414],"32":[0.0,114.006,173.129,232.748,308.824],"33":[0.0,107.54,201.616,281.904,387.176,480.748,586.74,714.26],"34":[0.0,101.18,187.966,307.223],"35":[0.0,106.378,245.096,358.449],"36":[0.0,121.66,229.762,376.865],"37":[0.0,107.501,263.277],"38":[0.0,146.659,218.085,283.895,369.401,438.189,519.96,602.227,756.54,878.148,965.587,1078.104,1174.843,1238.38,1381.539],"39":[0.0,131.665,273.883,411.347,456.155],"40":[0.0,132.161,266.856,368.402,505.056,764.146,976.712,1133.376,1329.929,1546.727,1765.379,1931.917,2204.173,2521.751,2699.208,2908.718,3067.237,3219.016,3404.415,3587.332,3768.812,4040.467,4242.14,4443.917,4678.791,4926.413,5331.815,5646.546,5747.02],"41":[0.0,225.523,397.808,567.194,761.579,967.353,1238.433,1432.217,1632.323,1923.387,2202.591,2384.019,2642.012,2843.319,3238.559,3457.447,3567.613],"42":[0.0,362.77,603.104,842.001,1105.767,1352.867,1651.533,1960.674,2297.896,2663.409,2908.21,3232.091,3586.476,3799.303,4000.715,4178.825,4379.584,4575.641,4818.457,5075.17,5323.21,5516.55,5870.856,6155.886,6409.229],"43":[0.0,288.608,424.296,627.092,908.412,1168.469,1541.453,1818.123,2170.444,2396.019,2608.533,2897.298,3169.266,3400.405,3601.582,3767.598,3957.646,4130.767,4390.51,4668.878,4849.836,5028.129],"44":[0.0,161.601,409.171,557.659,752.383,980.622,1073.965,1399.537,1594.209,1821.299,2076.523,2231.75,2377.338,2659.964,2802.417,3012.475,3237.266,3457.852,3628.622,3845.237,4040.327,4261.278,4445.344,4664.467,4824.083,4991.457,5173.773,5422.179,5613.246],"45":[0.0,193.47,346.163,495.957,637.339,779.296,914.748,1054.432,1256.209,1431.838,1554.961,1765.907,1871.658,1960.978,2087.888,2285.407,2437.917],"46":[0.0,174.192,274.353,396.927,531.544,619.166,740.46,976.223,1055.408,1220.274,1394.362,1572.42,1732.088,1803.985,2016.368,2331.517,2442.832],"47":[0.0,156.664,255.911,357.221,470.704,610.265,717.401,845.931,982.716,1082.564,1193.148,1374.471,1536.934,1629.154],"48":[0.0,124.873,277.279,457.923,613.333,734.523,823.425],"49":[0.0,139.789,268.267,383.135,543.9,696.306,818.044],"50":[0.0,166.303,320.25,443.138,576.135],"51":[0.0,172.808,302.984,432.376,536.037],"52":[0.0,70.826,197.24,276.608,374.287,487.222],"53":[0.0,84.853,184.962,279.951],"54":[0.0,130.097,205.99,298.811,382.645,518.359,657.312],"55":[0.0,116.906,255.023,351.684,469.243],"56":[0.0,107.867,188.384,280.708],"57":[0.0,120.328],"58":[0.0,92.925,214.428,317.41,419.635,503.052,613.688,778.789,869.441,1030.755,1228.457,1474.146,1648.573,1792.515],"59":[0.0,146.189,289.609,382.848,480.971,587.271],"60":[0.0,161.862,313.902,450.321,562.655,648.292],"61":[0.0,123.88,268.684,388.541],"62":[0.0,64.243,240.917,385.225,522.323,647.3],"63":[0.0,79.002],"64":[0.0,89.634],"65":[0.0,184.667],"66":[0.0,129.627,323.75,486.5,571.223,666.813,784.267,896.418,977.849,1104.942,1181.384,1321.669,1439.306,1550.909,1694.616,1753.216,1883.313,2013.227,2205.391,2348.445,2447.77,2625.776,2762.456]};
+const AUDIO_BOOKS=new Set();
+const FRATES=[0.8,1,1.25,1.5,1.75,2];
+let prvOnly=false;
+function prvSet(){const n=new Date(),d=n.getDate(),a=$('nPrv');a.textContent='잠'+d;a.href='#ch-20-'+d;const t=$('tPrv');if(t){t.href='#ch-20-'+d;$('tPrvM').textContent=(n.getMonth()+1)+'월';$('tPrvD').textContent=d;$('tPrvT').textContent='잠언 '+d+'장'}}
+prvSet();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')prvSet()});
+const prvGo=()=>{prvSet();prvOnly=true;if(location.hash===$('nPrv').getAttribute('href')){filePlay()}else autoF=true};$('nPrv').addEventListener('click',prvGo);
+let amode='tts',fState='idle',FQ=[],fIdx=0,au=null,autoF=false,fBusy=false;
+function hasAudio(){if(!cur)return false;if(cur.k==='c')return AUDIO_BOOKS.has(cur.b);return PLAN[cur.d-1][cur.p].s.every(g=>AUDIO_BOOKS.has(g[0]))}
+const useFile=()=>hasAudio()&&(S.src!=='tts'||!tts);
+function viewChapters(){if(cur.k==='c')return[[cur.b,cur.c]];const o=[];for(const [b,c1,v1,c2] of PLAN[cur.d-1][cur.p].s)for(let c=c1;c<=c2;c++)o.push([b,c]);return o}
+const fSrc=b=>'a/'+pad2(b)+'.webm';
+const chS=(b,c)=>AIDX[b][c-1],chE=(b,c)=>AIDX[b][c];
+function chVs(b,c){return[...$('rText').querySelectorAll('.vs[data-b="'+b+'"][data-c="'+c+'"]')]}
+const LEAD=2.5;
+function lens(L){return L.map(x=>Math.max(4,x.querySelector('.vt').textContent.length))}
+let VT=null;fetch('vt.json').then(r=>r.json()).then(j=>VT=j).catch(()=>{});
+function vtOf(b,c){return VT&&VT[b]&&VT[b][c-1]}
+function verseTime(b,c,v){const T=vtOf(b,c);if(T&&T[v-1]!=null)return Math.max(0,T[v-1]/10-.15);const L=chVs(b,c),d=chE(b,c)-chS(b,c);if(!L.length||!d)return 0;const ln=lens(L),tot=ln.reduce((a,x)=>a+x,0);let acc=0;for(let i=0;i<L.length;i++){if(+L[i].dataset.v>=v)break;acc+=ln[i]}return Math.max(0,LEAD+(d-LEAD)*acc/tot-.3)}
+function verseAt(b,c,t){const T=vtOf(b,c);if(T){let k=0;for(let i=0;i<T.length;i++){if(T[i]/10<=t+.15)k=i;else break}const L=chVs(b,c);return L.find(x=>+x.dataset.v===k+1)||L[L.length-1]||null}const L=chVs(b,c),d=chE(b,c)-chS(b,c);if(!L.length||!d)return null;const ln=lens(L),tot=ln.reduce((a,x)=>a+x,0),f=(t-LEAD)/(d-LEAD)*tot;let acc=0;for(let i=0;i<L.length;i++){acc+=ln[i];if(acc>f)return L[i]}return L[L.length-1]}
+function rel(){const [b,c]=FQ[fIdx]||[];if(!b||!au)return 0;return Math.max(0,au.currentTime-chS(b,c))}
+function auEl(){if(au)return au;au=new Audio();au.preload='auto';
+  au.addEventListener('play',()=>{if(amode==='file'){fState='playing';fUpd()}});
+  au.addEventListener('pause',()=>{if(amode==='file'&&fState!=='idle'){fState='paused';fUpd()}});
+  au.addEventListener('timeupdate',fTick);au.addEventListener('ended',fEnded);
+  au.addEventListener('error',()=>{if(amode==='file'&&fState!=='idle')toast('녹음 파일을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.')});
+  return au}
+function fLoad(i,opt){const a=auEl();fIdx=i;const [b,c]=FQ[i];
+  playInfo=cur.k==='d'?pad2(cur.d)+'번 · PART'+(cur.p+1)+' '+PLAN[cur.d-1][cur.p].l:NM[b-1]+' '+c+unit(b);
+  const off=opt&&opt.v?verseTime(b,c,opt.v):(opt&&opt.t?opt.t:0);
+  const go=()=>{try{a.currentTime=chS(b,c)+Math.min(off,Math.max(0,chE(b,c)-chS(b,c)-1))}catch(e){}a.playbackRate=S.frate||1};
+  const want=new URL(fSrc(b),location.href).href;
+  if(a.src!==want){a.src=want;try{a.preservesPitch=true}catch(e){}a.addEventListener('loadedmetadata',go,{once:true})}else go();
+  a.playbackRate=S.frate||1;fState='playing';const p=a.play();if(p&&p.catch)p.catch(()=>{fState='paused';fUpd()});msFile();fUpd()}
+function filePlay(fromEl){
+  if(tts&&ttsState!=='idle'){playTok++;try{tts.stop()}catch(e){}}try{msAudio&&msAudio.pause()}catch(e){}
+  amode='file';FQ=viewChapters();let i=0,opt=null;
+  if(fromEl){i=Math.max(0,FQ.findIndex(x=>x[0]===+fromEl.dataset.b&&x[1]===+fromEl.dataset.c));opt={v:+fromEl.dataset.v}}
+  else if(S.lpA&&S.lpA.h===location.hash){const k=FQ.findIndex(x=>x[0]===S.lpA.b&&x[1]===S.lpA.c);if(k>=0){i=k;opt={t:S.lpA.t}}}
+  wakeOff();fLoad(i,opt)}
+function fileStop(){autoF=false;prvOnly=false;fState='idle';try{au&&au.pause()}catch(e){}document.querySelectorAll('.vs.now').forEach(x=>x.classList.remove('now'));try{navigator.mediaSession&&(navigator.mediaSession.playbackState='none')}catch(e){}fUpd()}
+let lastNow=null,lpSave=0;
+function fTick(){if(amode!=='file'||!au||fState==='idle'||fBusy)return;const [b,c]=FQ[fIdx]||[];if(!b)return;
+  if(au.currentTime>=chE(b,c)-0.08&&!au.seeking){fEnded();return}
+  const t=rel(),v=verseAt(b,c,t);if(v&&v!==lastNow){document.querySelectorAll('.vs.now').forEach(x=>x.classList.remove('now'));v.classList.add('now');lastNow=v;const r=v.getBoundingClientRect();if(document.visibilityState==='visible'&&(r.top<80||r.bottom>innerHeight-120))v.scrollIntoView({block:'center',behavior:'smooth'})}
+  progFile();const now=Date.now();if(now-lpSave>3000){lpSave=now;S.lpA={h:location.hash,b,c,t:Math.max(0,t-2)};try{localStorage.setItem(KEY,JSON.stringify({...S,done:[...done]}))}catch(e){}clearTimeout(fTick.t);fTick.t=setTimeout(persist,5000)}
+  try{const d=chE(b,c)-chS(b,c);navigator.mediaSession&&navigator.mediaSession.setPositionState({duration:d,playbackRate:au.playbackRate,position:Math.min(t,d)})}catch(e){}}
+function fEnded(){if(amode!=='file'||fBusy)return;fBusy=true;setTimeout(()=>fBusy=false,400);
+  if(S.rep1){const [b,c]=FQ[fIdx];au.currentTime=chS(b,c)+0.01;if(au.paused||au.ended)au.play().catch(()=>{});return}
+  if(fIdx<FQ.length-1){const [b,c]=FQ[fIdx],[nb,nc]=FQ[fIdx+1];if(nb===b&&nc===c+1&&!au.ended){fIdx++;playInfo=playInfo;fUpd();return}fLoad(fIdx+1);return}
+  S.lpA=null;persist();document.querySelectorAll('.vs.now').forEach(x=>x.classList.remove('now'));
+  if(cur.k==='d'){if(cur.p<3){autoF=true;au.pause();go(cur.d,cur.p+1)}else{au.pause();fState='idle';fUpd();toast(pad2(cur.d)+'번 분량을 다 들었어요. 아래에서 읽음 표시를 해 주세요.',5000)}}
+  else{if(prvOnly&&cur.b===20&&cur.c===new Date().getDate()){prvOnly=false;au.pause();fState='idle';fUpd();toast('오늘의 잠언을 다 들었어요.',3000);return}let b=cur.b,c=cur.c+1;if(c>NCH[b-1]){b++;c=1}if(b<=66&&AUDIO_BOOKS.has(b)){autoF=true;location.hash='#ch-'+b+'-'+c}else{au.pause();fState='idle';fUpd()}}}
+function progFile(){const [b,c]=FQ[fIdx]||[];const d=b?chE(b,c)-chS(b,c):0,t=rel();
+  $('pFill').style.width=(d?Math.min(100,t/d*100):0)+'%';$('pBar').setAttribute('aria-valuenow',d?Math.round(t/d*100):0);
+  $('plS').textContent=(fState==='paused'?'잠시 멈춤 · ':'')+(b?META.ab[b-1]+c+(FQ.length>1?' ('+(fIdx+1)+'/'+FQ.length+')':'')+' · ':'')+fmtT(t*1000)+' / '+fmtT(d*1000)}
+function fUpd(){repUpd();const on=fState!=='idle';$('player').hidden=!on;if(!on)$('rateMenu').hidden=true;document.body.classList.toggle('playing',on);
+  $('plIco').innerHTML=fState==='paused'?'<path d="M8 5v14l11-7z"/>':'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+  $('plPP').setAttribute('aria-label',fState==='paused'?'이어 듣기':'일시정지');$('plT').textContent=playInfo||'듣는 중';
+  $('plRate').textContent=((S.frate||1)===1?'1.0':String(S.frate))+'배 ▾';progFile();lsUpd();
+  try{const ms=navigator.mediaSession;if(ms)ms.playbackState=fState==='playing'?'playing':fState==='paused'?'paused':'none'}catch(e){}}
+function fSeekFrac(ev){const [b,c]=FQ[fIdx]||[];if(!au||!b)return;const rc=$('pBar').getBoundingClientRect(),f=Math.max(0,Math.min(1,(ev.clientX-rc.left)/rc.width));au.currentTime=chS(b,c)+f*(chE(b,c)-chS(b,c)-0.2);progFile()}
+function fSeekVerse(el){const b=+el.dataset.b,c=+el.dataset.c,i=FQ.findIndex(x=>x[0]===b&&x[1]===c);if(i<0){filePlay(el);return}
+  if(i!==fIdx){fLoad(i,{v:+el.dataset.v});return}au.currentTime=chS(b,c)+verseTime(b,c,+el.dataset.v);if(au.paused)au.play().catch(()=>{})}
+function msFile(){const ms=navigator.mediaSession;if(!ms)return;
+  try{ms.metadata=new MediaMetadata({title:playInfo||'말씀 듣기',artist:'꿈양 성경읽기',album:'개역한글'})}catch(e){}
+  const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+  const cw=()=>{const [b,c]=FQ[fIdx];return[chS(b,c),chE(b,c)]};
+  h('play',()=>{if(amode==='file'){au.play().catch(()=>{})}else if(ttsState==='speaking')return;else resumeOrRestart()});
+  h('pause',()=>{if(amode==='file'){au.paused?au.play().catch(()=>{}):au.pause()}else if(ttsState==='speaking'){try{tts.pause()}catch(e){}}else resumeOrRestart()});
+  h('stop',()=>{amode==='file'?fileStop():stopPlay()});
+  h('seekbackward',d=>{if(amode==='file'){const [s]=cw();au.currentTime=Math.max(s,au.currentTime-((d&&d.seekOffset)||10))}});
+  h('seekforward',d=>{if(amode==='file'){const [s,e]=cw();au.currentTime=Math.min(e-0.2,au.currentTime+((d&&d.seekOffset)||10))}});
+  h('seekto',d=>{if(amode==='file'&&d&&typeof d.seekTime==='number'){const [s,e]=cw();au.currentTime=Math.min(e-0.2,s+d.seekTime)}});
+  h('nexttrack',()=>{if(amode==='file'){if(fIdx<FQ.length-1)fLoad(fIdx+1)}else verseJump(1)});
+  h('previoustrack',()=>{if(amode==='file'){if(rel()>5||fIdx===0)au.currentTime=cw()[0];else fLoad(fIdx-1)}else verseJump(-1)});
+}
+
+/* ---------- 듣기 (Claude 음성) ---------- */
+let tts=null,ttsState='idle',playTok=0,autoPlay=false,playInfo='',curLid=null,PL=[],posMs=0,lineT0=0,msPerChar=150;
+function chLines(){const c=PL.find(l=>l.id===curLid);if(!c)return null;const L=PL.filter(l=>l.ch===c.ch);return{c,L,i:L.indexOf(c)}}
+function fmtT(ms){const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function progUpd(){const x=chLines(),r=S.rate||1,st=ttsState==='paused'?'잠시 멈춤 · ':'';
+  if(!x){$('pFill').style.width='0';$('plS').textContent=st+'읽는 중';return}
+  const len=l=>Math.max(4,l.text.length)*msPerChar/r;
+  const tot=x.L.reduce((a,l)=>a+len(l),0),done=x.L.slice(0,x.i).reduce((a,l)=>a+len(l),0)+Math.min(posMs,len(x.c));
+  const pc=Math.min(100,done/tot*100);$('pFill').style.width=pc+'%';$('pBar').setAttribute('aria-valuenow',Math.round(pc));
+  const [b,c]=x.c.ch.split(':').map(Number),vs=x.L.filter(l=>l.v),cv=x.c.v||1;
+  $('plS').textContent=st+(b&&cur&&cur.k==='d'?META.ab[b-1]+c+' · ':'')+cv+'/'+vs.length+'절 · '+fmtT(done)+' / '+fmtT(tot)}
+function seekBar(ev){const x=chLines();if(!x)return;const rc=$('pBar').getBoundingClientRect(),f=Math.max(0,Math.min(1,(ev.clientX-rc.left)/rc.width)),r=S.rate||1;
+  const len=l=>Math.max(4,l.text.length)*msPerChar/r,tot=x.L.reduce((a,l)=>a+len(l),0);let acc=0,tgt=x.L[0];
+  for(const l of x.L){if(acc+len(l)/2>=f*tot){tgt=l;break}acc+=len(l);tgt=l}
+  const el=document.querySelector('.vs[data-lid="'+tgt.id+'"]')||document.querySelector('[data-lid="'+tgt.id+'"]');if(el)startPlay(el)}
+function resumeOrRestart(){
+  if(ttsState==='paused'){try{tts.resume()}catch(e){}return}
+  if(ttsState==='idle')startPlay(lpEl()||undefined)}
+function lpEl(){const l=S.lp;if(!l||l.h!==location.hash)return null;return $('rText').querySelector('.vs[data-b="'+l.b+'"][data-c="'+l.c+'"][data-v="'+l.v+'"]')}
+function saveLp(id){const el=document.querySelector('.vs[data-lid="'+id+'"]');if(!el)return;S.lp={h:location.hash,b:+el.dataset.b,c:+el.dataset.c,v:+el.dataset.v};try{localStorage.setItem(KEY,JSON.stringify({...S,done:[...done]}))}catch(e){}clearTimeout(saveLp.t);saveLp.t=setTimeout(persist,4000)}
+const curVoice=()=>(VOICES.some(v=>v[0]===S.voice)?S.voice:'rounded');
+/* 이어폰·잠금화면 버튼: 소리 없는 오디오로 미디어 세션을 잡아 둠 */
+let msAudio=null;
+function silentWav(){const sr=8000,n=sr*10,b=new ArrayBuffer(44+n*2),d=new DataView(b);const w=(o,t)=>{for(let i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)d.setInt16(44+i*2,(i&1)?1:-1,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function chAdj(b,c,st){c+=st;if(c<1){b--;if(b<1)return null;c=NCH[b-1]}else if(c>NCH[b-1]){b++;c=1;if(b>66)return null}return [b,c]}
+function chJump(st){
+ if(amode==='file'&&fState!=='idle'){const n=fIdx+st;if(n>=0&&n<FQ.length){fLoad(n);return}const cc=FQ[fIdx];const t=cc&&chAdj(cc[0],cc[1],st);if(!t){toast(st>0?'마지막 장이에요.':'첫 장이에요.',1800);return}prvOnly=false;autoF=true;location.hash='#ch-'+t[0]+'-'+t[1];return}
+ const all=[...$('rText').querySelectorAll('.vs')],now=document.querySelector('.vs.now')||all[0];
+ if(now&&ttsState!=='idle'){const K=e=>+e.dataset.b*1000+ +e.dataset.c,k=K(now);let tg=null;if(st>0)tg=all.find(e=>K(e)>k);else{const pv=all.filter(e=>K(e)<k);if(pv.length){const pk=K(pv[pv.length-1]);tg=all.find(e=>K(e)===pk)}}if(tg){startPlay(tg);return}
+  const t=chAdj(+now.dataset.b,+now.dataset.c,st);if(!t){toast(st>0?'마지막 장이에요.':'첫 장이에요.',1800);return}autoPlay=true;location.hash='#ch-'+t[0]+'-'+t[1]}}
+function verseJump(step){const all=[...$('rText').querySelectorAll('.vs')];let i=all.findIndex(x=>x.dataset.lid===curLid);if(i<0)i=all.findIndex(x=>x.classList.contains('now'));const t=all[Math.max(0,Math.min(all.length-1,(i<0?0:i)+step))];if(t)startPlay(t)}
+function msStart(){
+  try{if(!msAudio){msAudio=new Audio(silentWav());msAudio.loop=true;msAudio.volume=1}const p=msAudio.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+  const ms=navigator.mediaSession;if(!ms)return;
+  try{ms.metadata=new MediaMetadata({title:playInfo||'말씀 듣기',artist:'꿈양 성경읽기',album:'개역한글'})}catch(e){}
+  const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+  h('play',()=>{if(ttsState==='speaking')return;resumeOrRestart()});
+  h('pause',()=>{if(ttsState==='speaking'){try{tts.pause()}catch(e){}}else resumeOrRestart()});
+  h('stop',()=>stopPlay());
+  h('nexttrack',()=>verseJump(1));h('previoustrack',()=>verseJump(-1));
+}
+let wl=null,wlNote=false;
+async function wakeOn(){if(wl||!('wakeLock' in navigator))return;try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}catch(e){wl=null;if(!wlNote){wlNote=true;toast('이 화면에서는 화면 켜두기가 막혀 있어요. 들을 때는 화면을 켜 두세요.',5000)}}}
+function wakeOff(){try{wl&&wl.release()}catch(e){}wl=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(ttsState!=='idle')wakeOn();lsUpd()}});
+function msSync(){if(amode==='file')return;const ms=navigator.mediaSession;
+  if(ttsState==='speaking')wakeOn();else if(ttsState==='idle')wakeOff();
+  if(ttsState==='speaking'){try{msAudio&&msAudio.paused&&msAudio.play().catch(()=>{})}catch(e){}if(ms)ms.playbackState='playing';try{ms&&(ms.metadata=new MediaMetadata({title:playInfo||'말씀 듣기',artist:'꿈양 성경읽기',album:'개역한글'}))}catch(e){}}
+  else if(ttsState==='paused'){if(ms)ms.playbackState='paused'}
+  else if(!autoPlay){try{msAudio&&msAudio.pause()}catch(e){}if(ms)ms.playbackState='none'}}
+function lsUpd(){const r=$('lsRow');const ha=hasAudio();if((!tts&&!ha)||$('vRead').hidden){r.hidden=true;return}r.hidden=false;
+  $('srcSeg').hidden=!(ha&&tts);$('srcSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.src==='tts')===!useFile())));
+  const on=(amode==='file'?fState:ttsState)!=='idle';
+  if(useFile()&&!on){const l=S.lpA&&S.lpA.h===location.hash?S.lpA:null;document.querySelectorAll('.vs.resume').forEach(x=>x.classList.remove('resume'));$('lsRestart').hidden=!l;$('lsPlay').classList.remove('on');$('lsTxt').textContent=l?(l.c+'장 '+fmtT(l.t*1000)+'부터 이어 듣기'):(cur&&cur.k==='d'?'이 파트 녹음 듣기':'이 장 녹음 듣기');$('lsPlay').querySelector('svg').innerHTML='<path d="M8 5v14l11-7z"/>';return}
+  const lp=!on&&!useFile()&&lpEl();document.querySelectorAll('.vs.resume').forEach(x=>x.classList.remove('resume'));if(lp)lp.classList.add('resume');$('lsRestart').hidden=!lp;
+  $('lsPlay').classList.toggle('on',on);$('lsTxt').textContent=on?'듣기 멈춤':lp?(lp.dataset.c+'장 '+lp.dataset.v+'절부터 이어 듣기'):(cur&&cur.k==='d'?'이 파트 듣기':'이 장 듣기');
+  $('lsPlay').querySelector('svg').innerHTML=on?'<rect x="6" y="6" width="12" height="12" rx="2"/>':'<path d="M8 5v14l11-7z"/>'}
+function miniUpd(){$('player').classList.toggle('mini',!!S.plMin);if(S.plMin)$('rateMenu').hidden=true}
+setInterval(()=>{const f=$('pFill');if(f&&!$('player').hidden)$('player').style.setProperty('--pc',parseFloat(f.style.width)||0)},500);
+function repUpd(){miniUpd();$('plRep').setAttribute('aria-pressed',S.rep1?'true':'false')}
+function playerUpd(){repUpd();if(amode==='file')return fUpd();const on=ttsState!=='idle';$('player').hidden=!on;if(!on)$('rateMenu').hidden=true;document.body.classList.toggle('playing',on);
+  $('plIco').innerHTML=ttsState==='paused'?'<path d="M8 5v14l11-7z"/>':'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+  $('plPP').setAttribute('aria-label',ttsState==='paused'?'이어 듣기':'일시정지');
+  $('plT').textContent=playInfo||'듣는 중';progUpd();$('plRate').textContent=((S.rate||1)===1?'1.0':String(S.rate))+'배 ▾';lsUpd()}
+function buildLines(){const out=[];let n=0;
+  for(const el of $('rText').children){
+    if(el.tagName==='H3'){const id='h'+(n++);el.dataset.lid=id;const nx=el.nextElementSibling&&el.parentNode.querySelector('[data-lid="'+id+'"] ~ .vs');out.push({id,ch:nx?nx.dataset.b+':'+nx.dataset.c:'',text:el.textContent.replace(/\s+/g,' ').trim()})}
+    else if(el.classList.contains('vs')){const id='v'+(n++);el.dataset.lid=id;const ps=el.querySelector('.ps');out.push({id,ch:el.dataset.b+':'+el.dataset.c,v:+el.dataset.v,text:(ps?ps.textContent+'. ':'')+el.querySelector('.vt').textContent})}}
+  PL=out;return out}
+function markLine(id){document.querySelectorAll('.vs.now').forEach(x=>x.classList.remove('now'));const el=document.querySelector('[data-lid="'+id+'"]');if(!el)return;
+  if(el.classList.contains('vs'))el.classList.add('now');const r=el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-120)el.scrollIntoView({block:'center',behavior:'smooth'})}
+async function startPlay(fromEl){
+  if(!tts||!cur)return;if(amode==='file'){fileStop()}amode='tts';let L=buildLines();if(fromEl&&fromEl.dataset.lid){const i=L.findIndex(l=>l.id===fromEl.dataset.lid);if(i>0)L=L.slice(i)}if(!L.length)return;const my=++playTok;
+  playInfo=cur.k==='d'?pad2(cur.d)+'번 · PART'+(cur.p+1)+' '+PLAN[cur.d-1][cur.p].l:NM[cur.b-1]+' '+cur.c+unit(cur.b);
+  msStart();
+  const ln=l=>({...l,voice:curVoice(),language:'ko',rate:S.rate||1});
+  try{
+    const ps=[tts.speak(L.slice(0,15).map(ln))];
+    for(let i=15;i<L.length;i+=15)ps.push(tts.add(L.slice(i,i+15).map(ln)));
+    await Promise.all(ps);
+    if(my!==playTok)return;
+    document.querySelectorAll('.vs.now').forEach(x=>x.classList.remove('now'));S.lp=null;persist();
+    if(S.rep1){const L=document.querySelectorAll('.vs'),z=L[L.length-1];if(z){const f=document.querySelector('.vs[data-b="'+z.dataset.b+'"][data-c="'+z.dataset.c+'"]');startPlay(f||undefined)}return}
+    if(cur.k==='d'){if(cur.p<3){autoPlay=true;go(cur.d,cur.p+1)}else toast(pad2(cur.d)+'번 분량을 다 들었어요. 아래에서 읽음 표시를 해 주세요.',5000)}
+    else{let b=cur.b,c=cur.c+1;if(c>NCH[b-1]){b++;c=1}if(b<=66){autoPlay=true;location.hash='#ch-'+b+'-'+c}}
+  }catch(e){if(my!==playTok)return;const c=e&&e.code;
+    if(c==='rate_limited')toast('잠깐 쉬었다가 다시 눌러 주세요.');
+    else if(c==='busy')toast('다른 음성 기능을 쓰는 중이에요. 잠시 후 다시 눌러 주세요.');
+    else if(c==='not_granted'){toast('음성 읽기가 꺼져 있어요.');tts=null;lsUpd()}
+  }
+}
+function stopPlay(){playTok++;autoPlay=false;try{tts&&tts.stop()}catch(e){}document.querySelectorAll('.vs.now').forEach(x=>x.classList.remove('now'))}
+(async()=>{try{if(window.claude&&claude.use)tts=await claude.use('tts')}catch(e){tts=null}
+  if(!tts)return;
+  try{tts.onState(o=>{ttsState=o.state||'idle';msSync();if(ttsState==='idle')document.querySelectorAll('.vs.now').forEach(x=>x.classList.remove('now'));playerUpd()})}catch(e){}
+  try{tts.onLine(o=>{if(o&&o.id){const now=Date.now();if(lineT0&&curLid){const p=PL.find(l=>l.id===curLid);if(p){const d=(now-lineT0)*(S.rate||1)/Math.max(4,p.text.length);if(d>40&&d<600)msPerChar=msPerChar*.7+d*.3}}lineT0=now;posMs=0;curLid=o.id;markLine(o.id);saveLp(o.id);progUpd()}})}catch(e){}
+  try{tts.onPosition(o=>{if(o&&typeof o.ms==='number'){posMs=o.ms;progUpd()}})}catch(e){}
+  lsUpd()})();
+
+/* ---------- 구절 선택 / 복사 ---------- */
+function afterRender(){lsUpd();if(autoF){autoF=false;filePlay();return}if(autoPlay){autoPlay=false;startPlay()}}
+function addHint(){const h=$('rText').querySelector('h3');if(h&&!$('rText').querySelector('.hint')){const p=document.createElement('p');p.className='hint';p.textContent='구절을 누르면 선택돼요(여기부터 듣기 · 카톡 · 복사) · 길게 누른 채 끌면 여러 구절 · 듣는 중에 누르면 그 구절부터 읽어요';h.after(p)}selUpd()}
+const vsAll=()=>[...$('rText').querySelectorAll('.vs')];
+const selected=()=>vsAll().filter(x=>x.classList.contains('sel'));
+function refOf(list){
+  const g=[];for(const p of list){const k=p.dataset.b+':'+p.dataset.c,last=g[g.length-1];if(last&&last.k===k)last.v.push(+p.dataset.v);else g.push({k,b:+p.dataset.b,c:+p.dataset.c,v:[+p.dataset.v]})}
+  return g.map(x=>{const r=[];let a=x.v[0],z=a;for(const v of x.v.slice(1)){if(v===z+1)z=v;else{r.push(a===z?a:a+'-'+z);a=z=v}}r.push(a===z?a:a+'-'+z);return NM[x.b-1]+' '+x.c+':'+r.join(',')}).join('; ');
+}
+function selUpd(){const l=selected();$('selbar').hidden=!l.length;if(!l.length)return;$('selN').textContent=l.length+'구절 선택';$('selR').textContent=refOf(l)}
+function selClear(){vsAll().forEach(x=>x.classList.remove('sel'));selUpd()}
+function doCopy(){
+  const l=selected();if(!l.length)return;const ref=refOf(l);let txt;
+  if(l.length===1)txt=l[0].querySelector('.vt').textContent+' ('+ref+')';
+  else{const multi=new Set(l.map(p=>p.dataset.b+':'+p.dataset.c)).size>1;
+    txt=ref+'\n'+l.map(p=>(multi?p.dataset.c+':':'')+p.dataset.v+' '+p.querySelector('.vt').textContent).join('\n')}
+  copyText(txt).then(ok=>{if(ok){toast('복사했어요 · '+ref);selClear()}else toast('복사가 막혀 있어요. 잠시 후 다시 눌러 주세요.')});
+}
+function selText(){const l=selected();if(!l.length)return null;const ref=refOf(l);
+  if(l.length===1)return{ref,txt:l[0].querySelector('.vt').textContent+' ('+ref+')'};
+  const multi=new Set(l.map(p=>p.dataset.b+':'+p.dataset.c)).size>1;
+  return{ref,txt:ref+'\n'+l.map(p=>(multi?p.dataset.c+':':'')+p.dataset.v+' '+p.querySelector('.vt').textContent).join('\n')}}
+async function doKakao(){
+  const x=selText();if(!x)return;
+  const ok=await copyText(x.txt);selClear();
+  const a=document.createElement('a');a.href='kakaotalk://launch';a.rel='noopener';document.body.appendChild(a);
+  try{a.click()}catch(e){}a.remove();
+  toast(ok?'복사했어요. 카톡 대화방 입력칸을 길게 눌러 붙여넣기 하세요.':'복사가 막혀 있어요. 잠시 후 다시 눌러 주세요.',5000);
+}
+let drag=null,skipClick=false,lpT=null;
+function dragTo(x,y){const el=document.elementFromPoint(x,y),p=el&&el.closest('.vs');if(!p||!drag)return;const all=drag.all,i=all.indexOf(p);if(i<0)return;
+  const lo=Math.min(drag.a,i),hi=Math.max(drag.a,i);all.forEach((q,k)=>q.classList.toggle('sel',drag.base.has(q)||(k>=lo&&k<=hi)));selUpd();
+  if(y>innerHeight-90)scrollBy(0,14);else if(y<110)scrollBy(0,-14)}
+function dragStart(p){const all=vsAll();drag={all,a:all.indexOf(p),base:new Set(selected())};p.classList.add('sel');selUpd();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
+// 터치: 길게 누른 뒤 끌기
+let t0=null;
+document.addEventListener('touchstart',e=>{const p=e.target.closest&&e.target.closest('.vs');if(!p||e.touches.length>1)return;const t=e.touches[0];t0={x:t.clientX,y:t.clientY};
+  clearTimeout(lpT);lpT=setTimeout(()=>{dragStart(p)},380)},{passive:true});
+document.addEventListener('touchmove',e=>{const t=e.touches[0];if(drag){e.preventDefault();dragTo(t.clientX,t.clientY);return}
+  if(t0&&Math.hypot(t.clientX-t0.x,t.clientY-t0.y)>8){clearTimeout(lpT);t0=null}},{passive:false});
+document.addEventListener('touchend',()=>{clearTimeout(lpT);t0=null;if(drag){drag=null;skipClick=true;setTimeout(()=>skipClick=false,400)}});
+document.addEventListener('touchcancel',()=>{clearTimeout(lpT);t0=null;drag=null});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.vs'))e.preventDefault()});
+// 마우스: 누른 채 끌기
+let m0=null;
+document.addEventListener('mousedown',e=>{const p=e.target.closest('.vs');if(!p||e.button)return;m0={x:e.clientX,y:e.clientY,p}});
+document.addEventListener('mousemove',e=>{if(!m0)return;if(!drag&&Math.hypot(e.clientX-m0.x,e.clientY-m0.y)>6)dragStart(m0.p);if(drag)dragTo(e.clientX,e.clientY)});
+document.addEventListener('mouseup',()=>{m0=null;if(drag){drag=null;skipClick=true;setTimeout(()=>skipClick=false,400)}});
+
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#rateMenu,#plRate'))$('rateMenu').hidden=true;
+  if(e.target.closest('.vs')){if(skipClick){skipClick=false;return}const vp=e.target.closest('.vs');if(amode==='file'&&fState!=='idle'&&!selected().length){fSeekVerse(vp);return}if(amode==='tts'&&tts&&ttsState!=='idle'&&!selected().length){startPlay(vp);return}vp.classList.toggle('sel');selUpd();return}
+  if(e.target.closest('#selCopy')){doCopy();return}
+  if(e.target.closest('#selKakao')){doKakao();return}
+  if(e.target.closest('#selPlay')){const f=selected()[0];selClear();if(f){useFile()?(amode==='file'&&fState!=='idle'?fSeekVerse(f):filePlay(f)):startPlay(f)}return}
+  if(e.target.closest('#selX')){selClear();return}
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.ck){const d=+t.dataset.ck;done.has(d)?done.delete(d):done.add(d);persist();drawHero();drawGrid();return}
+  if(t.dataset.font){S.font=t.dataset.font;applyView();drawPop();return}
+  if(t.dataset.fs){S.fs=+t.dataset.fs;applyView();drawPop();return}
+  if(t.dataset.voice!==undefined){S.voice=t.dataset.voice;drawPop();if(tts){tts.speak([{text:'태초에 하나님이 천지를 창조하시니라',voice:curVoice(),language:'ko',rate:S.rate||1}]).catch(()=>{})}return}
+  if(t.dataset.src){S.src=t.dataset.src;persist();if(amode==='file'&&fState!=='idle')fileStop();if(ttsState!=='idle')stopPlay();lsUpd();return}
+  if(t.id==='lsPlay'&&amode==='file'&&fState!=='idle'){fileStop();return}
+  if(t.id==='lsPlay'&&useFile()){filePlay();return}
+  if(t.id==='lsRestart'&&useFile()){S.lpA=null;persist();filePlay();return}
+  if(t.id==='lsPlay'){if(ttsState==='idle'){const lp=lpEl();if(lp){lp.scrollIntoView({block:'center'})}startPlay(lp||undefined)}else stopPlay();return}
+  if(t.id==='lsRestart'){S.lp=null;persist();startPlay();return}
+  if(t.id==='plPP'&&amode==='file'){au.paused?au.play().catch(()=>{}):au.pause();return}
+  if(t.id==='plMin'||t.id==='plMax'){S.plMin=t.id==='plMin';persist();miniUpd();if(!S.plMin)$('rateMenu').hidden=true;return}
+  if(t.id==='plPrev'){chJump(-1);return}if(t.id==='plNext'){chJump(1);return}
+  if(t.id==='plRep'){S.rep1=!S.rep1;repUpd();persist();toast(S.rep1?'지금 듣는 장을 계속 반복해요.':'반복을 끄고 순서대로 들어요.',2200);return}
+  if(t.id==='plStop'&&amode==='file'){fileStop();return}
+  if(t.id==='plPP'){if(ttsState==='speaking'){try{tts.pause()}catch(e){}}else resumeOrRestart();return}
+  if(t.id==='plStop'){stopPlay();return}
+  if(t.id==='plRate'){const m=$('rateMenu');if(!m.hidden){m.hidden=true;return}const RR=amode==='file'?FRATES:RATES,cr=amode==='file'?(S.frate||1):(S.rate||1);m.innerHTML=RR.map(r=>'<button data-rate="'+r+'" aria-pressed="'+(cr===r)+'">'+(r===1?'1.0':r)+'배</button>').join('');m.hidden=false;return}
+  if(t.dataset.rate&&amode==='file'){S.frate=+t.dataset.rate;if(au)au.playbackRate=S.frate;$('rateMenu').hidden=true;fUpd();persist();return}
+  if(t.dataset.rate){S.rate=+t.dataset.rate;try{tts.setRate(S.rate)}catch(e){}$('rateMenu').hidden=true;playerUpd();persist();return}
+  if(t.dataset.lh){S.lh=+t.dataset.lh;applyView();drawPop();return}
+  if(t.id==='rFs'){drawPop();fsLabel();$('pop').hidden=false;return}
+  if(t.id==='fsBtn'||t.id==='fsMain'){toggleFs();$('pop').hidden=true;return}
+  if(t.id==='popX'||t.id==='popOk'){$('pop').hidden=true;persist();return}
+  if(t.dataset.d&&t.dataset.p!==undefined){go(+t.dataset.d,+t.dataset.p);return}
+  if(t.id==='tGo'){go(+t.dataset.d,0);return}
+  if(t.dataset.b){toggleBook(t);return}
+  if(t.dataset.np){go(cur.d,+t.dataset.np);return}
+  if(t.dataset.p!==undefined&&t.closest('#rTabs')){go(cur.d,+t.dataset.p);return}
+  if(t.id==='fin'){done.add(cur.d);persist();location.hash='#plan';return}
+  if(t.id==='rBack'){location.hash=cur&&cur.k==='c'?'#bible':'#plan';return}
+  if(t.id==='rPrev'||t.id==='rNext'){const s=t.id==='rNext'?1:-1;if(!cur)return;
+    if(cur.k==='d'){const d=cur.d+s;if(d>=1&&d<=180)go(d,0)}
+    else{let b=cur.b,c=cur.c+s;if(c<1){b--;if(b<1)return;c=NCH[b-1]}else if(c>NCH[b-1]){b++;if(b>66)return;c=1}location.hash='#ch-'+b+'-'+c}
+    return}
+});
+let barDrag=false;$('pBar').addEventListener('pointerdown',e=>{e.preventDefault();if(amode==='file'){barDrag=true;try{$('pBar').setPointerCapture(e.pointerId)}catch(x){}fSeekFrac(e)}else seekBar(e)});
+$('pBar').addEventListener('pointermove',e=>{if(barDrag)fSeekFrac(e)});addEventListener('pointerup',()=>{barDrag=false});
+$('pop').addEventListener('click',e=>{if(e.target===$('pop')){$('pop').hidden=true;persist()}});
+$('sStart').addEventListener('change',e=>{S.start=e.target.value;persist();refresh()});
+$('sPace').addEventListener('change',e=>{S.pace=+e.target.value||1;persist();refresh()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pop').hidden){$('pop').hidden=true;persist();return}if($('vRead').hidden||!$('pop').hidden||e.target.closest('input,select'))return;if(e.key==='ArrowLeft')$('rPrev').click();if(e.key==='ArrowRight')$('rNext').click()});
+addEventListener('hashchange',route);
+
+const fsOk=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled),fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function toast(m,ms){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,ms||(m.length>30?4500:1800))}
+const NOFS='지금 보는 화면에서는 브라우저가 전체화면을 막고 있어요. 이 앱을 페이지 하나로 크게 연 뒤 다시 눌러 주세요.';
+function toggleFs(){const d=document,el=d.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(!fsOn()&&(!fsOk()||!rq)){toast(NOFS);return}
+  try{const p=fsOn()?(d.exitFullscreen||d.webkitExitFullscreen).call(d):rq.call(el);if(p&&p.catch)p.catch(()=>toast(NOFS))}catch(e){toast(NOFS)}}
+function fsLabel(){const on=fsOn();$('fsBtn').textContent=on?'전체화면 끝내기':'전체화면으로 보기';
+  $('fsTxt').textContent=on?'원래대로':'전체화면';$('fsMain').setAttribute('aria-label',on?'전체화면 끝내기':'전체화면으로 보기');
+  $('fsIco').innerHTML=on?'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>':'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}
+let autoFs=false;
+document.addEventListener('pointerup',e=>{
+  if(!autoFs)return;autoFs=false;
+  if(fsOn()||e.target.closest('#fsMain,#fsBtn,input,select'))return;
+  const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(fsOk()&&rq){try{const p=rq.call(el);if(p&&p.catch)p.catch(()=>{})}catch(x){}}
+},true);
+document.addEventListener('fullscreenchange',fsLabel);document.addEventListener('webkitfullscreenchange',fsLabel);fsLabel();
+let lastY=0;addEventListener('scroll',()=>{if($('vRead').hidden)return;const y=scrollY,bar=$('vRead').querySelector('.rbar');if(y>lastY+8&&y>120)bar.classList.add('hide');else if(y<lastY-8||y<60)bar.classList.remove('hide');lastY=y},{passive:true});
+applyView();drawBooks();route();initSync();
+}
+</script>
+</body>
+</html>

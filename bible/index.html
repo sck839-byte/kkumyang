@@ -239,7 +239,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .listen button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:15px}
 .listen button svg{width:20px;height:20px;fill:var(--blue)}
 .listen button.on{background:var(--sky)}
-.listen a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:15px;color:inherit;text-decoration:none}.listen a svg{width:20px;height:20px;fill:var(--blue)}
 .player{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;width:min(480px,calc(100% - 24px));display:flex;align-items:center;gap:8px;padding:8px;border-radius:18px;background:#1f3b55;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .pbar{position:relative;height:16px;margin:3px 0 1px;cursor:pointer;touch-action:none}.pbar::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:#3d5f7e}
 .pbar i{position:absolute;left:0;top:6px;height:4px;border-radius:2px;background:#ffd25e;width:0;transition:width .4s linear}.pbar i::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#ffd25e}
@@ -322,7 +321,7 @@ body.playing #vRead{padding-bottom:170px}
   <button class="ib aa" id="rFs" aria-label="글꼴 설정">가가</button>
  </div></div>
  <div class="ptabs" id="rTabs" role="tablist"></div>
- <div class="listen" id="lsRow" hidden><button id="lsPlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span id="lsTxt">이 파트 듣기</span></button><button id="lsRestart" hidden>처음부터</button><span class="srcseg" id="srcSeg" hidden><button data-src="file">녹음</button><button data-src="tts">목소리</button></span><a id="lsRec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h2v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h2a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></svg>녹음으로 듣기</a></div>
+ <div class="listen" id="lsRow" hidden><button id="lsPlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span id="lsTxt">이 파트 듣기</span></button><button id="lsRestart" hidden>처음부터</button><span class="srcseg" id="srcSeg" hidden><button data-src="file">녹음</button><button data-src="tts">목소리</button></span></div>
  <article class="text" id="rText"></article>
 </main>
 
@@ -364,7 +363,7 @@ body.playing #vRead{padding-bottom:170px}
 </div>
 
 <script src="../config.js"></script>
-<script>window.KK_V=29967361;window.KK_PAGE="bible"</script>
+<script>window.KK_V=29967387;window.KK_PAGE="bible"</script>
 <script src="../app.cc35288007.js"></script>
 <script>
 {
@@ -756,7 +755,7 @@ function msSync(){if(amode==='file')return;const ms=navigator.mediaSession;
   if(ttsState==='speaking'){try{msAudio&&msAudio.paused&&msAudio.play().catch(()=>{})}catch(e){}if(ms)ms.playbackState='playing';try{ms&&(ms.metadata=new MediaMetadata({title:playInfo||'말씀 듣기',artist:'꿈양 성경읽기',album:'개역한글'}))}catch(e){}}
   else if(ttsState==='paused'){if(ms)ms.playbackState='paused'}
   else if(!autoPlay){try{msAudio&&msAudio.pause()}catch(e){}if(ms)ms.playbackState='none'}}
-function lsUpd(){const r=$('lsRow');$('lsRec').href='https://claude.ai/artifact/4FN4zAJHdb4cxFjUEhgEaG'+location.hash;const ha=hasAudio();if((!tts&&!ha)||$('vRead').hidden){r.hidden=true;return}r.hidden=false;
+function lsUpd(){const r=$('lsRow');const ha=hasAudio();if((!tts&&!ha)||$('vRead').hidden){r.hidden=true;return}r.hidden=false;
   $('srcSeg').hidden=!(ha&&tts);$('srcSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.src==='tts')===!useFile())));
   const on=(amode==='file'?fState:ttsState)!=='idle';
   if(useFile()&&!on){const l=S.lpA&&S.lpA.h===location.hash?S.lpA:null;document.querySelectorAll('.vs.resume').forEach(x=>x.classList.remove('resume'));$('lsRestart').hidden=!l;$('lsPlay').classList.remove('on');$('lsTxt').textContent=l?(l.c+'장 '+fmtT(l.t*1000)+'부터 이어 듣기'):(cur&&cur.k==='d'?'이 파트 녹음 듣기':'이 장 녹음 듣기');$('lsPlay').querySelector('svg').innerHTML='<path d="M8 5v14l11-7z"/>';return}

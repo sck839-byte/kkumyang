@@ -8,10 +8,11 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1b2023" media="(prefers-color-scheme:dark)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap">
 <style>
+:root{--q0:#fff;--q1:#fff;--q2:#23282b;--q3:#5d666b;--q4:#e6e8ea;--q5:#d6d8db;--q6:#b4babe;--q7:#a9cfde;--q8:#f7c9be;--q9:#c4e0ea;--q10:#e6f1f5;--q11:#b93a22;--q12:#17566f;--q13:#fff;--q14:#e0201b;--q15:#555d62;--q16:#1f4fb0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--q0:#1b2023;--q1:#1b2023;--q2:#e9edee;--q3:#a5afb4;--q4:#30363a;--q5:#3b4246;--q6:#626b70;--q7:#2b566a;--q8:#6f3b31;--q9:#2a5668;--q10:#24393f;--q11:#ff9d88;--q12:#8fd0e8;--q13:#0d2028;--q14:#ff5a4d;--q15:#b4bdc1;--q16:#8fb6ff}}:root[data-theme=dark]{--q0:#1b2023;--q1:#1b2023;--q2:#e9edee;--q3:#a5afb4;--q4:#30363a;--q5:#3b4246;--q6:#626b70;--q7:#2b566a;--q8:#6f3b31;--q9:#2a5668;--q10:#24393f;--q11:#ff9d88;--q12:#8fd0e8;--q13:#0d2028;--q14:#ff5a4d;--q15:#b4bdc1;--q16:#8fb6ff}
 :root{color-scheme:light dark;
---desk:light-dark(#fff,#1b2023);--paper:light-dark(#fff,#1b2023);--ink:light-dark(#23282b,#e9edee);--soft:light-dark(#5d666b,#a5afb4);
---line:light-dark(#e6e8ea,#30363a);--bar:light-dark(#d6d8db,#3b4246);--box:light-dark(#b4babe,#626b70);--sat:light-dark(#a9cfde,#2b566a);--sun:light-dark(#f7c9be,#6f3b31);
---on:light-dark(#c4e0ea,#2a5668);--late:light-dark(#e6f1f5,#24393f);--red:light-dark(#b93a22,#ff9d88);--act:light-dark(#17566f,#8fd0e8);--onact:light-dark(#fff,#0d2028);--r:30px;--fs:14px;--w0:#d9fa2e;--w1:#ffae4f;--w2:#ff6fb8;--strike:light-dark(#e0201b,#ff5a4d)}
+--desk:var(--q0);--paper:var(--q1);--ink:var(--q2);--soft:var(--q3);
+--line:var(--q4);--bar:var(--q5);--box:var(--q6);--sat:var(--q7);--sun:var(--q8);
+--on:var(--q9);--late:var(--q10);--red:var(--q11);--act:var(--q12);--onact:var(--q13);--r:30px;--fs:14px;--w0:#d9fa2e;--w1:#ffae4f;--w2:#ff6fb8;--strike:var(--q14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -63,7 +64,7 @@ dialog .chk input:checked{background:var(--act) url("data:image/svg+xml,%3Csvg x
 .done::before{content:"";position:absolute;left:calc(33px + min(var(--tw,0px) + 8px,100% - 43px));width:6px;height:6px;border:1.5px solid var(--strike);border-radius:50%;pointer-events:none}
 .done:has([type=text]:focus)::after,.done:has([type=text]:focus)::before{display:none}
 .hrs{background:var(--bar)}
-.hrs button{display:block;width:100%;height:var(--r);font-size:12px;line-height:1;position:relative;color:light-dark(#555d62,#b4bdc1)}
+.hrs button{display:block;width:100%;height:var(--r);font-size:12px;line-height:1;position:relative;color:var(--q15)}
 .hrs .noon{font-weight:600;color:var(--ink)}
 .hrs small{position:absolute;left:calc(100% + 5px);top:0;line-height:var(--r);font-size:11px;font-weight:400;color:var(--soft);pointer-events:none}
 .hrs .cur{background:var(--paper);color:var(--act);font-weight:600}
@@ -78,7 +79,7 @@ background-image:linear-gradient(to right,transparent calc(100% - 1px),var(--lin
 .pl .ln,.pl p{border-bottom:1px solid color-mix(in srgb,var(--ink) 11%,transparent)}
 .pl p{margin:0;height:var(--r);line-height:calc(var(--r) - 1px);padding-left:8px;font-size:12px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;background:var(--w);color:#1d2224}.pl p span{font-weight:400}
 .w0{--w:var(--w0)}.w1{--w:var(--w1)}.w2{--w:var(--w2)}
-.on,.late{--c:light-dark(#1f4fb0,#8fb6ff)}.off{--c:var(--ink)}.sel{background:var(--act);opacity:.45}
+.on,.late{--c:var(--q16)}.off{--c:var(--ink)}.sel{background:var(--act);opacity:.45}
 .rd{display:flex;align-items:center;height:36px;border-bottom:1px solid var(--line);font-size:13px}
 .rd a,.rd button,.rd>span{white-space:nowrap}.rd a{color:inherit;text-decoration:none}
 .rd .rl{flex:1;overflow:hidden;text-overflow:ellipsis;line-height:30px}.rd .rl.x{padding-left:12px;color:var(--soft)}
@@ -239,6 +240,7 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <div id="toast" role="status" hidden><span></span><button>되돌리기</button></div>
 <div id="gate" hidden><div><img src="./img/logo.png" alt=""><h2>꿈양 다이어리</h2>
 <p id="gw" role="status">여는 중이에요</p>
+<a id="gkk" hidden style="display:inline-block;padding:12px 16px;border:1px solid var(--act);border-radius:10px;color:var(--act);font-weight:600">카톡 말고 사파리나 크롬으로 열기</a>
 <form id="gf" hidden><p>다이어리와 성경읽기, 기도하기를 함께 써요. 적은 글은 내 계정에 저장돼요.</p>
 <input id="gem" type="email" autocomplete="username" inputmode="email" placeholder="이메일" aria-label="이메일" required><input id="gpw" type="password" autocomplete="current-password" aria-label="비밀번호" required>
 <button id="gin" class="go">로그인</button><button type="button" id="gsw"></button><button type="button" id="gfg">비밀번호를 잊었어요</button></form>
@@ -251,8 +253,8 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <input type="file" id="iof" accept=".json,.txt,application/json,text/plain" aria-label="기록 파일"><textarea id="iot" aria-label="기록 붙여 넣기" placeholder="여기에 붙여 넣기"></textarea><p id="ioe" role="alert" style="color:var(--red)" hidden></p>
 <div class="act"><button type="button" id="ioc" style="margin-left:auto">취소</button><button id="iok" style="background:var(--act);color:var(--onact)">가져오기</button></div></form></dialog>
 <script src="./config.js"></script>
-<script>window.KK_V=29967313;window.KK_PAGE="diary"</script>
-<script src="./app.6260ea71ef.js"></script>
+<script>window.KK_V=29967354;window.KK_PAGE="diary"</script>
+<script src="./app.c93cbbe4db.js"></script>
 <script>
 {
 const KK=window.KK;
@@ -836,7 +838,7 @@ async function io(k){
   if(k==='in'){$('iot').value='';$('iof').value='';$('ioe').hidden=true;return $('iod').showModal()}
   try{
     if(k==='inv'){
-      const c=await KK.code(),r=await KK.share(`꿈양 앱을 함께 써요. 다이어리, 성경읽기, 기도하기가 들어 있어요.\n\n안드로이드 휴대폰 설치: ${KK.site}kkumyang.apk\nPC에서 열기: ${KK.site}\n가족 코드: ${c}`);
+      const c=await KK.code(),r=await KK.share(`꿈양 앱을 함께 써요. 다이어리, 성경읽기, 기도하기가 들어 있어요.\n\n가족 코드: ${c}\n\n[아이폰, 아이패드, PC]\n이 주소를 열어 가입하세요. 아이폰과 아이패드는 사파리로 열고, 공유 버튼에서 "홈 화면에 추가"를 누르면 앱처럼 쓸 수 있어요.\n${KK.site}\n\n[안드로이드 휴대폰]\n이 파일을 받아 설치하세요.\n${KK.site}kkumyang.apk`);
       return r==='copied'?toast('초대 글을 복사했어요. 카톡에 붙여 넣으세요'):0;
     }
     if(k==='exit')return await KK.out();
@@ -1021,7 +1023,7 @@ $('full').onclick=async()=>{
   try{
     if(fsEl())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);
     else{const rq=de.requestFullscreen||de.webkitRequestFullscreen;if(!rq)throw 0;await rq.call(de,{navigationUI:'hide'})}
-  }catch{toast('여기서는 전체화면이 안 돼요. 크롬 같은 브라우저에서 이 다이어리를 열면 쓸 수 있어요')}
+  }catch{toast('여기서는 전체화면이 안 돼요. 아이폰과 아이패드는 사파리의 공유 버튼에서 "홈 화면에 추가"를 누르면 넓게 쓸 수 있어요')}
   fsSync();
 };
 

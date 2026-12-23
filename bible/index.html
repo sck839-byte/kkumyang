@@ -278,7 +278,7 @@ body.playing .text .vs{cursor:pointer}
 .ratemenu button[aria-pressed=true]{background:var(--yel)}
 body.playing #vRead{padding-bottom:170px}
 .text .vs.now{background:rgba(59,142,224,.13);box-shadow:inset 3px 0 0 var(--blue)}
-#oVoice{grid-template-columns:repeat(4,minmax(0,1fr))}#oVoice button{font-size:14px}
+#oVoice{grid-template-columns:repeat(3,minmax(0,1fr));max-height:220px;overflow:auto}#oVoice small{font-size:11px;font-weight:500;color:var(--mut)}#oVoice button{font-size:14px}
 .hint{margin:-.2em 0 1.2em;font:500 12.5px var(--sans);color:var(--mut)}
 .text sup{display:inline-block;min-width:1.4em;margin-right:.3em;font:700 .6em var(--sans);color:var(--blue);vertical-align:.5em;line-height:0;font-variant-numeric:tabular-nums}
 .text .ps{display:block;font-size:.82em;color:var(--mut);font-style:italic;margin-bottom:.4em}
@@ -364,8 +364,8 @@ body.playing #vRead{padding-bottom:170px}
 </div>
 
 <script src="../config.js"></script>
-<script>window.KK_V=29967354;window.KK_PAGE="bible"</script>
-<script src="../app.c93cbbe4db.js"></script>
+<script>window.KK_V=29967361;window.KK_PAGE="bible"</script>
+<script src="../app.cc35288007.js"></script>
 <script>
 {
 try{history.scrollRestoration='manual'}catch(e){}
@@ -391,12 +391,13 @@ function applyView(){
 function drawPop(){
   $('oFont').innerHTML=FONTS.map(f=>'<button data-font="'+f[0]+'" aria-pressed="'+(S.font===f[0])+'" style="font-family:'+f[3]+'">'+f[1]+'<small>'+f[2]+'</small></button>').join('');
   $('oSize').innerHTML=SIZES.map(s=>'<button data-fs="'+s[0]+'" aria-pressed="'+(S.fs===s[0])+'">'+s[1]+'<small>'+s[0]+'px</small></button>').join('');
-  $('oVoice').innerHTML=VOICES.map(v=>'<button data-voice="'+v[0]+'" aria-pressed="'+(curVoice()===v[0])+'">'+v[1]+'</button>').join('');$('oVoice').hidden=$('oVoiceL').hidden=true;
+  if(!VO){VO=[];KK.voice.list().then(v=>{VO=v;if(v.length)drawPop()},()=>{VO=null})}const vp=KK.voice.pick()?.id;$('oVoice').innerHTML=VO.map(v=>'<button data-voice="'+esc(v.id)+'" aria-pressed="'+(vp===v.id)+'">'+esc(v.label)+(v.net?' <small>인터넷</small>':'')+'</button>').join('');$('oVoice').hidden=$('oVoiceL').hidden=VO.length<2;
   $('oLh').innerHTML=LHS.map(s=>'<button data-lh="'+s[0]+'" aria-pressed="'+(S.lh===s[0])+'">'+s[1]+'</button>').join('');
 }
 
 /* ---------- 저장 / 동기화 ---------- */
 let ref=null,ready=false,busy=false,again=false,tm=null;
+let VO=null;
 function persist(){
   S.done=[...done].sort((a,b)=>a-b);
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
@@ -865,7 +866,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.ck){const d=+t.dataset.ck;done.has(d)?done.delete(d):done.add(d);persist();drawHero();drawGrid();return}
   if(t.dataset.font){S.font=t.dataset.font;applyView();drawPop();return}
   if(t.dataset.fs){S.fs=+t.dataset.fs;applyView();drawPop();return}
-  if(t.dataset.voice!==undefined){S.voice=t.dataset.voice;drawPop();if(tts){tts.speak([{text:'태초에 하나님이 천지를 창조하시니라',voice:curVoice(),language:'ko',rate:S.rate||1}]).catch(()=>{})}return}
+  if(t.dataset.voice!==undefined){KK.voice.set(t.dataset.voice);drawPop();if(tts){tts.speak([{text:'태초에 하나님이 천지를 창조하시니라',voice:curVoice(),language:'ko',rate:S.rate||1}]).catch(()=>{})}return}
   if(t.dataset.src){S.src=t.dataset.src;persist();if(amode==='file'&&fState!=='idle')fileStop();if(ttsState!=='idle')stopPlay();lsUpd();return}
   if(t.id==='lsPlay'&&amode==='file'&&fState!=='idle'){fileStop();return}
   if(t.id==='lsPlay'&&useFile()){filePlay();return}

@@ -314,6 +314,8 @@ h2.bh .btn{margin-left:auto}
   <div class="pside"><span id="tmChk">체크 0/0</span><a href="#history">히스토리</a></div>
  </section>
  <h2 class="bh"><span class="sprout"></span>내 기도명단<button class="btn y" id="lAdd">+ 적기</button></h2>
+ <div class="rdr" id="rdr" hidden><button class="btn" id="rdGo">▶ 읽어 주기</button><select id="rdV" aria-label="읽어 주는 목소리" hidden></select></div>
+ <style>.rdr{display:flex;gap:8px;margin:0 0 12px}.rdr select{flex:1;max-width:220px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-weight:700;color:var(--ink)}.pc.rdn{background:var(--yel2)}</style>
  <div class="chips" id="lCats"></div>
  <div class="tbl"><div class="th"><div>번호</div><div>기도제목</div><div>오늘</div></div><div id="lItems"><div class="empty" style="border:0">기도제목을 불러오는 중…</div></div></div>
 </main>
@@ -566,8 +568,8 @@ h2.bh .btn{margin-left:auto}
 <div class="toast" id="toast" hidden></div>
 
 <script src="../config.js"></script>
-<script>window.KK_V=29967354;window.KK_PAGE="pray"</script>
-<script src="../app.c93cbbe4db.js"></script>
+<script>window.KK_V=29967361;window.KK_PAGE="pray"</script>
+<script src="../app.cc35288007.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -677,10 +679,29 @@ function card(p,i){
  <div class="dots" aria-label="최근 7일 중 ${n7}일 기도">${l7.map(o=>`<i class="${o?'on':''}"></i>`).join('')}<span>7일 중 ${n7}일</span></div></div>
  <div class="pr"><details class="more"><summary aria-label="더보기">⋯</summary><div class="mx">
   ${GUEST?'<button data-act="kask">카톡으로 기도 부탁하기</button>':`<button data-act="share">${p.shared?'함께 기도에서 내리기':'함께 기도에 올리기'}</button>`}
+  <button data-act="say">읽어 주기</button>
   <button data-act="ans">응답 기록하기</button>
   <button data-act="edit">고치기</button>
   <button data-act="del" class="del">지우기</button>
  </div></details><button class="ck" data-act="ck" aria-pressed="${done}" aria-label="오늘 기도함 표시"><i>✓</i></button></div></article>`}
+// 긴 글은 문장마다 나눠 읽는다. 한 번에 길게 주면 중간에 끊기는 기기가 있다
+const rdL=p=>[...(p.who?[forWho(p.who)]:[]),...String(p.title||'').split(/\n+|[.!?。]\s+/),...(p.ref?[p.vtext,p.ref]:[])].filter(x=>x&&/[0-9A-Za-z가-힣]/.test(x)).flatMap(x=>x.match(/.{1,160}(?:\s|$)|.{1,160}/gs)).map(x=>({text:x.trim(),id:p.id,local:true}));
+let rd='';
+const rdMark=()=>{document.querySelectorAll('.pc').forEach(c=>c.classList.toggle('rdn',!!rd&&c.dataset.id===rd));$('rdGo').textContent=rd?'■ 그만 읽기':'▶ 읽어 주기'};
+function rdStop(){if(rd){rd='';KK.tts.stop();rdMark()}}
+function rdSay(L){
+ const a=L.flatMap(rdL);if(!a.length)return toast('읽을 기도제목이 없어요');rd=a[0].id;rdMark();
+ KK.tts.speak(a).catch(e=>{rd='';rdMark();toast(e?.code==='no-local'?'이 기기에는 기기 안에서 읽어 주는 한국어 목소리가 없어요':'읽어 주지 못했어요. 다시 눌러 주세요')});
+}
+if(KK.tts){
+ $('rdr').hidden=false;
+ KK.tts.onLine(o=>{if(o.id===rd)return;rd=o.id;rdMark();document.querySelector('.pc.rdn')?.scrollIntoView({block:'center',behavior:'smooth'})});
+ KK.tts.onState(o=>{if(o.state==='idle'&&rd){rd='';rdMark()}});
+ $('rdGo').onclick=()=>rd?rdStop():rdSay(open().sort((a,b)=>(a.at||0)-(b.at||0)));
+ KK.voice.list(true).then(v=>{$('rdV').innerHTML=v.map(x=>`<option value="${esc(x.id)}">목소리: ${esc(x.label)}</option>`).join('');$('rdV').hidden=v.length<2;const p=KK.voice.pick(true);if(p)$('rdV').value=p.id},()=>{});
+ $('rdV').onchange=()=>{KK.voice.set($('rdV').value);rdStop();KK.tts.speak([{text:'이 목소리로 읽어 드릴게요.',id:'',local:true}]).catch(()=>{})};
+ addEventListener('hashchange',rdStop);
+}
 function renderList(){
  const all=open();const t=today();
  const cats=['전체',...[...CATS,'기타 제목'].filter(c=>all.some(p=>catOf(p)===c))];if(!cats.includes(cat))cat='전체';
@@ -688,7 +709,7 @@ function renderList(){
  const list=all.filter(p=>cat==='전체'||catOf(p)===cat).sort((a,b)=>(a.at||0)-(b.at||0));
  const grp=[...CATS,'기타 제목'].map((c,i)=>[c,i,list.filter(p=>catOf(p)===c)]).filter(g=>g[2].length);
  $('lItems').innerHTML=list.length?list.map((p,i)=>card(p,i)).join(''):`<div class="empty" style="border:0">${live?'아직 적은 기도제목이 없어요.<br>위의 + 적기로 첫 기도제목을 적어 보세요.':'기도제목을 불러오는 중…'}</div>`;
- const n=all.filter(p=>p.ck?.[t]).length;$('tmChk').textContent=`체크 ${n}/${all.length}`;
+ rdMark();const n=all.filter(p=>p.ck?.[t]).length;$('tmChk').textContent=`체크 ${n}/${all.length}`;
 }
 
 /* ---------- 함께 기도 ---------- */
@@ -865,6 +886,7 @@ document.addEventListener('click',async e=>{
  else if(act==='edit'&&p){a.closest('details').open=false;openP(p)}
  else if(act==='ans'&&p){const dt=a.closest('details');if(dt)dt.open=false;ansId=p.id;$('aFor').textContent=p.title;$('aDate').value=p.ans?.d||today();$('aNote').value=p.ans?.note||'';$('dA').hidden=false;fit($('aNote'))}
  else if(act==='unans'&&p){const n={...p};delete n.ans;await savePrayer(n);if(n.shared)syncPost(n);toast('기도수첩으로 되돌렸어요')}
+ else if(act==='say'&&p){const dt=a.closest('details');if(dt)dt.open=false;rdSay([p])}
  else if(act==='expand'){const pt=a.closest('.pt');const b=pt&&pt.querySelector('b.long');if(b){const o=b.classList.toggle('open');const m=pt.querySelector('.more-t');if(m)m.textContent=o?'접기':'전체 보기'}}
  else if(act==='kask'&&p){e.preventDefault();kakao(`기도 부탁드려요.\n${p.who?forWho(p.who)+'\n':''}${p.title}\n\n- 꿈양 기도하기 ${LINK}`,'기도제목을 복사했어요. 카톡 대화방에 붙여넣기 하세요')}
  else if(act==='ktime'){const me=MEM[uid]||{};kakao(`이번 달 ${fmt(msec(me,'mon'))} 기도했어요. (올해 ${fmt(msec(me,'year'))})\n함께 기도해요!\n\n- 꿈양 기도하기 ${LINK}`,'기도시간을 복사했어요. 카톡 대화방에 붙여넣기 하세요')}

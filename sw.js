@@ -1,5 +1,5 @@
 // 이 앱의 폴더 안에서만 일한다. 같은 주소의 다른 페이지와 그 저장 공간은 건드리지 않는다
-const V='kkumyang-29967257',KEEP='kkumyang-keep',SHELL=['./','./bible/','./pray/','./config.js','./app.538a4a1dcb.js','./manifest.webmanifest','./img/icon-192.png','./img/logo.png'];
+const V='kkumyang-29967313',KEEP='kkumyang-keep',SHELL=['./','./bible/','./pray/','./config.js','./app.6260ea71ef.js','./manifest.webmanifest','./img/icon-192.png','./img/logo.png'];
 const base=new URL('./',self.location).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('kkumyang-')&&k!==V&&k!==KEEP).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

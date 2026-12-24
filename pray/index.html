@@ -106,7 +106,7 @@ body.guest .og{display:none!important}
 @media(max-width:520px){.kick2{font-size:24px}}
 h2.bh{display:flex;align-items:center;gap:8px;margin:28px 0 12px;font-size:21px;font-weight:800;letter-spacing:-.03em}
 h2.bh .btn{margin-left:auto}
-#rqItems .am{margin:14px 0 6px}.dg button.rq .n{position:relative}.dg button.rq .n::after{content:"";position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:var(--blue);border:1.5px solid #fff}.dd li.rq::before{content:"●";color:var(--blue);font-size:11px;line-height:22px}.dd li.rq small{display:block;font-weight:500;color:var(--mut)}
+#rqItems .am{margin:14px 0 6px}.ntab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 12px}.ntab button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 6px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}.ntab button[aria-pressed=true]{background:var(--yel);box-shadow:0 3px 0 var(--line)}.ntab i{font-style:normal;font-size:13px;font-weight:700;opacity:.65}.nrow{display:flex;gap:8px;align-items:center;margin:0 0 12px}.nrow .rdr{flex:1;min-width:0;margin:0}.nrow .rdr select{min-width:0}.nrow .btn{flex:none}.nrow>.btn{margin-left:auto}.dg button.rq .n{position:relative}.dg button.rq .n::after{content:"";position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:var(--blue);border:1.5px solid #fff}.dd li.rq::before{content:"●";color:var(--blue);font-size:11px;line-height:22px}.dd li.rq small{display:block;font-weight:500;color:var(--mut)}
 .big{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.04em}.big small{font-size:17px;font-weight:600;color:var(--mut);letter-spacing:0}
 .bar{height:10px;border-radius:99px;overflow:hidden;margin:12px 0 6px;background:#efebe1}.bar i{display:block;height:100%;background:var(--done);border-radius:99px;width:0;transition:width .4s}
 .go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:17px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.25)}
@@ -314,13 +314,12 @@ h2.bh .btn{margin-left:auto}
   <div class="pinfo"><small><span class="pdot"></span><span id="tmLbl">오늘 기도시간</span></small><b id="tmClock">0초</b></div>
   <div class="pside"><span id="tmChk">체크 0/0</span><a href="#history">히스토리</a></div>
  </section>
- <h2 class="bh"><span class="sprout"></span>내 기도명단<button class="btn y" id="lAdd">+ 적기</button></h2>
- <div class="rdr" id="rdr" hidden><button class="btn" id="rdGo">▶ 읽어 주기</button><select id="rdV" aria-label="읽어 주는 목소리" hidden></select></div>
+ <div class="ntab" role="group" aria-label="기도수첩 나누기"><button data-nt="my" aria-pressed="true">내 기도명단<i id="ntMy"></i></button><button data-nt="rq" aria-pressed="false">부탁받은 기도<i id="ntRq"></i></button></div>
+ <div class="nrow"> <div class="rdr" id="rdr" hidden><button class="btn" id="rdGo">▶ 읽어 주기</button><select id="rdV" aria-label="읽어 주는 목소리" hidden></select></div><button class="btn y" id="lAdd">+ 적기</button><button class="btn y" id="rqAdd" hidden>+ 적기</button></div>
  <style>.rdr{display:flex;gap:8px;margin:0 0 12px}.rdr select{flex:1;max-width:220px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-weight:700;color:var(--ink)}.pc.rdn{background:var(--yel2)}</style>
  <div class="chips" id="lCats"></div>
- <div class="tbl"><div class="th"><div>번호</div><div>기도제목</div><div>오늘</div></div><div id="lItems"><div class="empty" style="border:0">기도제목을 불러오는 중…</div></div></div>
- <h2 class="bh" id="rqH"><span class="sprout"></span>부탁받은 기도<button class="btn y" id="rqAdd">+ 적기</button></h2>
- <div id="rqItems"></div>
+ <div class="tbl" id="lTbl"><div class="th"><div>번호</div><div>기도제목</div><div>오늘</div></div><div id="lItems"><div class="empty" style="border:0">기도제목을 불러오는 중…</div></div></div>
+ <div id="rqItems" hidden></div>
 </main>
 
 <!-- 함께 기도 -->
@@ -578,7 +577,7 @@ h2.bh .btn{margin-left:auto}
 <div class="toast" id="toast" hidden></div>
 
 <script src="../config.js"></script>
-<script>window.KK_V=29968071;window.KK_PAGE="pray"</script>
+<script>window.KK_V=29968152;window.KK_PAGE="pray"</script>
 <script src="../app.00db5d4293.js"></script>
 <script>
 {
@@ -708,7 +707,7 @@ if(KK.tts){
  $('rdr').hidden=false;
  KK.tts.onLine(o=>{if(o.id===rd)return;rd=o.id;rdMark();document.querySelector('.pc.rdn')?.scrollIntoView({block:'center',behavior:'smooth'})});
  KK.tts.onState(o=>{if(o.state==='idle'&&rd){rd='';rdMark()}});
- $('rdGo').onclick=()=>rd?rdStop():rdSay([...open().filter(p=>!p.rq).sort((a,b)=>(a.at||0)-(b.at||0)),...asked()]);
+ $('rdGo').onclick=()=>rd?rdStop():rdSay(nt==='rq'?asked():open().filter(p=>!p.rq).sort((a,b)=>(a.at||0)-(b.at||0)));
  KK.voice.list(true).then(v=>{$('rdV').innerHTML=v.map(x=>`<option value="${esc(x.id)}">목소리: ${esc(x.label)}</option>`).join('');$('rdV').hidden=v.length<2;const p=KK.voice.pick(true);if(p)$('rdV').value=p.id},()=>{});
  $('rdV').onchange=()=>{KK.voice.set($('rdV').value);rdStop();KK.tts.speak([{text:'이 목소리로 읽어 드릴게요.',id:'',local:true}]).catch(()=>{})};
  addEventListener('hashchange',rdStop);
@@ -720,8 +719,10 @@ function renderAsked(){
  let n=0;$('rqItems').innerHTML=g.length?g.map(([d,x])=>`<p class="am">${d.slice(0,4)===today().slice(0,4)?'':d.slice(0,4)+'년 '}${esc(kd(d))}</p><div class="tbl">${x.map(p=>card(p,n++)).join('')}</div>`).join(''):`<div class="empty">${live?'누가 기도를 부탁하면 여기에 적어 두세요.<br>함께 기도에 올리지 않으면 앱에서는 나에게만 보여요.':'불러오는 중…'}</div>`;
 }
 function openQ(p,d){qId=p?.id||null;$('dQh').textContent=p?'부탁받은 기도 고치기':'부탁받은 기도 적기';$('qDate').max=today();$('qDate').value=p?.rq||d||today();$('qFrom').value=p?.from||'';$('qText').value=p?.title||'';$('dQ').hidden=false;fit($('qText'));if(!p)setTimeout(()=>$('qFrom').focus(),50)}
-let qId=null;
-function renderList(){renderAsked();
+let qId=null,nt='my';
+function tab(t){nt=t;document.querySelectorAll('[data-nt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nt===t));$('lTbl').hidden=$('lAdd').hidden=t!=='my';$('rqItems').hidden=$('rqAdd').hidden=t!=='rq'}
+document.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>tab(b.dataset.nt));
+function renderList(){renderAsked();{const n=asked().length,m=open().length-n;$('ntMy').textContent=m||'';$('ntRq').textContent=n||''}
  const all=open();const t=today();
  const cats=['전체',...[...CATS,'기타 제목'].filter(c=>all.some(p=>catOf(p)===c))];if(!cats.includes(cat))cat='전체';
  cat='전체';$('lCats').innerHTML=false?cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join(''):'';

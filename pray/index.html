@@ -578,7 +578,7 @@ h2.bh .btn{margin-left:auto}
 <div class="toast" id="toast" hidden></div>
 
 <script src="../config.js"></script>
-<script>window.KK_V=29968070;window.KK_PAGE="pray"</script>
+<script>window.KK_V=29968071;window.KK_PAGE="pray"</script>
 <script src="../app.00db5d4293.js"></script>
 <script>
 {
@@ -717,7 +717,7 @@ if(KK.tts){
 const asked=()=>open().filter(p=>p.rq).sort((a,b)=>b.rq.localeCompare(a.rq)||(a.at||0)-(b.at||0));
 function renderAsked(){
  let day='';const L=asked(),g=[];for(const p of L){if(p.rq!==day)g.push([day=p.rq,[]]);g[g.length-1][1].push(p)}
- let n=0;$('rqItems').innerHTML=g.length?g.map(([d,x])=>`<p class="am">${d.slice(0,4)===today().slice(0,4)?'':d.slice(0,4)+'년 '}${esc(kd(d))}</p><div class="tbl">${x.map(p=>card(p,n++)).join('')}</div>`).join(''):`<div class="empty">${live?'누가 기도를 부탁하면 여기에 적어 두세요.<br>적은 내용은 나만 볼 수 있어요.':'불러오는 중…'}</div>`;
+ let n=0;$('rqItems').innerHTML=g.length?g.map(([d,x])=>`<p class="am">${d.slice(0,4)===today().slice(0,4)?'':d.slice(0,4)+'년 '}${esc(kd(d))}</p><div class="tbl">${x.map(p=>card(p,n++)).join('')}</div>`).join(''):`<div class="empty">${live?'누가 기도를 부탁하면 여기에 적어 두세요.<br>함께 기도에 올리지 않으면 앱에서는 나에게만 보여요.':'불러오는 중…'}</div>`;
 }
 function openQ(p,d){qId=p?.id||null;$('dQh').textContent=p?'부탁받은 기도 고치기':'부탁받은 기도 적기';$('qDate').max=today();$('qDate').value=p?.rq||d||today();$('qFrom').value=p?.from||'';$('qText').value=p?.title||'';$('dQ').hidden=false;fit($('qText'));if(!p)setTimeout(()=>$('qFrom').focus(),50)}
 let qId=null;

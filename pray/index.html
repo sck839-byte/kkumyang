@@ -106,7 +106,7 @@ body.guest .og{display:none!important}
 @media(max-width:520px){.kick2{font-size:24px}}
 h2.bh{display:flex;align-items:center;gap:8px;margin:28px 0 12px;font-size:21px;font-weight:800;letter-spacing:-.03em}
 h2.bh .btn{margin-left:auto}
-#rqItems .am{margin:14px 0 6px}.ntab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 12px}.ntab button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 6px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}.ntab button[aria-pressed=true]{background:var(--yel);box-shadow:0 3px 0 var(--line)}.ntab i{font-style:normal;font-size:13px;font-weight:700;opacity:.65}.nrow{display:flex;gap:8px;align-items:center;margin:0 0 12px}.nrow .rdr{flex:1;min-width:0;margin:0}.nrow .rdr select{min-width:0}.nrow .btn{flex:none}.nrow>.btn{margin-left:auto}.dg button.rq .n{position:relative}.dg button.rq .n::after{content:"";position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:var(--blue);border:1.5px solid #fff}.dd li.rq::before{content:"●";color:var(--blue);font-size:11px;line-height:22px}.dd li.rq small{display:block;font-weight:500;color:var(--mut)}
+#rqItems .am{margin:14px 0 6px}.ntab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 12px}.ntab button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 6px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}.ntab button[aria-pressed=true]{background:var(--yel);box-shadow:0 3px 0 var(--line)}.ntab i{font-style:normal;font-size:13px;font-weight:700;opacity:.65}.nrow{display:flex;gap:8px;align-items:center;margin:0 0 12px}.nrow .rdr{flex:1;min-width:0;margin:0}.nrow .rdr select{min-width:0}.nrow .btn{flex:none}.nrow>.btn{margin-left:auto}.rdh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin:-4px 2px 8px;font-size:13px;color:var(--mut)}.rdh button{min-height:36px;padding:0 6px;border:0;background:none;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;white-space:nowrap}.pt b{cursor:pointer}.pt b.rdl,.pt .rdl{background:#ffe08a;border-radius:6px;box-shadow:0 0 0 3px #ffe08a}.pt b{scroll-margin-top:190px}.pt .ln{scroll-margin-top:190px}.dg button.rq .n{position:relative}.dg button.rq .n::after{content:"";position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:var(--blue);border:1.5px solid #fff}.dd li.rq::before{content:"●";color:var(--blue);font-size:11px;line-height:22px}.dd li.rq small{display:block;font-weight:500;color:var(--mut)}
 .big{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.04em}.big small{font-size:17px;font-weight:600;color:var(--mut);letter-spacing:0}
 .bar{height:10px;border-radius:99px;overflow:hidden;margin:12px 0 6px;background:#efebe1}.bar i{display:block;height:100%;background:var(--done);border-radius:99px;width:0;transition:width .4s}
 .go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:17px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.25)}
@@ -316,6 +316,7 @@ h2.bh .btn{margin-left:auto}
  </section>
  <div class="ntab" role="group" aria-label="기도수첩 나누기"><button data-nt="my" aria-pressed="true">내 기도명단<i id="ntMy"></i></button><button data-nt="rq" aria-pressed="false">부탁받은 기도<i id="ntRq"></i></button></div>
  <div class="nrow"> <div class="rdr" id="rdr" hidden><button class="btn" id="rdGo">▶ 읽어 주기</button><select id="rdV" aria-label="읽어 주는 목소리" hidden></select></div><button class="btn y" id="lAdd">+ 적기</button><button class="btn y" id="rqAdd" hidden>+ 적기</button></div>
+ <p class="rdh" id="rdHint" hidden>기도제목을 누르면 거기서부터 읽어요<button id="rdTop" hidden>처음부터 읽기</button></p>
  <style>.rdr{display:flex;gap:8px;margin:0 0 12px}.rdr select{flex:1;max-width:220px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-weight:700;color:var(--ink)}.pc.rdn{background:var(--yel2)}</style>
  <div class="chips" id="lCats"></div>
  <div class="tbl" id="lTbl"><div class="th"><div>번호</div><div>기도제목</div><div>오늘</div></div><div id="lItems"><div class="empty" style="border:0">기도제목을 불러오는 중…</div></div></div>
@@ -577,7 +578,7 @@ h2.bh .btn{margin-left:auto}
 <div class="toast" id="toast" hidden></div>
 
 <script src="../config.js"></script>
-<script>window.KK_V=29968152;window.KK_PAGE="pray"</script>
+<script>window.KK_V=29969453;window.KK_PAGE="pray"</script>
 <script src="../app.00db5d4293.js"></script>
 <script>
 {
@@ -694,20 +695,46 @@ function card(p,i){
   <button data-act="del" class="del">지우기</button>
  </div></details><button class="ck" data-act="ck" aria-pressed="${done}" aria-label="오늘 기도함 표시"><i>✓</i></button></div></article>`}
 // 긴 글은 문장마다 나눠 읽는다. 한 번에 길게 주면 중간에 끊기는 기기가 있다
-const rdL=p=>[...(p.from?[p.from+' 부탁']:[]),...(p.who?[forWho(p.who)]:[]),...String(p.title||'').split(/\n+|[.!?。]\s+/),...(p.ref?[p.vtext,p.ref]:[])].filter(x=>x&&/[0-9A-Za-z가-힣]/.test(x)).flatMap(x=>x.match(/.{1,160}(?:\s|$)|.{1,160}/gs)).map(x=>({text:x.trim(),id:p.id,local:true}));
-let rd='';
-const rdMark=()=>{document.querySelectorAll('.pc').forEach(c=>c.classList.toggle('rdn',!!rd&&c.dataset.id===rd));$('rdGo').textContent=rd?'■ 그만 읽기':'▶ 읽어 주기'};
+// l은 적은 글의 몇째 줄인지. 부탁한 사람과 '누구를 위해'는 -1, 붙인 말씀은 1e4
+const rdL=p=>[...(p.from?[[-1,p.from+' 부탁']]:[]),...(p.who?[[-1,forWho(p.who)]]:[]),...String(p.title||'').replace(/\r/g,'').split('\n').flatMap((x,l)=>x.split(/[.!?。]\s+/).map(y=>[l,y])),...(p.ref?[[1e4,p.vtext],[1e4,p.ref]]:[])].filter(x=>x[1]&&/[0-9A-Za-z가-힣]/.test(x[1])).flatMap(([l,x])=>x.match(/.{1,160}(?:[\s,]|$)|.{1,160}/gs).map(t=>({text:t.trim(),id:p.id+'#'+l,local:true})));
+// 읽던 곳. 멈추거나 끊겨도 이어 읽도록 이 기기에만 적어 둔다(글은 적지 않고 몇째 줄인지만)
+let rd='',rdN=0,rdT=0,rdHold=false;
+const rdK='kk-rd-'+localStorage.getItem('kk-uid'),rdPos=()=>ls.get(rdK,null);
+const rdNow=()=>nt==='rq'?asked():open().filter(p=>!p.rq).sort((a,b)=>(a.at||0)-(b.at||0));
+const rdRow=()=>{const b=[...document.querySelectorAll('.pc')].find(c=>c.dataset.id===rd)?.querySelector('.pt b');return b&&(b.children[rdN]||b)};
+const rdMark=()=>{
+ document.querySelectorAll('.pc').forEach(c=>c.classList.toggle('rdn',!!rd&&c.dataset.id===rd));
+ document.querySelectorAll('.rdl').forEach(x=>x.classList.remove('rdl'));if(rd&&rdN>=0&&rdN<1e4)rdRow()?.classList.add('rdl');
+ const at=rdPos(),more=!!at&&rdNow().some(p=>p.id===at.p);
+ $('rdGo').textContent=rd&&!rdHold?'■ 그만 읽기':more||rd?'▶ 이어 읽기':'▶ 읽어 주기';$('rdTop').hidden=!more||!!rd&&!rdHold};
 KK.tts&&(KK.tts.title='기도제목',KK.tts.halt=()=>rd?rdStop():KK.tts.stop());
-function rdStop(){if(rd){rd='';KK.tts.stop();rdMark()}}
-function rdSay(L){
- const a=L.flatMap(rdL);if(!a.length)return toast('읽을 기도제목이 없어요');rd=a[0].id;rdMark();
- KK.tts.speak(a).catch(e=>{rd='';rdMark();toast(e?.code==='no-local'?'이 기기에는 기기 안에서 읽어 주는 한국어 목소리가 없어요':'읽어 주지 못했어요. 다시 눌러 주세요')});
+function rdStop(){if(rd){rd='';rdT++;rdHold=false;KK.tts.stop();rdMark()}}
+// at이 있으면 그 줄부터 읽는다. one은 하나만 읽을 때로, 다 읽으면 전에 읽던 곳을 되살린다
+function rdSay(L,at,one){
+ const k=at?L.findIndex(p=>p.id===at.p):0;
+ const a=L.slice(Math.max(0,k)).flatMap((p,i)=>rdL(p).filter(x=>!at||i||k<0||+x.id.split('#').pop()>=at.l));if(!a.length)return toast('읽을 기도제목이 없어요');
+ const my=++rdT,was=rdPos(),end=a[a.length-1].id;rdHold=false;rdAt(a[0].id,true);
+ KK.tts.speak(a).then(()=>{if(my!==rdT||rdEnd!==end)return;ls.set(rdK,one?was:null);rdMark()},e=>{if(my!==rdT)return;rd='';rdMark();toast(e?.code==='no-local'?'이 기기에는 기기 안에서 읽어 주는 한국어 목소리가 없어요':'읽어 주지 못했어요. 다시 눌러 주세요')});
 }
+let rdEnd='';
+function rdAt(id,first){
+ // 읽는 줄을 보고 있을 때만 따라 내려간다. 다른 곳을 보는 중이면 화면을 옮기지 않는다
+ const old=rdRow()?.getBoundingClientRect(),see=first||!old||old.bottom>0&&old.top<innerHeight;
+ const h=id.lastIndexOf('#');rd=id.slice(0,h);rdN=+id.slice(h+1);rdEnd=id;ls.set(rdK,{p:rd,l:rdN});rdMark();
+ const e=rdRow(),q=e?.getBoundingClientRect();if(see&&q&&(q.top<$('pbar').getBoundingClientRect().bottom+8||q.bottom>innerHeight-60))e.scrollIntoView({block:q.height>innerHeight/2?'start':'center',behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#vNote .pt b');if(!KK.tts||!b||e.target===b&&b.children.length||document.querySelector('details.more[open]')||String(getSelection()))return;
+ let x=e.target;while(x!==b&&x.parentNode!==b)x=x.parentNode;
+ rdSay(rdNow(),{p:b.closest('.pc').dataset.id,l:x===b?0:[...b.children].indexOf(x)});
+},true);
 if(KK.tts){
  $('rdr').hidden=false;
- KK.tts.onLine(o=>{if(o.id===rd)return;rd=o.id;rdMark();document.querySelector('.pc.rdn')?.scrollIntoView({block:'center',behavior:'smooth'})});
- KK.tts.onState(o=>{if(o.state==='idle'&&rd){rd='';rdMark()}});
- $('rdGo').onclick=()=>rd?rdStop():rdSay(nt==='rq'?asked():open().filter(p=>!p.rq).sort((a,b)=>(a.at||0)-(b.at||0)));
+ KK.tts.onLine(o=>{if(rd&&o.id&&o.id!==rd+'#'+rdN)rdAt(o.id)});
+ KK.tts.onState(o=>{rdHold=o.state==='paused';if(o.state==='idle')rd='';rdMark()});
+ $('rdHint').hidden=false;
+ $('rdGo').onclick=()=>rd?rdHold?KK.tts.resume():rdStop():rdSay(rdNow(),rdPos());
+ $('rdTop').onclick=()=>{rdStop();rdSay(rdNow())};
  KK.voice.list(true).then(v=>{$('rdV').innerHTML=v.map(x=>`<option value="${esc(x.id)}">목소리: ${esc(x.label)}</option>`).join('');$('rdV').hidden=v.length<2;const p=KK.voice.pick(true);if(p)$('rdV').value=p.id},()=>{});
  $('rdV').onchange=()=>{KK.voice.set($('rdV').value);rdStop();KK.tts.speak([{text:'이 목소리로 읽어 드릴게요.',id:'',local:true}]).catch(()=>{})};
  addEventListener('hashchange',rdStop);
@@ -720,7 +747,7 @@ function renderAsked(){
 }
 function openQ(p,d){qId=p?.id||null;$('dQh').textContent=p?'부탁받은 기도 고치기':'부탁받은 기도 적기';$('qDate').max=today();$('qDate').value=p?.rq||d||today();$('qFrom').value=p?.from||'';$('qText').value=p?.title||'';$('dQ').hidden=false;fit($('qText'));if(!p)setTimeout(()=>$('qFrom').focus(),50)}
 let qId=null,nt='my';
-function tab(t){nt=t;document.querySelectorAll('[data-nt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nt===t));$('lTbl').hidden=$('lAdd').hidden=t!=='my';$('rqItems').hidden=$('rqAdd').hidden=t!=='rq'}
+function tab(t){nt=t;document.querySelectorAll('[data-nt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nt===t));$('lTbl').hidden=$('lAdd').hidden=t!=='my';$('rqItems').hidden=$('rqAdd').hidden=t!=='rq';rdMark()}
 document.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>tab(b.dataset.nt));
 function renderList(){renderAsked();{const n=asked().length,m=open().length-n;$('ntMy').textContent=m||'';$('ntRq').textContent=n||''}
  const all=open();const t=today();
@@ -914,7 +941,7 @@ document.addEventListener('click',async e=>{
  else if(act==='qadd'){if(need())openQ(null,selD)}
  else if(act==='ans'&&p){const dt=a.closest('details');if(dt)dt.open=false;ansId=p.id;$('aFor').textContent=p.title;$('aDate').value=p.ans?.d||today();$('aNote').value=p.ans?.note||'';$('dA').hidden=false;fit($('aNote'))}
  else if(act==='unans'&&p){const n={...p};delete n.ans;await savePrayer(n);if(n.shared)syncPost(n);toast('기도수첩으로 되돌렸어요')}
- else if(act==='say'&&p){const dt=a.closest('details');if(dt)dt.open=false;rdSay([p])}
+ else if(act==='say'&&p){const dt=a.closest('details');if(dt)dt.open=false;rdSay([p],null,true)}
  else if(act==='expand'){const pt=a.closest('.pt');const b=pt&&pt.querySelector('b.long');if(b){const o=b.classList.toggle('open');const m=pt.querySelector('.more-t');if(m)m.textContent=o?'접기':'전체 보기'}}
  else if(act==='kask'&&p){e.preventDefault();kakao(`기도 부탁드려요.\n${p.who?forWho(p.who)+'\n':''}${p.title}\n\n- 꿈양 기도하기 ${LINK}`,'기도제목을 복사했어요. 카톡 대화방에 붙여넣기 하세요')}
  else if(act==='ktime'){const me=MEM[uid]||{};kakao(`이번 달 ${fmt(msec(me,'mon'))} 기도했어요. (올해 ${fmt(msec(me,'year'))})\n함께 기도해요!\n\n- 꿈양 기도하기 ${LINK}`,'기도시간을 복사했어요. 카톡 대화방에 붙여넣기 하세요')}

@@ -22,8 +22,8 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 </style>
 </head>
 <body>
-<style>#kkn{display:flex;gap:2px;max-width:1200px;margin:auto;padding:8px 12px 0;font:600 15px/1 var(--sans)}#kkn a{display:flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none}#kkn a[aria-current]{background:var(--yel)}.reading #kkn{display:none}</style>
-<nav id="kkn" aria-label="꿈양 앱"><a href="../index.html">다이어리</a><a href="../bible/index.html" aria-current="page">성경읽기</a><a href="../pray/index.html">기도하기</a></nav>
+<style>#kkn{display:flex;gap:2px;max-width:1200px;margin:auto;padding:8px 12px 0;font:600 15px/1 var(--sans)}#kkn a{display:flex;align-items:center;min-height:42px;padding:0 clamp(7px,2.7vw,14px);border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap}#kkn a[aria-current]{background:var(--yel)}.reading #kkn{display:none}</style>
+<nav id="kkn" aria-label="꿈양 앱"><a href="../index.html">다이어리</a><a href="../bible/index.html" aria-current="page">성경읽기</a><a href="../pray/index.html">기도하기</a><a href="../note/index.html">묵상노트</a></nav>
 
 <style>
 .book{position:relative;max-width:1200px;margin:24px auto 40px;background:var(--paper);border:1.5px solid var(--line);border-radius:26px;box-shadow:-7px 8px 0 -1.5px #d8d0c0,-7px 8px 0 0 #9b927f,0 20px 50px -20px rgba(70,50,20,.35);padding:0 32px 36px 32px}
@@ -363,8 +363,8 @@ body.playing #vRead{padding-bottom:170px}
 </div>
 
 <script src="../config.js"></script>
-<script>window.KK_V=29969453;window.KK_PAGE="bible"</script>
-<script src="../app.00db5d4293.js"></script>
+<script>window.KK_V=29971532;window.KK_PAGE="bible"</script>
+<script src="../app.5c5ef2e0b0.js"></script>
 <script>
 {
 try{history.scrollRestoration='manual'}catch(e){}
@@ -519,6 +519,7 @@ async function openDay(d,p){
   const my=++tok;$('rText').innerHTML='<div class="load">말씀을 펼치는 중…</div>';scrollTo(0,0);
   try{
     let h=await segHtml(PLAN[d-1][p].s);if(my!==tok)return;
+    h+=toNote(PLAN[d-1][p].s);
     h+=p<3?'<button class="next" data-np="'+(p+1)+'"><span><small>다음 · PART'+(p+2)+' '+PN[p+1]+'</small>'+esc(PLAN[d-1][p+1].l)+' 이어 읽기</span><span aria-hidden="true">→</span></button>'
           :'<div class="fin"><img src="../img/c3.png" alt="화이팅! 하는 캐릭터"><div><p>'+pad2(d)+'번 분량 끝까지 왔어요!</p><button id="fin">'+(done.has(d)?'읽음 표시됨 ✓ 읽기표로':'다 읽었어요 ✓')+'</button></div></div>';
     $('rText').innerHTML=h;addHint();afterRender();
@@ -565,6 +566,7 @@ async function openY(i){
   try{let h=await segHtml(Y27[i].s);if(my!==tok)return;
     let nx=i+1;while(nx<365&&!Y27[nx])nx++;
     h+='<div class="fin"><img src="../img/c3.png" alt="화이팅! 하는 캐릭터"><div><p>'+yTxt(i)+' 분량 끝까지 왔어요!</p><button id="yFin">'+(yHas(i)?'읽음 표시됨 ✓ 읽기표로':'다 읽었어요 ✓')+'</button></div></div>';
+    h+=toNote(Y27[i].s);
     if(nx<365)h+='<button class="next" data-yn="'+nx+'"><span><small>다음 · '+yTxt(nx)+'</small>'+esc(Y27[nx].l)+' 이어 읽기</span><span aria-hidden="true">→</span></button>';
     $('rText').innerHTML=h;addHint();afterRender();
   }catch(e){if(my===tok)$('rText').innerHTML='<div class="load">본문을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.</div>'}
@@ -573,7 +575,7 @@ async function openCh(b,c){
   cur={k:'c',b,c};show('vRead');$('rT').innerHTML='<small>성경 목차</small><b>'+NM[b-1]+' '+c+unit(b)+'</b>';$('rTabs').hidden=true;
   const my=++tok;$('rText').innerHTML='<div class="load">말씀을 펼치는 중…</div>';scrollTo(0,0);
   try{const bk=await book(b);if(my!==tok)return;
-    $('rText').innerHTML='<h3><span class="sprout"></span>'+NM[b-1]+' '+c+unit(b)+'</h3>'+verses(bk[c-1],1,bk[c-1].length,b,c);addHint();afterRender();
+    $('rText').innerHTML='<h3><span class="sprout"></span>'+NM[b-1]+' '+c+unit(b)+'</h3>'+verses(bk[c-1],1,bk[c-1].length,b,c)+toNote([[b,c,0,c,0]]);addHint();afterRender();
   }catch(e){if(my===tok)$('rText').innerHTML='<div class="load">본문을 불러오지 못했어요.</div>'}
 }
 const NCH=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
@@ -594,6 +596,7 @@ function toggleBook(btn){
 }
 
 /* ---------- 화면 전환 ---------- */
+const toNote=s=>'<a class="next" style="background:#fff;color:var(--ink);text-decoration:none" href="../note/index.html#new-'+s.map(x=>x.join('.')).join('_')+'"><span>묵상노트에 적기</span><span aria-hidden="true">→</span></a>';
 function show(v){['vPlan','vRead','vBible'].forEach(x=>$(x).hidden=x!==v);
   if(v==='vPlan')$('nPlan').setAttribute('aria-current','page');else $('nPlan').removeAttribute('aria-current');
   {const d=new Date().getDate(),on=cur&&cur.k==='c'&&cur.b===20&&cur.c===d;on?$('nPrv').setAttribute('aria-current','page'):$('nPrv').removeAttribute('aria-current')}

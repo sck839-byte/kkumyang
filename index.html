@@ -212,7 +212,7 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <button id="today">오늘</button>
 <button id="next" aria-label="다음 주"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <button id="full" aria-pressed="false" aria-label="전체화면"><svg class="o" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
-<span id="apps3"><a href="./bible/index.html">성경읽기</a><a href="./pray/index.html">기도하기</a></span></div>
+<span id="apps3"><a href="./bible/index.html">성경읽기</a><a href="./pray/index.html">기도하기</a><a href="./note/index.html">묵상노트</a></span></div>
 <button id="msg" hidden></button><button id="newapk" hidden>새 앱이 나왔어요. 눌러서 설치하세요</button>
 </header>
 <main><nav id="tabs" aria-label="요일"></nav><div id="book" inert></div></main>
@@ -253,8 +253,8 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <input type="file" id="iof" accept=".json,.txt,application/json,text/plain" aria-label="기록 파일"><textarea id="iot" aria-label="기록 붙여 넣기" placeholder="여기에 붙여 넣기"></textarea><p id="ioe" role="alert" style="color:var(--red)" hidden></p>
 <div class="act"><button type="button" id="ioc" style="margin-left:auto">취소</button><button id="iok" style="background:var(--act);color:var(--onact)">가져오기</button></div></form></dialog>
 <script src="./config.js"></script>
-<script>window.KK_V=29969453;window.KK_PAGE="diary"</script>
-<script src="./app.00db5d4293.js"></script>
+<script>window.KK_V=29971532;window.KK_PAGE="diary"</script>
+<script src="./app.5c5ef2e0b0.js"></script>
 <script>
 {
 const KK=window.KK;
@@ -496,7 +496,7 @@ function build(){
   const u=pan===-2?'해':pan===-1?'달':'주';$('prev').ariaLabel=one()?'전날':'이전 '+u;$('next').ariaLabel=one()?'다음 날':'다음 '+u;
   if(sel.slice(0,7)!==mon)sel=key(now3()).slice(0,7)===mon?key(now3()):mon+'-01';
   const a=first(),t=key(now3());
-  $('tabs').innerHTML=[-2,-1,0,1,2,3,4,5,6,7].map(i=>{const d=add(week,i-1);return`<button data-p="${i}" aria-pressed="${pan<0?i===pan:i>=a&&i<a+per}" class="${i>0?'s'+(i-1)+(key(d)===t?' now':''):''}">${i>0?W[i-1]+`<b>${d.getDate()}</b>`:['연간','월간','주간'][i+2]}</button>`}).join('')+(one()?'<button class="wk3" data-wk="-1" style="grid-column:span 3">지난주</button><button class="wk3" data-wk="0" style="grid-column:span 4">오늘로 가기</button><button class="wk3" data-wk="1" style="grid-column:span 3">다음 주</button><button class="wk3" data-rep="1" style="grid-column:1/-1">매일 하는 일 정하기</button><button class="wk3" data-app="bible" style="grid-column:span 5">성경읽기</button><button class="wk3" data-app="pray" style="grid-column:span 5">기도하기</button>':'');
+  $('tabs').innerHTML=[-2,-1,0,1,2,3,4,5,6,7].map(i=>{const d=add(week,i-1);return`<button data-p="${i}" aria-pressed="${pan<0?i===pan:i>=a&&i<a+per}" class="${i>0?'s'+(i-1)+(key(d)===t?' now':''):''}">${i>0?W[i-1]+`<b>${d.getDate()}</b>`:['연간','월간','주간'][i+2]}</button>`}).join('')+(one()?'<button class="wk3" data-wk="-1" style="grid-column:span 3">지난주</button><button class="wk3" data-wk="0" style="grid-column:span 4">오늘로 가기</button><button class="wk3" data-wk="1" style="grid-column:span 3">다음 주</button><button class="wk3" data-rep="1" style="grid-column:1/-1">매일 하는 일 정하기</button><button class="wk3" data-app="bible" style="grid-column:span 4">성경읽기</button><button class="wk3" data-app="pray" style="grid-column:span 3">기도하기</button><button class="wk3" data-app="note" style="grid-column:span 3">묵상노트</button>':'');
   $('book').style.setProperty('--n',pan<0?1:per);
   $('book').innerHTML=pan===-2?yearly():pan===-1?monthly():Array.from({length:per},(_,j)=>a+j?daily(a+j-1):weekly()).join('');
   paint();fit();

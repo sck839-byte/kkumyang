@@ -202,6 +202,7 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 #apps3 a{display:inline-flex;align-items:center;height:40px;padding:0 10px;color:var(--act);font-weight:600;text-decoration:none}.one #apps3{display:none}
 #newapk{display:block;width:100%;padding:10px;text-align:center;font-weight:600;color:var(--onact);background:var(--act);border-radius:8px}
 @media(max-width:680px){#apps3{display:none}}
+#wn{display:block;padding:9px 12px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font-size:15px;line-height:1.45}#wn small{display:block;font-size:12.5px;color:var(--soft)}#wn b,#wn span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-weight:600}#wn span{font-weight:400;color:var(--act)}
 </style>
 </head>
 <body>
@@ -253,8 +254,8 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <input type="file" id="iof" accept=".json,.txt,application/json,text/plain" aria-label="기록 파일"><textarea id="iot" aria-label="기록 붙여 넣기" placeholder="여기에 붙여 넣기"></textarea><p id="ioe" role="alert" style="color:var(--red)" hidden></p>
 <div class="act"><button type="button" id="ioc" style="margin-left:auto">취소</button><button id="iok" style="background:var(--act);color:var(--onact)">가져오기</button></div></form></dialog>
 <script src="./config.js"></script>
-<script>window.KK_V=29971549;window.KK_PAGE="diary"</script>
-<script src="./app.5c5ef2e0b0.js"></script>
+<script>window.KK_V=29971560;window.KK_PAGE="diary"</script>
+<script src="./app.3497e5704b.js"></script>
 <script>
 {
 const KK=window.KK;
@@ -334,6 +335,7 @@ const need=()=>{
 };
 let again=0,tries=0;
 function listen(force){
+  notes();
   const ws=need();if(!force&&ws.every(x=>subs.includes(x)))return;subs=ws;
   off?.();ready=false;$('book').inert=true;status('불러오는 중');clearTimeout(timer);
   timer=setTimeout(()=>say('아직 다이어리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요. 연결되면 자동으로 열립니다.'),10000);
@@ -399,13 +401,34 @@ function kept(id){
 const DAYS=[['all','매일'],['wk','월~금'],['we','토, 일'],...[...W].map((x,i)=>[String(i),x+'요일마다'])];
 const reps=()=>Object.entries(doc('s-app').rp||{}).filter(([,x])=>x&&T(x.t)).sort((a,b)=>a[1].o-b[1].o);
 const hits=(x,id)=>{const d=parse(id.slice(2)).getDay();return x.w==='all'||(x.w==='wk'?d%6>0:x.w==='we'?d%6===0:+x.w===d)};
+let NT={},ntOff=null,ntAt=0,ntOk=false;
+const todos=()=>Object.entries(NT).flatMap(([id,n])=>{let L=[];try{L=JSON.parse(n.td)||[]}catch{}return L.filter(x=>T(x.t)).map(x=>[id+'_'+x.i,{t:T(x.t),j:+x.j||0,ds:x.ds||[]}])});
+function notes(){
+  const ms=Math.min(+week,+add(now3(),-14));if(!uid||ntOff&&ms>=ntAt)return;ntOff?.();ntAt=ms;ntOk=false;
+  ntOff=KK.note.since(ms,(M,cached)=>{NT=M;ntOk=!cached;paint();if(ready){tidy();seed()}});
+}
+// 노트에서 글을 고치거나 날을 빼면 아직 하지 않은 앞날의 줄도 맞춘다. 다이어리에서 직접 고친 줄은 그대로 둔다
+function tidy(){
+  if(!db||!ready||!ntOk)return;const L=Object.fromEntries(todos()),t='d-'+key(now3());
+  for(const id of Object.keys(D)){if(id[0]!=='d'||id<t)continue;const got=doc(id).rp||{},q=doc(id).q||{};
+    for(const k in got){if(!/^n-/.test(k)||!got[k])continue;const x=L[k],h=Object.keys(q).find(h=>q[h]?.n===k),p=q[h];if(p&&(p.d||p.x||T(p.t)!==got[k]))continue;
+      if(!x||!x.ds.includes(id.slice(2)))put(id,{rp:{[k]:null},...(p?{q:{[h]:{t:'',d:false,x:false,h:null,m:null,n:null}}}:{})},1);
+      else if(p&&x.t!==got[k])put(id,{rp:{[k]:x.t},q:{[h]:{t:x.t}}},1)}}
+}
+// 주간계획 맨 위에 그 주의 말씀 한 줄. 주일말씀이 먼저다
+function sermon(){
+  const a=key(week),z=key(add(week,6)),L=Object.entries(NT).filter(([,n])=>n.k==='s'&&n.qt>=a&&n.qt<=z).sort((p,q)=>(q[1].c==='주일')-(p[1].c==='주일')||q[1].qt.localeCompare(p[1].qt)),x=L.find(([,n])=>T(n.see)||T(n.th)||T(n.tt)),e=$('wn');
+  const td=todos().filter(([,x])=>x.ds.some(d=>d>=a&&d<=z));e.hidden=!x&&!td.length;if(e.hidden)return;
+  const n=x?.[1],id=(x?.[0]||td[0][0].split('_')[0]).slice(2);e.href='./note/index.html#w-'+id;
+  e.innerHTML='<small>'+(n?'이번 주 말씀':'말씀에서 정한 일')+(T(n?.tt)?' · '+esc(T(n.tt)):'')+'</small>'+(n&&(T(n.see)||T(n.th))?'<b>'+esc(T(n.th)||T(n.see))+'</b>':'')+(td.length?'<span>적용: '+esc([...new Set(td.map(([,x])=>x.t))].join(' · '))+'</span>':'');
+}
 function fresh(id){
   if(id<'d-'+key(now3()))return null;
-  const got=doc(id).rp||{},L=reps().filter(([k,x])=>!got[k]&&hits(x,id));if(!L.length)return null;
+  const got=doc(id).rp||{},L=[...reps().filter(([k,x])=>!got[k]&&hits(x,id)),...todos().filter(([k,x])=>!got[k]&&x.ds.includes(id.slice(2)))];if(!L.length)return null;
   const a=merge({},kept(id)),q={},rp={};
   for(const[k,x]of L){
-    rp[k]=1;if(Object.values(a).some(p=>T(p?.t)===T(x.t)))continue;
-    for(let n=0;n<21;n++){const c=(x.j*7+n)%21;if(!T(a[c]?.t)){a[c]=q[c]={t:T(x.t),d:false,x:false,h:null,m:null};break}}
+    rp[k]=x.ds?x.t:1;const same=Object.keys(a).find(h=>T(a[h]?.t)===T(x.t));if(same!==undefined){if(x.ds&&!a[same].n)a[same]={...a[same],n:k},q[same]=a[same];continue}
+    for(let n=0;n<21;n++){const c=(x.j*7+n)%21;if(!T(a[c]?.t)){a[c]=q[c]={t:T(x.t),d:false,x:false,h:null,m:null,n:x.ds?k:null};break}}
   }
   return{q,rp};
 }
@@ -419,7 +442,7 @@ function seed(){
 }
 
 /* ---------- 계산 ---------- */
-const plans=(id,own)=>{const p=own?kept(id):slots(id),a=Array.from({length:21},(_,h)=>({t:T(p[h]?.t),d:!!p[h]?.d,x:!!p[h]?.x,m:p[h]?.m,h:p[h]?.h}));a.sc=sects(id);a.rd=!!reading(id);a.rt=routine(id);return a};
+const plans=(id,own)=>{const p=own?kept(id):slots(id),a=Array.from({length:21},(_,h)=>({t:T(p[h]?.t),d:!!p[h]?.d,x:!!p[h]?.x,m:p[h]?.m,h:p[h]?.h,n:p[h]?.n}));a.sc=sects(id);a.rd=!!reading(id);a.rt=routine(id);return a};
 const blocks=id=>Object.entries(doc(id).b||{}).filter(([,b])=>b).map(([i,b])=>({i,s:+b.s||0,e:+b.e||0,t:T(b.t)})).sort((a,b)=>a.s-b.s)
   .reduce((o,b)=>{const l=o[o.length-1];if(l&&l.t===b.t&&l.e===b.s){l.e=b.e;l.js.push(b.i)}else o.push({...b,js:[b.i]});return o},[]);   // 바로 이어지는 같은 일은 하나로 본다. js는 합친 기록들
 const near1=(id,n)=>'d-'+key(add(parse(id.slice(2)),n));
@@ -438,7 +461,7 @@ const line=(i,h,lab)=>`<div class="ln"><label class="ck"><input type="checkbox" 
 function weekly(){
   const mid=add(week,3),y=mid.getFullYear(),m=mid.getMonth();let c='',d=sunday(new Date(y,m,1));
   for(;d<=new Date(y,m+1,0);d=add(d,7))c+=`<div${key(d)===key(week)?' class="this"':''}>`+[0,1,2,3,4,5,6].map(i=>{const e=add(d,i);return`<button data-go="${key(e)}" class="${e.getMonth()!==m?'o ':''}${key(e)===key(now3())?'t':''}" aria-label="${e.getMonth()+1}월 ${e.getDate()}일">${e.getDate()}</button>`}).join('')+'</div>';
-  return`<section class="wk"><h2>WEEKLY <span>주간계획</span></h2><div class="stat"><div class="rate"><b id="wr"></b><span>이번 주 실천율</span></div><div class="meter"><i id="wm"></i></div><div class="sum" id="ws"></div></div>
+  return`<section class="wk"><h2>WEEKLY <span>주간계획</span></h2><a id="wn" hidden></a><div class="stat"><div class="rate"><b id="wr"></b><span>이번 주 실천율</span></div><div class="meter"><i id="wm"></i></div><div class="sum" id="ws"></div></div>
 ${Array.from({length:12},(_,h)=>line('w',h,'주간계획 '+(h+1))).join('')}
 <div class="see"><label for="memo">메모</label><textarea id="memo" maxlength="5000"></textarea></div>
 <div class="days">${[...W].map((x,i)=>`<button data-go="${key(add(week,i))}"><span>${x}</span><span class="meter"><i id="g${i}"></i></span><span id="gt${i}"></span></button>`).join('')}</div>
@@ -511,6 +534,7 @@ function lines(i,get){
 function paint(){
   if(pan<0){if($('memo'))paintPlan();return}
   if($('wr')){
+    sermon();
     val($('bst'),LK.start);val($('bpc'),String(LK.pace));$('alm').checked=KK.alarm.on();mine();
     const w=doc(wid());lines('w',w.g||{});val($('memo'),w.memo||'');
     let n=0,d=0,on=0,all=0;
@@ -573,7 +597,7 @@ $('book').addEventListener('input',e=>{
   if(x.id==='bpc')return KK.setBible({pace:+x.value});
   if(x.id==='bst')return KK.setBible({start:x.value});
   if(a?.k==='p'&&!T(x.value))was='';                    // 다 지우고 새로 적으면 다른 플랜이니 남긴 기록의 이름은 그대로 둔다
-  if(a){const v={[a.h]:a.k==='c'?next3((a.f==='q'?slots(a.id):doc(a.id).g||{})[a.h]):{t:x.value,...(T(x.value)?{}:{t:'',d:false,x:false}),...(a.f==='q'?{h:null,m:null}:{})}};a.f==='q'?putPlan(a.id,v,{},a.k==='c'):put(a.id,{g:v},a.k==='c')}
+  if(a){const v={[a.h]:a.k==='c'?next3((a.f==='q'?slots(a.id):doc(a.id).g||{})[a.h]):{t:x.value,...(T(x.value)?{}:{t:'',d:false,x:false}),...(a.f==='q'?{h:null,m:null,...(T(x.value)?{}:{n:null})}:{})}};a.f==='q'?putPlan(a.id,v,{},a.k==='c'):put(a.id,{g:v},a.k==='c')}
   else if(x.id==='memo')put(pan===-2?yid():pan===-1?mid():wid(),{memo:x.value});
   else if(x.id==='note')put(mid(),{n:{[sel.slice(8)]:x.value}});
   else if(/^ym/.test(x.id))put(yid(),{m:{[x.id.slice(2)]:x.value}});
@@ -647,7 +671,7 @@ function move(a,to){
   const L=a.f==='q'?slots(a.id):doc(a.id).g||{},ev=a.f==='q'&&doc(a.id).ev||{},st=to>a.h?-1:1,from={[to]:a.h,[a.h]:null};
   for(let k=to;k!==a.h&&T(L[k]?.t);k+=st)from[k+st]=k;
   const v={},w={};
-  for(const k in from){const p=from[k]===null?{}:L[from[k]]||{};v[k]={t:p.t||'',d:!!p.d,x:!!p.x,...(a.f==='q'?{h:p.h??null,m:p.m??null}:{})};const e=from[k]===null?null:ev[from[k]]||null;if(e||ev[k])w[k]=e}
+  for(const k in from){const p=from[k]===null?{}:L[from[k]]||{};v[k]={t:p.t||'',d:!!p.d,x:!!p.x,...(a.f==='q'?{h:p.h??null,m:p.m??null,n:p.n??null}:{})};const e=from[k]===null?null:ev[from[k]]||null;if(e||ev[k])w[k]=e}
   if(a.f!=='q')return put(a.id,{g:v},1);
   putPlan(a.id,v,Object.keys(w).length?{ev:w}:{},1);
 }
@@ -688,7 +712,7 @@ $('book').addEventListener('click',e=>{const l=mvAt(e);if(l&&!slid)l.querySelect
 
 /* ---------- 못 한 플랜 옮기기 ---------- */
 // 오늘 줄은 X로 남아 실천율에 그대로 세고, 글은 다음 날 같은 묶음의 빈 줄에 적힌다. m은 옮겨 간 날짜
-const undone=id=>plans(id).map((p,k)=>({...p,k})).filter(p=>p.t&&!p.d&&!(p.x&&p.m)&&!reps().some(([,x])=>T(x.t)===p.t&&hits(x,later(id))));   // 다음 날 저절로 적히는 것은 옮길 필요가 없다
+const undone=id=>plans(id).map((p,k)=>({...p,k})).filter(p=>p.t&&!p.d&&!(p.x&&p.m)&&!reps().some(([,x])=>T(x.t)===p.t&&hits(x,later(id)))&&!todos().some(([k,x])=>k===p.n&&x.ds.includes(later(id).slice(2))));   // 다음 날 저절로 적히는 것은 옮길 필요가 없다
 const later=id=>{const n=key(add(parse(id.slice(2)),1)),t=key(now3());return'd-'+(n<t?t:n)};
 const dname=id=>{const d=parse(id.slice(2));return`${d.getMonth()+1}월 ${d.getDate()}일 ${W[d.getDay()]}요일`};
 let cr=null;
@@ -712,7 +736,7 @@ $('mf').onsubmit=async e=>{
       const j=Math.floor(k/7);let h=-1;
       for(let n=0;n<21&&h<0;n++){const c=(j*7+n)%21;if(!N[c].t)h=c}
       if(h<0){full++;continue}
-      dst[h]={t:p.t,d:false,x:false,h:p.h??null,m:null};gone[h]={t:'',d:false,x:false,h:null,m:null};N[h]={...N[h],t:p.t,d:false,x:false};
+      dst[h]={t:p.t,d:false,x:false,h:p.h??null,m:null,n:p.n??null};gone[h]={t:'',d:false,x:false,h:null,m:null,n:null};N[h]={...N[h],t:p.t,d:false,x:false};
     }
     src[k]={x:true,d:false,m:to.slice(2)};was[k]={x:p.x,d:false,m:p.m??null};
   }

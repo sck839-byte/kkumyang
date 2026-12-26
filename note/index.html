@@ -124,6 +124,12 @@ h2{margin:26px 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em}h2 sma
 .ft{display:flex;gap:8px;margin:20px 0 0}.ft .r{margin-left:auto}
 .priv{margin:10px 2px 0;font-size:13.5px;color:var(--mut)}
 @media(min-width:900px){#vEdit .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}#more{display:none}#rest{display:block!important}.fl:first-child{margin-top:12px}}
+#inkv{margin:18px 0 0}#inkt{display:flex;flex-wrap:wrap;gap:10px}#inkt:not(:empty){margin:0 0 10px}#inkt p{margin:0;color:var(--mut)}#inkt button{padding:0;border:1.5px solid var(--hair);border-radius:10px;background:#fff;overflow:hidden;line-height:0}#inkt canvas{width:150px;height:210px}
+#ink{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#ebe6d9;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#ink[hidden]{display:none}
+.ibar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#fffefb;border-bottom:3px solid var(--yel)}.ibar button{min-width:46px;height:46px;padding:0 12px;border:1.5px solid var(--hair);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}.ibar button:disabled{opacity:.35}.ibar button[aria-pressed=true]{border-color:var(--line);background:var(--yel)}
+.ibar .y{border-color:var(--line);background:var(--ink);color:#fff}#itl{display:flex;gap:6px}#itl i{display:block;width:20px;height:20px;margin:auto;border-radius:50%}#itl [data-t=y] i{width:24px;height:12px;border-radius:3px;box-shadow:0 0 0 1px #b9a93c}#itl [data-t]{padding:0 11px}.ibar svg{display:block;width:22px;height:22px;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ipn{min-width:46px;text-align:center;font-weight:700}#iks{flex:1;min-width:0;font-size:13.5px;color:var(--mut);text-align:right}
+#isc{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 14px 40px;-webkit-overflow-scrolling:touch}#ish{position:relative;width:100%;max-width:1040px;margin:auto;aspect-ratio:1000/1400;box-shadow:0 2px 14px rgba(60,50,20,.18);cursor:crosshair}#ish canvas{position:absolute;inset:0;width:100%;height:100%}#itv{opacity:.55;pointer-events:none}
+@media(max-width:700px){#isc{padding:8px 8px 30px}.ibar{gap:4px;padding:6px 8px}.ibar button{min-width:38px;height:42px;padding:0 9px;font-size:14px}#itl{gap:4px}#itl [data-t]{padding:0 8px}#iks{font-size:12.5px}}
 </style>
 <div class="book">
 <header class="head">
@@ -142,6 +148,7 @@ h2{margin:26px 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em}h2 sma
 <section class="view" id="vEdit" hidden>
  <div class="top"><input type="date" id="fd" aria-label="묵상한 날짜"><span id="sv" role="status"></span></div>
  <div class="ks" id="ks" hidden></div>
+ <div id="inkv" hidden><div id="inkt"></div><button class="bt" id="inko" type="button">펜으로 쓰기</button></div>
  <div class="two">
  <div id="colA">
  <div class="pas" data-k="ws"><div><span id="pR"></span><button class="bt q" id="pTog" type="button"></button><button class="bt" id="pCh" type="button">고르기</button></div>
@@ -165,9 +172,18 @@ h2{margin:26px 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em}h2 sma
  </div></div>
 </section>
 </div>
+<div id="ink" role="dialog" aria-label="손글씨" hidden>
+ <div class="ibar"><button class="y" id="ixx" type="button">다 썼어요</button>
+  <div id="itl"><button type="button" data-t="k" aria-label="검정 펜"><i style="background:#1d1b16"></i></button><button type="button" data-t="b" aria-label="파란 펜"><i style="background:#1f55c4"></i></button><button type="button" data-t="r" aria-label="빨간 펜"><i style="background:#e0263f"></i></button><button type="button" data-t="y" aria-label="형광펜"><i style="background:#fff06a"></i></button><button type="button" data-t="e">지우개</button></div>
+  <button id="iun" type="button" aria-label="되돌리기"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="ire" type="button" aria-label="다시 하기"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button id="ifg" type="button">손가락</button><button id="icl" type="button">쪽 지우기</button>
+  <span id="iks" role="status"></span>
+  <button id="ipp" type="button" aria-label="앞 쪽"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span id="ipn"></span><button id="inx" type="button">새 쪽</button></div>
+ <div id="isc"><div id="ish"><canvas id="icv"></canvas><canvas id="itv"></canvas></div></div>
+</div>
 <script src="../config.js"></script>
-<script>window.KK_V=29971560;window.KK_PAGE="note"</script>
-<script src="../app.3497e5704b.js"></script>
+<script>window.KK_V=29971576;window.KK_PAGE="note"</script>
+<script src="../app.c782ce4a04.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),KK=window.KK,F=['who','tt','body','th','see','act','pr','word'],KS={s:['주일','수요','기타'],m:['아이디어','묵상','대화','일기','약속']},esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -190,7 +206,7 @@ let N={},loaded=false,cur=null,LK=null,timer=0,open=true;
 const drafts=()=>{try{return JSON.parse(localStorage.getItem(DK))||{}}catch{return{}}},keep=d=>{try{Object.keys(d).length?localStorage.setItem(DK,JSON.stringify(d)):localStorage.removeItem(DK)}catch{}};
 const status=t=>{$('sv').textContent=t};
 const tdo=n=>{try{return JSON.parse(n.td)||[]}catch{return[]}},tdt=n=>tdo(n).map(x=>x.t).join('\n');
-const has=n=>F.some(f=>n[f]?.trim())||!!tdt(n).trim();
+const has=n=>F.some(f=>n[f]?.trim())||(n.ik||'').length>2||!!tdt(n).trim();
 function send(id,n){
   const slow=setTimeout(()=>{if(cur?.id===id)status('이 기기에 적어 두었어요')},4000);
   return KK.note.save(id,n).then(()=>{clearTimeout(slow);const d=drafts();if(d[id]?.up===n.up){delete d[id];keep(d);if(cur?.id===id)status('저장했어요')}$('sync').hidden=true},()=>{clearTimeout(slow);if(cur?.id===id)status('');$('sync').hidden=false;$('sync').textContent='인터넷에 저장하지 못했어요. 적은 글은 이 기기에 남아 있어요.'});
@@ -205,7 +221,7 @@ function touch(){
 function resend(){
   const d=drafts();let ch=false;
   for(const id in d){const a=d[id],b=N[id];if(cur?.id===id&&cur.dirty)continue;
-    if(b&&b.up>a.up){delete d[id];ch=true;if((a.td||'')!==(b.td||'')||!F.every(f=>!a[f]||(b[f]||'').includes(a[f]))){const k=nid();d[k]={...a,up:Date.now()};N[k]=d[k];send(k,d[k])}}
+    if(b&&b.up>a.up){delete d[id];ch=true;if((a.td||'')!==(b.td||'')||!F.every(f=>!a[f]||(b[f]||'').includes(a[f]))){const k=nid();d[k]={...a,ik:'',up:Date.now()};N[k]=d[k];send(k,d[k])}if(a.ik&&!b.ik){N[id]={...b,ik:a.ik,up:Date.now()};send(id,N[id])}}
     else{N[id]=a;send(id,a)}}
   if(ch)keep(d);
 }
@@ -220,9 +236,9 @@ const secs=()=>[0,1,2].map(i=>DD['s-app']?.sc?.[2]&&DD['s-app'].sc[i]?.n||['오�
 const nid=()=>'n-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 KK.note.on((docs,cached)=>{
   const M={};for(const x of docs)M[x.id]=x.n;const d=drafts();for(const id in d)if(!M[id]||!(M[id].up>d[id].up))M[id]=d[id];
-  if(!loaded||!cached){const first=!loaded||loaded==='cache';N=M;loaded=cached?'cache':'net';if(first&&!cached){for(const x of docs)N[x.id]=x.n;resend()}}else N=M;
+  if(!loaded||!cached){const first=!loaded||loaded==='cache';N=M;loaded=cached?'cache':'net';if(first&&!cached){for(const x of docs)N[x.id]=x.n;resend();resendInk()}}else N=M;
   // 다른 기기에서 고친 글을 지금 보는 화면에 넣는다. 여기서 적는 중이면 건드리지 않는다
-  if(cur&&!cur.dirty&&!drafts()[cur.id]&&N[cur.id]&&N[cur.id].up>(cur.n.up||0)){const a=document.activeElement,p=cur.n.ps;cur.n={...N[cur.id]};cur.saved=true;for(const f of F)if($('f'+f)!==a||a.value!==(cur.n[f]||'')){$('f'+f).value=cur.n[f]||'';fit($('f'+f))}F.forEach(ink);if(!a?.closest?.('#tds'))tds();kinds();$('fd').value=cur.n.qt;if(p!==cur.n.ps)passage()}
+  if(cur&&!cur.dirty&&!drafts()[cur.id]&&N[cur.id]&&N[cur.id].up>(cur.n.up||0)){const a=document.activeElement,p=cur.n.ps;cur.n={...N[cur.id]};cur.saved=true;for(const f of F)if($('f'+f)!==a||a.value!==(cur.n[f]||'')){$('f'+f).value=cur.n[f]||'';fit($('f'+f))}F.forEach(ink);if(!a?.closest?.('#tds'))tds();kinds();$('fd').value=cur.n.qt;if(p!==cur.n.ps)passage();if(!ed)inks()}
   if(wait4){route()}else if(!cur)list();
 },e=>{$('sync').hidden=false;$('sync').textContent='인터넷에 연결하지 못했어요. 앱을 다시 열어 주세요.'});
 KK.onBible(v=>{LK=v;if(cur&&!cur.n.ps)chips()});
@@ -235,7 +251,7 @@ function list(){
   const L=q?all.filter(([,n])=>[refOf(n.ps),say(n.qt),kn(n),...F.map(f=>n[f]),tdt(n)].join('\n').toLowerCase().includes(q)):all;
   let h='',m='';
   for(const[id,n]of L){const k=n.qt.slice(0,7),d=day(n.qt);if(k!==m){m=k;h+=`<h2>${d.getFullYear()}년 ${d.getMonth()+1}월 <small>${L.filter(x=>x[1].qt.startsWith(k)).length}편</small></h2>`}
-    const r=refOf(n.ps),t=[n.th,n.see,n.body,tdt(n).replace(/\n/g,' · '),n.act,n.pr,n.word].find(x=>x?.trim())||'';h+=`<a class="it" href="#w-${esc(id.slice(2))}"><span class="d">${d.getDate()}<small>${W[d.getDay()]}</small></span><span><em>${esc([kn(n),n.k==='s'&&n.tt?.trim()&&r,n.who].filter(x=>x&&x.trim()).join(' · '))}</em>${n.k==='m'?'':`<b>${esc(n.tt?.trim()||r||'')}</b>`}<p>${esc(t.trim())}</p></span></a>`}
+    const r=refOf(n.ps),t=[n.th,n.see,n.body,tdt(n).replace(/\n/g,' · '),n.act,n.pr,n.word].find(x=>x?.trim())||(n.ik?`손글씨 ${iks(n).length}쪽`:'');h+=`<a class="it" href="#w-${esc(id.slice(2))}"><span class="d">${d.getDate()}<small>${W[d.getDay()]}</small></span><span><em>${esc([kn(n),n.k==='s'&&n.tt?.trim()&&r,n.who].filter(x=>x&&x.trim()).join(' · '))}</em>${n.k==='m'?'':`<b>${esc(n.tt?.trim()||r||'')}</b>`}<p>${esc(t.trim())}</p></span></a>`}
   // 이번 주(일요일부터)에 적은 암송 과 삶의 적용 가운데 가장 새것
   const w0=sun(today());watch([w0]);let me=q?[]:[['act','이번 주 삶의 적용'],['word','이번 주 암송']].map(([f,t])=>{const x=all.find(([,n])=>n[f]?.trim()&&n.qt>=w0);return x&&`<b>${t}</b><p>${esc(x[1][f].trim())}</p>`});
   // 요일을 정한 적용은 실천한 날과 함께 보여준다
@@ -353,24 +369,205 @@ for(const f of F)$('f'+f).addEventListener('input',e=>{if(e.target.tagName==='TE
 $('fd').onchange=()=>{if(!$('fd').value)return void($('fd').value=cur.n.qt);cur.n.qt=$('fd').value;chips();if(cur.saved)touch()};
 let sure=0;$('del').onclick=async()=>{
   if(!sure){sure=setTimeout(()=>{sure=0;$('del').textContent='지우기'},4000);$('del').textContent='한 번 더 누르면 지워요';return}
-  clearTimeout(sure);sure=0;const id=cur.id,was=cur.saved;clearTimeout(timer);cur=null;const d=drafts();delete d[id];keep(d);delete N[id];if(was)KK.note.del(id).catch(()=>{$('sync').hidden=false;$('sync').textContent='지우지 못했어요. 인터넷에 연결한 뒤 다시 해 주세요.'});location.hash='#home';
+  clearTimeout(sure);sure=0;const id=cur.id,was=cur.saved;clearTimeout(timer);{const n=cur.n;cur=null;dropInk(id,n)}const d=drafts();delete d[id];keep(d);delete N[id];if(was)KK.note.del(id).catch(()=>{$('sync').hidden=false;$('sync').textContent='지우지 못했어요. 인터넷에 연결한 뒤 다시 해 주세요.'});location.hash='#home';
 };
 $('shr').onclick=async()=>{
-  let n=cur.n;if(!has(n)){status('먼저 글을 적어 주세요');return}
+  let n=cur.n;if(!has(n)){status('먼저 글을 적어 주세요');return}if(!has({...n,ik:''})){status('손글씨는 아직 보낼 수 없어요');return}
   n={...cur.n,_:tdt(cur.n)&&tdo(cur.n).map(x=>'- '+x.t.trim()+(x.ds.length?` (${x.ds.length>6?'매일':x.ds.map(d=>W[day(d).getDay()]).join(', ')})`:'')).join('\n')};const T=[[n.k==='m'?'기록':'설교 내용','body'],['나의 주제','th'],['요점 정리','see'],['삶의 적용','_'],['삶의 적용 더','act'],['기도 적용','pr'],['나의 암송','word']].filter(x=>n[x[1]]?.trim()).map(x=>`[${x[0]}]\n${n[x[1]].trim()}`);
   try{if(await KK.share([say(n.qt)+' '+kn(n),[n.tt,n.who&&n.who+' 설교'].filter(x=>x?.trim()).join(' · '),refOf(n.ps),...T].filter(Boolean).join('\n\n'))==='copied')status('복사했어요. 붙여 넣어 보내세요')}catch{status('나누지 못했어요')}
 };
+
+/* ---------- 손글씨 ---------- */
+// 그림이 아니라 펜이 지나간 선을 쪽마다 문서 하나(ink/pages/쪽)에 적는다. 획 = 도구 1글자 + 이름 4글자 + 점들.
+// 여러 기기에서 쓴 것은 획의 합에서 지운 획(x)을 뺀 것이다. 지웠다 되살린 획은 새 이름을 받는다.
+// 올리지 못한 쪽은 기기에 남겨 두었다가(KK.ink.keep) 다음에 노트를 열 때 합쳐서 올린다.
+const PW=1000,PH=1400,GAP=44,A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',PEN={k:'#1d1b16',b:'#1f55c4',r:'#e0263f',y:'#fff06a'},FULL=9e5;
+const rnd=n=>Array.from({length:n},()=>A64[Math.random()*62|0]).join('');
+// 점: 4분의 1 단위로 앞 점과의 차이(가로, 세로)와 굵기 8단계
+function enc(P){let u=[],x=0,y=0;const num=n=>{n=n<0?-2*n-1:2*n;while(n>31){u.push(n&31|32);n>>=5}u.push(n)};for(const p of P){num(p[0]-x);num(p[1]-y);u.push(p[2]);x=p[0];y=p[1]}return u.map(i=>A64[i]).join('')}
+const A65=Object.fromEntries([...A64].map((c,i)=>[c,i]));
+function dec(s){let i=0,x=0,y=0;const P=[],num=()=>{let n=0,k=0,c;do{c=A65[s[i++]];n|=(c&31)<<k;k+=5}while(c&32&&i<s.length);return n&1?-(n+1>>1):n>>1};while(i<s.length-1){x+=num();y+=num();P.push([x,y,A65[s[i++]]||0])}return P}
+function stroke(s){return{c:s[0],id:s.slice(1,5),s:s.slice(5)}}
+const pts=o=>o.P||=dec(o.s),box=o=>{if(o.B)return o.B;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of pts(o)){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}const m=o.c==='y'?48:14;return o.B=[(a-m)/4,(b-m)/4,(c+m)/4,(d+m)/4]};
+const wd=p=>1.3+p*.36;
+// i번째 점까지 새로 생긴 토막만 그린다. 쓰는 중에도, 다시 그릴 때도 이것으로 그려 모양이 같다
+function seg(g,P,i,end){
+  const p=P[i],q=P[i-1],o=P[i-2];g.beginPath();
+  if(!q){if(end){g.arc(p[0]/4,p[1]/4,wd(p[2])/2,0,7);g.fill()}return}
+  g.lineWidth=wd((p[2]+q[2])/2);const mx=(p[0]+q[0])/8,my=(p[1]+q[1])/8;
+  if(o){g.moveTo((o[0]+q[0])/8,(o[1]+q[1])/8);g.quadraticCurveTo(q[0]/4,q[1]/4,mx,my)}else{g.moveTo(q[0]/4,q[1]/4);g.lineTo(mx,my)}
+  if(end)g.lineTo(p[0]/4,p[1]/4);g.stroke();
+}
+function ready4(g,c){g.lineCap=g.lineJoin='round';g.strokeStyle=g.fillStyle=PEN[c]||PEN.k}
+function draw(g,o){
+  const P=pts(o);if(!P.length)return;ready4(g,o.c);
+  if(o.c!=='y'){for(let i=0;i<P.length;i++)seg(g,P,i,i===P.length-1);return}
+  g.save();g.globalCompositeOperation='multiply';hl(g,P);g.restore();
+}
+function hl(g,P){g.lineWidth=22;g.beginPath();g.moveTo(P[0][0]/4,P[0][1]/4);g.lineTo(P[0][0]/4+.1,P[0][1]/4);for(const p of P)g.lineTo(p[0]/4,p[1]/4);g.stroke()}
+function paper(g,k,S,b=[0,0,PW,PH]){
+  g.setTransform(k,0,0,k,0,0);g.save();g.beginPath();g.rect(b[0],b[1],b[2]-b[0],b[3]-b[1]);g.clip();g.fillStyle='#fffefb';g.fillRect(0,0,PW,PH);
+  g.fillStyle='#ddd6c6';for(let y=GAP*2;y<PH-20;y+=GAP)g.fillRect(0,y,PW,1.2);
+  for(const o of S){const c=box(o);if(c[0]<b[2]&&c[2]>b[0]&&c[1]<b[3]&&c[3]>b[1])draw(g,o)}g.restore();
+}
+
+let IK={n:'',P:{},O:[],i:0,off:null,seen:false},ed=false;
+const iks=n=>{try{return JSON.parse(n.ik)||[]}catch{return[]}},body=p=>[...p.S.values()].map(o=>o.c+o.id+o.s).join(' '),bytes=p=>{let n=0;for(const o of p.S.values())n+=o.s.length+6;return n+p.X.size*4};
+const page=(id,n,c)=>({id,n,c:c||Date.now(),S:new Map(),X:new Set(),mine:new Set(),ver:0,sent:0,live:false,un:[],re:[]});
+// 저장된 쪽을 이 기기의 쪽과 합친다. 달라진 것이 있으면 참
+function absorb(p,d,sure){
+  let ch=false,more=false;p.C=true;const R=new Set;p.c=d.c||p.c;
+  for(let i=0;i<(d.x||'').length;i+=4){const id=d.x.slice(i,i+4);R.add(id);p.X.add(id);if(p.S.delete(id))ch=true}
+  for(const s of(d.s||'').split(' ')){if(!s)continue;const id=s.slice(1,5);if(p.X.has(id)){if(!R.has(id))more=true;continue}R.add(id);if(!p.S.has(id)){p.S.set(id,{...stroke(s),out:true});ch=true}else p.S.get(id).out=true}
+  for(const id of[...p.S.keys(),...p.X])if(!R.has(id)){more=true;break}
+  if(ch){p.un=[];p.re=[]}
+  if(more&&sure&&p.sent===p.ver){p.ver++;later(p)}
+  return ch;
+}
+const say4=(p,t)=>{if(IK.P[p.id]===p)$('iks').textContent=t};
+// 획마다 기기에 남기고, 손을 멈추면(길어도 20초마다) 인터넷에 올린다
+function later(p){
+  waiting.add(p);  p.k||=setTimeout(()=>hold(p),400);p.since||=Date.now();clearTimeout(p.t);p.t=setTimeout(()=>push(p),Math.min(3500,Math.max(0,p.since+2e4-Date.now())));
+}
+function hold(p){clearTimeout(p.k);p.k=0;if(p.dead)return;for(const o of p.S.values())o.out=true;return KK.ink.keep.put(p.id,{n:p.n,c:p.c,s:body(p),x:[...p.X].join(''),up:Date.now()})}
+async function push(p){
+  clearTimeout(p.t);p.t=0;p.since=0;if(p.dead||p.sent===p.ver)return;if(p.busy){p.again=true;return}
+  p.busy=true;await hold(p);const slow=setTimeout(()=>say4(p,'이 기기에 적어 두었어요'),4000);
+  try{
+    if(!p.live||!navigator.onLine){const d=await KK.ink.get(p.id);if(p.dead)return;if(d&&absorb(p,d,false)&&p===now())show()}
+    const v=p.ver,k=rnd(8);p.mine.add(k);await KK.ink.save(p.id,{n:p.n,c:p.c,s:body(p),x:[...p.X].join(''),v:k,up:Date.now()});
+    if(p.dead)return void KK.ink.del(p.id).catch(()=>{});
+    p.sent=v;if(v===p.ver){clearTimeout(p.k);p.k=0;KK.ink.keep.del(p.id);say4(p,'저장했어요')}
+  }catch{say4(p,'이 기기에 적어 두었어요');p.fail=true}
+  finally{clearTimeout(slow);p.busy=false;if(p.again){p.again=false;push(p)}}
+}
+const waiting=new Set,retry=()=>{for(const p of waiting)if(p.sent===p.ver||p.dead)waiting.delete(p);else if(!p.t&&navigator.onLine)push(p)};
+addEventListener('online',()=>setTimeout(retry,1500));setInterval(retry,3e4);
+function bye(){for(const p of waiting)if(p.sent!==p.ver){hold(p);push(p)}}
+addEventListener('pagehide',bye);document.addEventListener('visibilitychange',()=>{if(document.hidden)bye()});
+// 지난번에 못 올린 쪽
+async function resendInk(){
+  for(const[id,d]of await KK.ink.keep.all()){
+    if(!N[d.n]&&!drafts()[d.n]){KK.ink.keep.del(id);continue}
+    if(IK.P[id]&&IK.P[id].ver)continue;const p=IK.P[id]||page(id,d.n,d.c);const ch=absorb(p,d,false);p.ver++;waiting.add(p);if(IK.n===d.n){if(!IK.P[id]){IK.P[id]=p;order()}if(ch&&ed&&p===now())show();thumbs()}push(p)}
+}
+const now=()=>IK.P[IK.O[IK.i]];
+function order(){const k=IK.O[IK.i],a=iks(cur?.n||{}).map(x=>x.i).filter(i=>IK.P[i]),r=Object.values(IK.P).filter(p=>!a.includes(p.id)).sort((a,b)=>a.c-b.c).map(p=>p.id);IK.O=[...a,...r];IK.i=Math.max(0,IK.O.indexOf(k))}
+// 노트를 열 때 그 노트의 손글씨를 불러온다
+function inks(force){
+  if(IK.n!==cur.id){IK.off?.();for(const i in IK.P)IK.P[i].live=false;IK={n:cur.id,P:{},O:[],i:0,off:null,seen:!iks(cur.n).length,sure:!cur.saved};for(const p of waiting)if(p.n===cur.id&&!p.dead)IK.P[p.id]=p;order()}
+  if(!IK.off&&(force||iks(cur.n).length)){
+    const me=IK;if(!me.seen)setTimeout(()=>{if(IK===me&&!me.seen){me.seen=true;ed?(me.O.length||add4(),show()):thumbs()}},5000);me.off=KK.ink.on(me.n,(docs,cached)=>{
+      if(IK!==me)return;let hit=false;
+      for(const{id,d}of docs){const p=me.P[id]||=page(id,me.n,d.c);p.live=!cached;if(d.v&&p.mine.has(d.v))continue;if(absorb(p,d,!cached)&&p===now())hit=true}
+      for(const id in me.P)me.P[id].live=!cached;
+      if(!cached)me.sure=true;if(!cached||docs.length>=iks(cur.n).length)me.seen=true;order();if(ed&&me.seen&&!me.O.length)add4();if(ed){if(hit||!me.up){me.up=true;show()}else bar4()}else thumbs()
+    });
+  }
+  thumbs();
+}
+function thumbs(){
+  const L=IK.O.filter(i=>IK.P[i].S.size),n=iks(cur?.n||{}).length,big=innerWidth>=700||localStorage.getItem('kk-pen');
+  $('inkv').hidden=!(L.length||n||big);$('inko').textContent=L.length||n?'이어서 쓰기':'펜으로 쓰기';
+  $('inkt').innerHTML=L.map((id,k)=>`<button type="button" data-p="${id}" aria-label="손글씨 ${k+1}쪽 열기"><canvas width="300" height="420"></canvas></button>`).join('')||(n&&!IK.seen?'<p>손글씨를 불러오는 중…</p>':'');
+  $('inkt').querySelectorAll('canvas').forEach((c,k)=>paper(c.getContext('2d',{alpha:false}),.3,IK.P[L[k]].S.values()));
+}
+// 노트에는 어느 쪽이 있는지와 크기만 적는다
+function index(){
+  if(!cur||cur.id!==IK.n)return;const old=iks(cur.n),L=IK.O.filter(i=>IK.P[i].S.size).map(i=>({i,b:bytes(IK.P[i])}));
+  for(const x of old)if(!IK.P[x.i]&&!IK.sure)L.push(x);                     // 아직 못 불러온 쪽은 그대로 둔다
+  const s=L.length?JSON.stringify(L):'';if(s===(cur.n.ik||''))return;cur.n.ik=s;touch();
+  let t=0;for(const id in N)for(const x of iks(N[id]))t+=x.b||0;KK.ink.size(t);
+}
+
+/* 쓰는 화면 */
+const cv=$('icv'),tv=$('itv'),G=cv.getContext('2d',{alpha:false}),T=tv.getContext('2d');let K4=1,tool='k',last4='k',touchy=localStorage.getItem('kk-finger')==='1';
+function size4(){const w=Math.min(2200,Math.round(cv.clientWidth*(devicePixelRatio||1)));if(w&&w!==cv.width){for(const c of[cv,tv]){c.width=w;c.height=Math.round(w*PH/PW)}K4=w/PW}}
+function show(b){if(!ed)return;if(A?.o){A.re=true;return}size4();const p=now();paper(G,K4,p?p.S.values():[],b);bar4()}
+function bar4(){
+  const p=now(),n=IK.O.length;$('ipn').textContent=`${IK.i+1} / ${Math.max(1,n)}`;$('ipp').disabled=IK.i<1;$('inx').textContent=IK.i<n-1?'다음 쪽':'새 쪽';$('inx').disabled=IK.i>=n-1&&!p?.S.size;$('iun').disabled=!p?.un.length;$('ire').disabled=!p?.re.length;
+  document.querySelectorAll('#itl [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tool));$('ifg').setAttribute('aria-pressed',touchy);$('isc').style.touchAction=touchy?'none':'pan-y';
+}
+function add4(){const p=page('p'+Date.now().toString(36)+rnd(4).toLowerCase().replace(/[^a-z0-9]/g,'0'),IK.n);p.live=true;IK.P[p.id]=p;IK.O.push(p.id);return p}
+function openInk(){
+  ed=true;$('ink').hidden=false;document.documentElement.style.overflow='hidden';document.activeElement?.blur?.();inks(true);if(IK.seen&&!IK.O.length)add4();IK.up=IK.seen;$('iks').textContent='';show();$('isc').scrollTop=0;
+  if(!IK.seen)$('iks').textContent='불러오는 중…';else if(!localStorage.getItem('kk-pen')&&!touchy)$('iks').textContent='펜으로 쓰고, 손가락으로 화면을 움직여요';
+}
+function closeInk(){if(!ed)return;up4();ed=false;$('ink').hidden=true;document.documentElement.style.overflow='';for(const i of IK.O){const p=IK.P[i];if(!p.S.size){delete IK.P[i];if(p.ver||p.C){p.dead=true;clearTimeout(p.t);clearTimeout(p.k);KK.ink.keep.del(i);KK.ink.del(i).catch(()=>{})}}}order();index();for(const p of Object.values(IK.P))push(p);thumbs()}
+// 되돌리기: 한 번에 쓴 것과 지운 것을 함께 기억한다
+function change(p,add,del,rem=true){
+  for(const o of del){p.S.delete(o.id);if(o.out)p.X.add(o.id)}
+  for(const o of add){if(p.X.has(o.id)||o.gone)o.id=rnd(4);o.gone=false;o.out=false;p.S.set(o.id,o)}for(const o of del)o.gone=true;
+  if(rem){p.un.push({add,del});if(p.un.length>80)p.un.shift();p.re=[]}
+  p.ver++;waiting.add(p);$('iks').textContent='적는 중…';later(p);if(!iks(cur.n).some(x=>x.i===p.id)&&p.S.size)index();
+}
+function undo(){const p=now(),u=p?.un.pop();if(!u)return;change(p,u.del,u.add,false);p.re.push(u);show()}
+function redo(){const p=now(),u=p?.re.pop();if(!u)return;change(p,u.add,u.del,false);p.un.push(u);show()}
+let A=null,pan=null;const quiet=()=>performance.now()-(A?.end||pen4)<400;let pen4=-1e4;
+const at4=e=>[Math.round((e.clientX-A.x)*A.k),Math.round((e.clientY-A.y)*A.k),Math.max(0,Math.min(7,Math.round((e.pointerType==='pen'&&e.pressure?Math.pow(e.pressure,.7):.45)*7)))];
+$('ish').addEventListener('pointerdown',e=>{
+  const pen=e.pointerType==='pen';if(pen){pen4=performance.now();if(!localStorage.getItem('kk-pen'))localStorage.setItem('kk-pen','1')}
+  if(A||pan||e.pointerType==='touch'&&(!touchy||!e.isPrimary)||e.pointerType==='mouse'&&e.button)return;
+  if(!IK.seen)return;let p=now()||add4();if(bytes(p)>FULL){$('iks').textContent='이 쪽이 가득 찼어요. 새 쪽에 써 주세요';return}
+  e.preventDefault();const r=cv.getBoundingClientRect();A={id:e.pointerId,p,x:r.left,y:r.top,k:PW*4/r.width,c:tool==='e'||e.buttons&34||e.button===5?'e':tool,o:[],del:[],pen};
+  try{$('ish').setPointerCapture(e.pointerId)}catch{}ready4(G,A.c);G.setTransform(K4,0,0,K4,0,0);T.setTransform(K4,0,0,K4,0,0);ready4(T,'y');move4([e]);
+});
+function move4(E){
+  const P=A.o,y0=P.length;
+  for(const e of E){const q=at4(e),l=P[P.length-1];q[0]=Math.max(0,Math.min(PW*4,q[0]));q[1]=Math.max(0,Math.min(PH*4,q[1]));if(l&&Math.hypot(q[0]-l[0],q[1]-l[1])<(A.c==='y'?16:9)){A.tail=q;continue}A.tail=null;if(l&&A.c!=='e')q[2]=Math.round((q[2]+l[2])/2);P.push(q);if(A.c==='e')rub(l||q,q);else if(A.c!=='y')seg(G,P,P.length-1,false)}
+  if(A.c==='y'&&P.length>y0){T.clearRect(0,0,PW,PH);hl(T,P)}
+}
+// 지우개는 닿은 획을 통째로 지운다
+function rub(a,b){
+  const R=32,x0=Math.min(a[0],b[0])-R,x1=Math.max(a[0],b[0])+R,y0=Math.min(a[1],b[1])-R,y1=Math.max(a[1],b[1])+R,dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;
+  const near=(x,y,m)=>{const t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/L));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)<m};
+  for(const o of[...A.p.S.values()]){const c=box(o);if(c[0]*4>x1||c[2]*4<x0||c[1]*4>y1||c[3]*4<y0)continue;const Q=pts(o),m=R+(o.c==='y'?30:0);
+    if(Q.some((q,i)=>{const w=Q[i-1];if(near(q[0],q[1],m))return true;if(!w)return false;const n=Math.ceil(Math.hypot(q[0]-w[0],q[1]-w[1])/R);for(let j=1;j<n;j++)if(near(w[0]+(q[0]-w[0])*j/n,w[1]+(q[1]-w[1])*j/n,m))return true;return false})){A.p.S.delete(o.id);A.del.push(o);paper(G,K4,A.p.S.values(),c)}}
+}
+function up4(){
+  if(!A)return;const a=A;A=null;if(a.pen)pen4=performance.now();
+  if(a.c==='e'){if(a.del.length){for(const o of a.del)a.p.S.set(o.id,o);change(a.p,[],a.del)}}
+  else if(a.o.length){if(a.tail)a.o.push(a.tail);const s={c:a.c,id:rnd(4),s:enc(a.o),P:a.o};
+    if(a.c==='y'){T.clearRect(0,0,PW,PH);draw(G,s)}else seg(G,a.o,a.o.length-1,true);change(a.p,[s],[])}
+  if(a.re)show();else bar4();
+}
+$('ish').addEventListener('pointermove',e=>{if(A?.id!==e.pointerId)return;e.preventDefault();const E=e.getCoalescedEvents?.();move4(E?.length?E:[e])});
+for(const t of['pointerup','pointercancel'])$('ish').addEventListener(t,e=>{if(A?.id===e.pointerId)up4()});
+// 펜은 쓰고 손가락은 화면을 민다. 펜이 가까이 오면(호버) 화면이 밀리지 않게 하고, 쓰는 동안 손바닥이 닿아도 움직이지 않는다
+let far=0;for(const t of['pointerover','pointermove'])$('isc').addEventListener(t,e=>{if(e.pointerType!=='pen')return;$('isc').style.touchAction='none';clearTimeout(far);far=setTimeout(function f(){if(A)far=setTimeout(f,900);else if(!touchy)$('isc').style.touchAction='pan-y'},900)});
+$('isc').addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchy&&!A&&!quiet())$('isc').style.touchAction='pan-y'},true);
+$('isc').addEventListener('pointerout',e=>{if(e.pointerType==='pen'&&!A&&!touchy)$('isc').style.touchAction='pan-y'});
+$('isc').addEventListener('touchstart',e=>{
+  if(touchy&&e.touches.length>1){if(A&&!A.pen){const a=A;A=null;if(a.c==='e')for(const o of a.del)a.p.S.set(o.id,o);T.clearRect(0,0,PW,PH);show()}pan=[...e.touches].reduce((s,t)=>s+t.clientY,0)/e.touches.length}
+  if(e.cancelable&&(A||touchy||quiet()))e.preventDefault();
+},{passive:false});
+$('isc').addEventListener('touchmove',e=>{if(pan!==null){const y=[...e.touches].reduce((s,t)=>s+t.clientY,0)/e.touches.length;$('isc').scrollTop+=pan-y;pan=y}if(e.cancelable&&(A||pan!==null))e.preventDefault()},{passive:false});
+for(const t of['touchend','touchcancel'])$('isc').addEventListener(t,e=>{if(!e.touches.length)pan=null});
+$('ink').addEventListener('contextmenu',e=>e.preventDefault());
+$('itl').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(!t)return;tool=t;bar4()};
+$('iun').onclick=undo;$('ire').onclick=redo;$('ifg').onclick=()=>{touchy=!touchy;localStorage.setItem('kk-finger',touchy?'1':'0');$('iks').textContent=touchy?'손가락으로도 써요. 두 손가락으로 화면을 움직여요':'펜으로만 써요';bar4()};
+const go4=i=>{const p=now();if(p)push(p);IK.i=i;show();$('isc').scrollTop=0};
+$('ipp').onclick=()=>go4(IK.i-1);$('inx').onclick=()=>{if(IK.i>=IK.O.length-1){if(!now()?.S.size)return;add4()}go4(IK.i+1)};
+let sure4=0;$('icl').onclick=()=>{const p=now();if(!p?.S.size)return;if(!sure4){$('icl').textContent='한 번 더 누르면 지워요';sure4=setTimeout(()=>{sure4=0;$('icl').textContent='쪽 지우기'},4000);return}clearTimeout(sure4);sure4=0;$('icl').textContent='쪽 지우기';change(p,[],[...p.S.values()]);show()};
+$('ixx').onclick=()=>history.back();
+$('inko').onclick=()=>{location.hash='#p-'+cur.id.slice(2)};
+$('inkt').onclick=e=>{const b=e.target.closest('[data-p]');if(b){IK.i=IK.O.indexOf(b.dataset.p);location.hash='#p-'+cur.id.slice(2)}};
+addEventListener('resize',()=>{if(ed)show();else if(cur)thumbs()});
+addEventListener('keydown',e=>{if(ed&&(e.ctrlKey||e.metaKey)&&/^[zy]$/i.test(e.key)){e.preventDefault();/y/i.test(e.key)||e.shiftKey?redo():undo()}});
+function dropInk(id,n){const L=new Set(iks(n).map(x=>x.i));if(IK.n===id){IK.off?.();for(const i in IK.P)L.add(i);IK={n:'',P:{},O:[],i:0,off:null,seen:false}}for(const p of waiting)if(p.n===id){p.dead=true;clearTimeout(p.t);clearTimeout(p.k);L.add(p.id)}for(const i of L){KK.ink.keep.del(i);KK.ink.del(i).catch(()=>{})}}
 
 /* ---------- 화면 ---------- */
 let wait4=false;
 function edit(id,n,saved){
   cur={id,n:{...n},saved,dirty:false};sel=null;kinds();$('whos').innerHTML=[...new Set(Object.values(N).map(x=>x.who?.trim()).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('');open=!saved||!has(n)||innerWidth>=900;$('vHome').hidden=true;$('vEdit').hidden=$('vbar').hidden=false;$('vT').textContent=kn(n);$('fd').value=n.qt;$('fd').max=today();status(saved&&drafts()[id]?'이 기기에 적어 두었어요':'');clearTimeout(sure);sure=0;$('del').textContent='지우기';$('del').hidden=!saved;
-  for(const f of F){$('f'+f).value=n[f]||'';fit($('f'+f));ink(f)}tds();stat();fold(n.k==='m'||['who','tt','body','th','pr','word'].some(f=>n[f]?.trim())||n.k==='s'&&!!n.ps);passage();scrollTo(0,0);
+  for(const f of F){$('f'+f).value=n[f]||'';fit($('f'+f));ink(f)}tds();stat();fold(n.k==='m'||['who','tt','body','th','pr','word'].some(f=>n[f]?.trim())||n.k==='s'&&!!n.ps);passage();inks();scrollTo(0,0);
 }
 // 월요일에 적어도 주일말씀은 지난 주일, 수요말씀은 지난 수요일 날짜로 시작한다
 const last=n=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()-n+7)%7);return new Intl.DateTimeFormat('en-CA').format(d)};
 function route(){
-  const h=location.hash.slice(1);let m;wait4=false;
+  let h=location.hash.slice(1),m;wait4=false;
+  if(cur&&h==='p-'+cur.id.slice(2))return openInk();
+  closeInk();if(/^p-/.test(h)){h='w'+h.slice(1);history.replaceState(null,'','#'+h)}
   if(cur&&h==='w-'+cur.id.slice(2))return;
   flush();cur=null;
   if(m=h.match(/^new(?:-([\d._]+|s[012]|m))?$/)){const id=nid(),k=/^[sm]/.test(m[1]||'')?m[1][0]:'w',w=k==='s'?+m[1][1]:9,ps=segs(m[1]).map(s=>s.join('.')).join('_');history.replaceState(null,'','#w-'+id.slice(2));return edit(id,{qt:w<2?last(w?3:0):today(),at:Date.now(),k,c:k==='s'?KS.s[w]:'',ps},false)}

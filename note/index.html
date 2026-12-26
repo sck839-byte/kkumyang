@@ -109,7 +109,9 @@ h2{margin:26px 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em}h2 sma
 .ks{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.ks button{min-height:42px;padding:0 14px;border:1.5px solid var(--hair);border-radius:999px;background:#fff;font-weight:600;font-size:15px}.ks button[aria-pressed=true]{border-color:var(--line);background:var(--yel);font-weight:700}
 @media(max-width:380px){.title small{padding-right:70px;word-break:keep-all}}
 .new{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.new a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:12px 4px 14px;line-height:1.2;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-weight:800;font-size:16px;letter-spacing:-.03em;text-decoration:none}.new img{height:76px;width:auto;max-width:100%}
-#mem{position:relative;min-height:104px;padding-right:86px!important}#mem img{position:absolute;right:12px;bottom:12px;height:78px}#mem{margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--grn);white-space:pre-line;font:17px/1.7 var(--serif);overflow-wrap:anywhere}#mem b{display:block;font:800 14px/1.4 var(--sans);margin-bottom:4px}
+.sub{display:flex;justify-content:center;gap:4px 18px;flex-wrap:wrap;margin:8px 0 0}.sub a{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);font-weight:600;font-size:14.5px;text-underline-offset:4px}
+#mem p{margin:0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}#mem p+b{margin-top:12px}
+#mem{position:relative;min-height:104px;padding-right:86px!important}#mem img{position:absolute;right:12px;bottom:12px;height:78px}#mem{margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--grn);white-space:pre-line;font:17px/1.7 var(--serif);overflow-wrap:anywhere}#mem b,#mem a b{display:block;font:800 14px/1.4 var(--sans);margin-bottom:4px}
 .it em{font-style:normal;font-weight:600;font-size:13px;color:var(--mut)}
 .pen{display:flex;gap:4px}.pen button{width:44px;height:42px;border:1px solid #d6cfbf;border-radius:12px;background:#fff;font-weight:800;font-size:15px;padding:0}.pen i{font-style:normal;padding:1px 3px}.pen [data-m=y] i{background:#fff06a}.pen [data-m=r] i{border-bottom:2.5px solid #ef4058}
 .ft{display:flex;gap:8px;margin:20px 0 0}.ft .r{margin-left:auto}
@@ -119,13 +121,13 @@ h2{margin:26px 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em}h2 sma
 <div class="book">
 <header class="head">
  <img class="logo" src="../img/logo.png" alt="꿈꾸는양치기 로고" width="96" height="96">
- <h1 class="title"><a href="#home">묵상노트</a><small>말씀을 읽고 마음에 남은 것을 적어요</small></h1>
+ <h1 class="title"><a href="#home">묵상노트</a><small>말씀을 듣고 정리하고 삶에 적용해요</small></h1>
 </header>
 <nav class="vbar" id="vbar" hidden><a class="ib" href="#home" aria-label="묵상 목록으로"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></a><span class="t"><b id="vT"></b></span><span class="pen"><button type="button" data-m="y" aria-label="고른 글에 형광펜"><i>가</i></button><button type="button" data-m="r" aria-label="고른 글에 빨간 줄"><i>가</i></button></span></nav>
 <p class="sync err" id="sync" role="status" hidden></p>
 <section class="view" id="vHome">
- <div class="new"><a href="#new"><img src="../img/n_word.png" alt="">말씀 묵상</a><a href="#new-s"><img src="../img/n_sermon.png" alt="">설교 묵상</a><a href="#new-m"><img src="../img/n_memo.png" alt="">기록</a></div>
- <p class="priv">앱에서는 나에게만 보여요.</p>
+ <div class="new"><a href="#new-s0"><img src="../img/n_sermon.png" alt="">주일말씀</a><a href="#new-s1"><img src="../img/n_word.png" alt="">수요말씀</a><a href="#new-s2"><img src="../img/n_memo.png" alt="">기타말씀</a></div>
+ <div class="sub"><a href="#new">혼자 읽고 묵상하기</a><a href="#new-m">자유롭게 기록하기</a></div>
  <div id="mem" hidden></div>
  <input id="find" type="search" placeholder="말씀이나 적은 글로 찾기" aria-label="묵상 찾기" hidden>
  <div id="list"><div class="empty">불러오는 중…</div></div>
@@ -151,7 +153,7 @@ h2{margin:26px 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em}h2 sma
 </section>
 </div>
 <script src="../config.js"></script>
-<script>window.KK_V=29971536;window.KK_PAGE="note"</script>
+<script>window.KK_V=29971541;window.KK_PAGE="note"</script>
 <script src="../app.5c5ef2e0b0.js"></script>
 <script>
 {
@@ -193,7 +195,7 @@ function resend(){
     else{N[id]=a;send(id,a)}}
   if(ch)keep(d);
 }
-const kn=n=>n.k==='s'?`${n.c?n.c+' ':''}설교 묵상`:n.k==='m'?n.c||'기록':'말씀 묵상';
+const kn=n=>n.k==='s'?(n.c||'기타')+'말씀':n.k==='m'?n.c||'기록':'말씀 묵상';
 const nid=()=>'n-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 KK.note.on((docs,cached)=>{
   const M={};for(const x of docs)M[x.id]=x.n;const d=drafts();for(const id in d)if(!M[id]||!(M[id].up>d[id].up))M[id]=d[id];
@@ -213,9 +215,9 @@ function list(){
   let h='',m='';
   for(const[id,n]of L){const k=n.qt.slice(0,7),d=day(n.qt);if(k!==m){m=k;h+=`<h2>${d.getFullYear()}년 ${d.getMonth()+1}월 <small>${L.filter(x=>x[1].qt.startsWith(k)).length}편</small></h2>`}
     const r=refOf(n.ps),t=[n.th,n.see,n.body,n.act,n.pr,n.word].find(x=>x?.trim())||'';h+=`<a class="it" href="#w-${esc(id.slice(2))}"><span class="d">${d.getDate()}<small>${W[d.getDay()]}</small></span><span><em>${esc([kn(n),n.k==='s'&&n.tt?.trim()&&r,n.who].filter(x=>x&&x.trim()).join(' · '))}</em>${n.k==='m'?'':`<b>${esc(n.tt?.trim()||r||'')}</b>`}<p>${esc(t.trim())}</p></span></a>`}
-  // 이번 주(일요일부터)에 적은 암송 가운데 가장 새것
-  const wk=new Date();wk.setDate(wk.getDate()-wk.getDay());const w0=new Intl.DateTimeFormat('en-CA').format(wk),me=!q&&all.find(([,n])=>n.word?.trim()&&n.qt>=w0);$('mem').hidden=!me;if(me)$('mem').innerHTML='<b>이번 주 암송</b>'+esc(me[1].word.trim())+'<img src="../img/n_seed.png" alt="">';
-  $('list').innerHTML=h||`<div class="empty">${!loaded||loaded==='cache'&&navigator.onLine&&!q?'불러오는 중…':q?'찾는 묵상이 없어요.':'아직 적은 묵상이 없어요.<br>오늘 읽은 말씀에서 마음에 남은 한 절부터 적어 보세요.'}</div>`;
+  // 이번 주(일요일부터)에 적은 암송 과 삶의 적용 가운데 가장 새것
+  const wk=new Date();wk.setDate(wk.getDate()-wk.getDay());const w0=new Intl.DateTimeFormat('en-CA').format(wk),me=q?[]:[['act','이번 주 삶의 적용'],['word','이번 주 암송']].map(([f,t])=>{const x=all.find(([,n])=>n[f]?.trim()&&n.qt>=w0);return x&&`<b>${t}</b><p>${esc(x[1][f].trim())}</p>`}).filter(Boolean);$('mem').hidden=!me.length;if(me.length)$('mem').innerHTML=me.join('')+'<img src="../img/n_seed.png" alt="">';
+  $('list').innerHTML=h||`<div class="empty">${!loaded||loaded==='cache'&&navigator.onLine&&!q?'불러오는 중…':q?'찾는 묵상이 없어요.':'아직 적은 묵상이 없어요.<br>예배에서 들은 말씀을 적고, 이번 주에 어떻게 살지 정해 보세요.'}</div>`;
 }
 $('find').oninput=list;
 
@@ -248,16 +250,16 @@ function kinds(){
   const k=cur.n.k||'w',o=KS[k];document.querySelectorAll('#vEdit [data-k]').forEach(x=>x.hidden=!x.dataset.k.includes(k));$('lbody').textContent=k==='m'?'기록':'설교 내용';
   $('ks').hidden=!o;$('ks').innerHTML=(o||[]).map(x=>`<button type="button" aria-pressed="${cur.n.c===x}">${x}</button>`).join('');
 }
-$('ks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.textContent;cur.n.c=cur.n.c===v&&cur.n.k==='m'?'':v;kinds();if(cur.saved)touch()};
+$('ks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.textContent;cur.n.c=cur.n.c===v&&cur.n.k==='m'?'':v;kinds();$('vT').textContent=kn(cur.n);if(cur.saved)touch()};
 function chips(){
   // 읽기표에서 정한 그날의 분량
-  const k=$('fd').value||today(),L=[];
+  const k=$('fd').value||today(),L=[];if(cur.n.k==='s')return void($('chips').hidden=true);
   if(LK?.year){const i=Math.round((day(k)-new Date(2027,0,1))/864e5);if(Y27[i])L.push(Y27[i])}
   else if(LK?.start){const a=Math.round((day(k)-day(LK.start))/864e5)*LK.pace;if(a>=0)for(let i=a;i<a+LK.pace;i++)if(PLAN[i])L.push(...PLAN[i])}
   $('chips').hidden=!L.length||!!cur.n.ps;$('chips').innerHTML='<p>이날 읽을 말씀</p>'+L.map(x=>`<button class="bt" type="button" data-ps="${x.s.map(s=>s.join('.')).join('_')}">${esc(x.l)}</button>`).join('');
 }
 async function passage(){
-  const ps=cur.n.ps,my=++tok,L=segs(ps);$('pR').textContent=refOf(ps)||'어떤 말씀을 묵상할까요?';$('pCh').textContent=ps?'바꾸기':'고르기';$('pick').hidden=true;$('pTog').hidden=!ps;$('pTog').textContent=open?'접기':'펼치기';$('txt').hidden=!ps||!open;chips();
+  const ps=cur.n.ps,my=++tok,L=segs(ps);$('pR').textContent=refOf(ps)||(cur.n.k==='s'?'설교 본문':'어떤 말씀을 묵상할까요?');$('pCh').textContent=ps?'바꾸기':'고르기';$('pick').hidden=true;$('pTog').hidden=!ps;$('pTog').textContent=open?'접기':'펼치기';$('txt').hidden=!ps||!open;chips();
   if(!ps||!open||cur.n.k==='m')return;
   $('txt').innerHTML='<p>말씀을 펼치는 중…</p>';
   try{
@@ -298,11 +300,13 @@ function edit(id,n,saved){
   cur={id,n:{...n},saved,dirty:false};sel=null;kinds();$('whos').innerHTML=[...new Set(Object.values(N).map(x=>x.who?.trim()).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('');open=!saved||!has(n)||innerWidth>=900;$('vHome').hidden=true;$('vEdit').hidden=$('vbar').hidden=false;$('vT').textContent=kn(n);$('fd').value=n.qt;$('fd').max=today();status(saved&&drafts()[id]?'이 기기에 적어 두었어요':'');clearTimeout(sure);sure=0;$('del').textContent='지우기';$('del').hidden=!saved;
   for(const f of F){$('f'+f).value=n[f]||'';fit($('f'+f));ink(f)}passage();scrollTo(0,0);
 }
+// 월요일에 적어도 주일말씀은 지난 주일, 수요말씀은 지난 수요일 날짜로 시작한다
+const last=n=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()-n+7)%7);return new Intl.DateTimeFormat('en-CA').format(d)};
 function route(){
   const h=location.hash.slice(1);let m;wait4=false;
   if(cur&&h==='w-'+cur.id.slice(2))return;
   flush();cur=null;
-  if(m=h.match(/^new(?:-([\d._]+|s|m))?$/)){const id=nid(),k=/^[sm]$/.test(m[1])?m[1]:'w',ps=segs(m[1]).map(s=>s.join('.')).join('_');history.replaceState(null,'','#w-'+id.slice(2));return edit(id,{qt:today(),at:Date.now(),k,c:k==='s'?['주일','','','수요'][new Date().getDay()]||'':'',ps},false)}
+  if(m=h.match(/^new(?:-([\d._]+|s[012]|m))?$/)){const id=nid(),k=/^[sm]/.test(m[1]||'')?m[1][0]:'w',w=k==='s'?+m[1][1]:9,ps=segs(m[1]).map(s=>s.join('.')).join('_');history.replaceState(null,'','#w-'+id.slice(2));return edit(id,{qt:w<2?last(w?3:0):today(),at:Date.now(),k,c:k==='s'?KS.s[w]:'',ps},false)}
   if(m=h.match(/^w-([a-z0-9]+)$/)){const n=N['n-'+m[1]];if(n)return edit('n-'+m[1],n,true);if(loaded!=='net'){wait4=true;$('vEdit').hidden=$('vbar').hidden=true;$('vHome').hidden=false;return list()}history.replaceState(null,'','#home')}
   $('vEdit').hidden=$('vbar').hidden=true;$('vHome').hidden=false;list();
 }

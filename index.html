@@ -54,6 +54,8 @@ h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ln{position:relative;height:var(--r);display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .ln input[type=text]{flex:1;border:0;background:none;height:100%;padding:0 4px 0 0;font-size:var(--fs);border-radius:0}
 .two .day .rd{flex-wrap:wrap;align-content:flex-start;height:57px}.two .day .rd>*{height:28px!important}.two .day .rd .rl{line-height:28px}.yr{display:flex;flex:0 0 100%;min-width:0}.yr[hidden]{display:none}.rd .rl i{display:inline-block;width:30px;font-style:normal;font-size:11px;color:var(--soft)}
+.bl{display:none;flex:none;place-items:center;width:24px;height:100%;color:var(--soft)}.bl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ln.al .bl,.ln input[type=text]:focus:not(:placeholder-shown)~.bl{display:grid}.ln.al .bl{color:var(--act)}.ln.al .bl svg{fill:currentColor}
+#ald input[type=time]{width:100%;height:46px;font-size:16px;border:1px solid var(--bar);border-radius:8px;background:var(--paper);padding:0 10px;margin-top:4px}#aln{overflow-wrap:anywhere}#alg{color:var(--act);min-height:44px}#ale{color:var(--red)}
 .ck{width:36px;height:100%;flex:none;display:grid;place-items:center;cursor:pointer}
 .ck input{appearance:none;width:14px;height:14px;margin:0;border:1px solid var(--soft);border-radius:1px;cursor:pointer}
 .ck input:disabled{border-color:var(--box);cursor:default}
@@ -100,7 +102,7 @@ background-image:linear-gradient(to right,transparent calc(100% - 1px),var(--lin
 .apps input[type=checkbox]{width:22px;height:22px;accent-color:var(--act)}
 #ml label{display:flex;align-items:center;gap:10px;min-height:46px;font-size:16px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#ml input{width:22px;height:22px;flex:none;accent-color:var(--act)}#ml small{margin-left:auto;flex:none;font-size:13px;color:var(--soft)}
 #pray{text-align:center}#pray h3{font-size:24px;margin:6px 0}#pray p{margin:0 0 16px}
-#pray a,#pray button{display:grid;place-items:center;width:100%;height:50px;border-radius:8px;font-weight:600;text-decoration:none;margin-top:8px}
+#pray [hidden]{display:none!important}#pray a,#pray button{display:grid;place-items:center;width:100%;height:50px;border-radius:8px;font-weight:600;text-decoration:none;margin-top:8px}
 #pray a{background:var(--act);color:var(--onact)}#pray button{border:1px solid var(--bar)}
 .see{flex:1;display:flex;flex-direction:column;padding:8px 12px 12px;border-top:1px solid var(--line)}
 .see label,.lab{font-size:14px;font-weight:600}.day .see label{font-size:12px;font-weight:500;color:var(--soft)}
@@ -167,6 +169,7 @@ nav{gap:2px;padding-top:2px}nav button{min-height:44px;font-size:13px}
 .day .rd{height:28px;font-size:12px}.day .rd .rl{line-height:28px}
 .day .cols>em button{line-height:22px}
 .day .ln input[type=text]:focus{position:absolute;z-index:4;left:34px;top:-10px;width:calc(100vw - 58px);height:42px;font-size:16px;padding:0 10px;background:var(--paper);border-radius:8px;box-shadow:0 3px 14px #0006;text-decoration:none;color:var(--ink)}
+.day .ln input[type=text]:focus:not(:placeholder-shown){padding-right:48px}.day .ln input[type=text]:focus:not(:placeholder-shown)~.bl{position:absolute;z-index:5;left:calc(100vw - 70px);top:-10px;width:46px;height:42px}.day .ln input[type=text]:focus~.bl svg{width:20px;height:20px}
 .day .see{padding:3px 10px 6px}
 .day textarea{flex:none;height:66px;min-height:0;font-size:15px;line-height:1.4;padding:0}
 }
@@ -237,6 +240,7 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <div class="act"><button type="button" id="rpx" style="margin-left:auto">취소</button><button id="rpk" style="background:var(--act);color:var(--onact)">저장</button></div></form></dialog>
 <dialog id="mvd" aria-labelledby="mt"><form id="mf"><h3 id="mt"></h3><div id="ml"></div>
 <div class="act"><button type="button" id="mcan" style="margin-left:auto">취소</button><button id="mok" style="background:var(--act);color:var(--onact)">옮기기</button></div></form></dialog>
+<dialog id="ald" aria-labelledby="alh"><form id="alf"><h3 id="alh">일정 알림</h3><p class="sum"><span id="ald0"></span><br><b id="aln"></b></p><div class="tm"><label>일정 시간<input type="time" id="alt" required></label><label>언제 울릴까요<select id="alb"></select></label></div><p id="ale" role="alert" hidden>알림이 울릴 시간이 이미 지났어요. 시간을 다시 골라 주세요.</p><p class="sum" id="alw">닫아 둔 동안에는 꿈양 앱을 깐 휴대폰에서 울려요. 휴대폰에서 다이어리를 한 번 열어 주세요.</p><button type="button" id="alg">구글 캘린더에 넣기</button><div class="act"><button type="button" id="alx" style="color:var(--red)">알림 지우기</button><button type="button" id="alc" style="margin-left:auto">취소</button><button style="background:var(--act);color:var(--onact)">저장</button></div></form></dialog>
 <dialog id="pray" aria-labelledby="prt"><h3 id="prt">기도할 시간이에요</h3><p id="prp"></p>
 <a href="./pray/index.html#note"  id="prgo">꿈양 기도하기 열기</a><button id="prl">10분 뒤 다시 알리기</button><button id="prx">닫기</button></dialog>
 <div id="toast" role="status" hidden><span></span><button>되돌리기</button></div>
@@ -255,8 +259,8 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <input type="file" id="iof" accept=".json,.txt,application/json,text/plain" aria-label="기록 파일"><textarea id="iot" aria-label="기록 붙여 넣기" placeholder="여기에 붙여 넣기"></textarea><p id="ioe" role="alert" style="color:var(--red)" hidden></p>
 <div class="act"><button type="button" id="ioc" style="margin-left:auto">취소</button><button id="iok" style="background:var(--act);color:var(--onact)">가져오기</button></div></form></dialog>
 <script src="./config.js"></script>
-<script>window.KK_V=29980979;window.KK_PAGE="diary"</script>
-<script src="./app.c782ce4a04.js"></script>
+<script>window.KK_V=29980986;window.KK_PAGE="diary"</script>
+<script src="./app.6eaa91f105.js"></script>
 <script>
 {
 const KK=window.KK;
@@ -416,7 +420,7 @@ function tidy(){
   if(!db||!ready||!ntOk)return;const L=Object.fromEntries(todos()),t='d-'+key(now3());
   for(const id of Object.keys(D)){if(id[0]!=='d'||id<t)continue;const got=doc(id).rp||{},q=doc(id).q||{};
     for(const k in got){if(!/^n-/.test(k)||!got[k])continue;const x=L[k],h=Object.keys(q).find(h=>q[h]?.n===k),p=q[h];if(p&&(p.d||p.x||T(p.t)!==got[k]))continue;
-      if(!x||!x.ds.includes(id.slice(2)))put(id,{rp:{[k]:null},...(p?{q:{[h]:{t:'',d:false,x:false,h:null,m:null,n:null}}}:{})},1);
+      if(!x||!x.ds.includes(id.slice(2)))put(id,{rp:{[k]:null},...(p?{q:{[h]:{t:'',d:false,x:false,h:null,m:null,n:null,al:null,ab:null}}}:{})},1);
       else if(p&&x.t!==got[k])put(id,{rp:{[k]:x.t},q:{[h]:{t:x.t}}},1)}}
 }
 // 주간계획 맨 위에 그 주의 말씀 한 줄. 주일말씀이 먼저다
@@ -446,7 +450,7 @@ function seed(){
 }
 
 /* ---------- 계산 ---------- */
-const plans=(id,own)=>{const p=own?kept(id):slots(id),a=Array.from({length:21},(_,h)=>({t:T(p[h]?.t),d:!!p[h]?.d,x:!!p[h]?.x,m:p[h]?.m,h:p[h]?.h,n:p[h]?.n}));a.sc=sects(id);a.rd=names(id).map(x=>x[0]);a.rt=routine(id);return a};
+const plans=(id,own)=>{const p=own?kept(id):slots(id),a=Array.from({length:21},(_,h)=>({t:T(p[h]?.t),d:!!p[h]?.d,x:!!p[h]?.x,m:p[h]?.m,al:p[h]?.al??null,ab:p[h]?.ab||0,h:p[h]?.h,n:p[h]?.n}));a.sc=sects(id);a.rd=names(id).map(x=>x[0]);a.rt=routine(id);return a};
 const blocks=id=>Object.entries(doc(id).b||{}).filter(([,b])=>b).map(([i,b])=>({i,s:+b.s||0,e:+b.e||0,t:T(b.t)})).sort((a,b)=>a.s-b.s)
   .reduce((o,b)=>{const l=o[o.length-1];if(l&&l.t===b.t&&l.e===b.s){l.e=b.e;l.js.push(b.i)}else o.push({...b,js:[b.i]});return o},[]);   // 바로 이어지는 같은 일은 하나로 본다. js는 합친 기록들
 const near1=(id,n)=>'d-'+key(add(parse(id.slice(2)),n));
@@ -461,7 +465,7 @@ function calc(id){
 }
 
 /* ---------- 화면 ---------- */
-const line=(i,h,lab)=>`<div class="ln"><label class="ck"><input type="checkbox" id="c${i}-${h}" aria-label="${lab} 완료"></label><input type="text" id="p${i}-${h}" maxlength="80" autocomplete="off" enterkeyhint="next" placeholder="${lab}" aria-label="${lab}"></div>`;
+const line=(i,h,lab)=>`<div class="ln"><label class="ck"><input type="checkbox" id="c${i}-${h}" aria-label="${lab} 완료"></label><input type="text" id="p${i}-${h}" maxlength="80" autocomplete="off" enterkeyhint="next" placeholder="${lab}" aria-label="${lab}">${/\d/.test(i)?`<button type="button" class="bl" data-al="${i}-${h}" aria-label="알림 정하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21.5h4"/></svg></button>`:''}</div>`;
 function weekly(){
   const mid=add(week,3),y=mid.getFullYear(),m=mid.getMonth();let c='',d=sunday(new Date(y,m,1));
   for(;d<=new Date(y,m+1,0);d=add(d,7))c+=`<div${key(d)===key(week)?' class="this"':''}>`+[0,1,2,3,4,5,6].map(i=>{const e=add(d,i);return`<button data-go="${key(e)}" class="${e.getMonth()!==m?'o ':''}${key(e)===key(now3())?'t':''}" aria-label="${e.getMonth()+1}월 ${e.getDate()}일">${e.getDate()}</button>`}).join('')+'</div>';
@@ -533,7 +537,7 @@ const val=(e,v)=>{if(e&&e!==document.activeElement&&e.value!==v)e.value=v};
 const pen=document.createElement('canvas').getContext('2d');
 const wide=t=>{const c=getComputedStyle(t);pen.font=`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;return Math.ceil(pen.measureText(t.value).width)};
 function lines(i,get){
-  for(let h=0;$('p'+i+'-'+h);h++){const t=$('p'+i+'-'+h),c=$('c'+i+'-'+h),p=get[h]||{};val(t,p.t||'');c.disabled=!T(p.t);c.checked=!!(T(p.t)&&p.d);c.indeterminate=!!(T(p.t)&&p.x&&!p.d);t.parentNode.classList.toggle('done',c.checked);t.parentNode.classList.toggle('has',!!T(p.t));if(c.checked)t.parentNode.style.setProperty('--tw',wide(t)+'px')}
+  for(let h=0;$('p'+i+'-'+h);h++){const t=$('p'+i+'-'+h),c=$('c'+i+'-'+h),p=get[h]||{};val(t,p.t||'');c.disabled=!T(p.t);c.checked=!!(T(p.t)&&p.d);c.indeterminate=!!(T(p.t)&&p.x&&!p.d);t.parentNode.classList.toggle('done',c.checked);t.parentNode.classList.toggle('has',!!T(p.t));if(t.nextElementSibling){const on=!!T(p.t)&&p.al!=null;t.parentNode.classList.toggle('al',on);t.nextElementSibling.setAttribute('aria-label',on?hm12(p.al)+' 알림 고치기':'알림 정하기')}if(c.checked)t.parentNode.style.setProperty('--tw',wide(t)+'px')}
 }
 function paint(){
   if(pan<0){if($('memo'))paintPlan();return}
@@ -560,7 +564,7 @@ function paint(){
     $('rk'+i).hidden=!R;$('rc'+i).checked=!!R&&isOn(R);$('yr'+i).hidden=!Y;if(Y){$('yc'+i).checked=isOn(Y);const y=$('ya'+i);y.innerHTML='<i>1독</i>'+esc(Y.t);y.href=BIBLE+Y.go}const ra=$('ra'+i);ra.classList.toggle('x',!R);
     if(Y)ra.innerHTML='<i>꿈양</i>'+esc(no(R)+R.t);else ra.textContent=R?no(R)+R.t:LK.start||LK.year?'이날은 읽을 분량이 없어요':'주간계획에서 성경읽기 시작일을 정하세요';
     if(R)ra.href=BIBLE+(R.y?R.go:'#day-'+R.a+'-1');else ra.removeAttribute('href');
-    const ask=!al&&pr.some(q=>q.at>Date.now());$('pb'+i).hidden=!ask;$('pg'+i).hidden=ask;$('pg'+i).textContent='기도하기';
+    const ask=!al&&!KK.native&&pr.some(q=>q.at>Date.now());$('pb'+i).hidden=!ask;$('pg'+i).hidden=ask;$('pg'+i).textContent='기도하기';
     const left=id<='d-'+t?undone(id).length:0;$('tm'+i).hidden=!left;$('tm'+i).textContent=id==='d-'+t?'내일로 ›':'옮기기 ›';
     lines(i,slots(id));P.sc.forEach((c,j)=>{const t=esc(c.n)+`<span>(${han(c.s)}~${han(c.e)})</span>`,e=$('sh'+i+'-'+j);if(e.innerHTML!==t)e.innerHTML=t});val($('see'+i),x.see||'');
     $('r'+i).textContent=c.r===null?'':c.r+'%';$('s'+i).textContent=c.all?`플랜대로 ${c.fit}%`:'';
@@ -601,7 +605,7 @@ $('book').addEventListener('input',e=>{
   if(x.id==='bpc')return KK.setBible({pace:+x.value});
   if(x.id==='bst')return KK.setBible({start:x.value});
   if(a?.k==='p'&&!T(x.value))was='';                    // 다 지우고 새로 적으면 다른 플랜이니 남긴 기록의 이름은 그대로 둔다
-  if(a){const v={[a.h]:a.k==='c'?next3((a.f==='q'?slots(a.id):doc(a.id).g||{})[a.h]):{t:x.value,...(T(x.value)?{}:{t:'',d:false,x:false}),...(a.f==='q'?{h:null,m:null,...(T(x.value)?{}:{n:null})}:{})}};a.f==='q'?putPlan(a.id,v,{},a.k==='c'):put(a.id,{g:v},a.k==='c')}
+  if(a){const v={[a.h]:a.k==='c'?next3((a.f==='q'?slots(a.id):doc(a.id).g||{})[a.h]):{t:x.value,...(T(x.value)?{}:{t:'',d:false,x:false}),...(a.f==='q'?{h:null,m:null,...(T(x.value)?{}:{n:null,al:null,ab:null})}:{})}};a.f==='q'?putPlan(a.id,v,{},a.k==='c'):put(a.id,{g:v},a.k==='c')}
   else if(x.id==='memo')put(pan===-2?yid():pan===-1?mid():wid(),{memo:x.value});
   else if(x.id==='note')put(mid(),{n:{[sel.slice(8)]:x.value}});
   else if(/^ym/.test(x.id))put(yid(),{m:{[x.id.slice(2)]:x.value}});
@@ -675,12 +679,12 @@ function move(a,to){
   const L=a.f==='q'?slots(a.id):doc(a.id).g||{},ev=a.f==='q'&&doc(a.id).ev||{},st=to>a.h?-1:1,from={[to]:a.h,[a.h]:null};
   for(let k=to;k!==a.h&&T(L[k]?.t);k+=st)from[k+st]=k;
   const v={},w={};
-  for(const k in from){const p=from[k]===null?{}:L[from[k]]||{};v[k]={t:p.t||'',d:!!p.d,x:!!p.x,...(a.f==='q'?{h:p.h??null,m:p.m??null,n:p.n??null}:{})};const e=from[k]===null?null:ev[from[k]]||null;if(e||ev[k])w[k]=e}
+  for(const k in from){const p=from[k]===null?{}:L[from[k]]||{};v[k]={t:p.t||'',d:!!p.d,x:!!p.x,...(a.f==='q'?{h:p.h??null,m:p.m??null,n:p.n??null,al:p.al??null,ab:p.ab??null}:{})};const e=from[k]===null?null:ev[from[k]]||null;if(e||ev[k])w[k]=e}
   if(a.f!=='q')return put(a.id,{g:v},1);
   putPlan(a.id,v,Object.keys(w).length?{ev:w}:{},1);
 }
 let mv=null;
-const mvAt=e=>{const l=e.target.closest?.('.ln.has');return l&&!e.target.closest('.ck')&&e.target.type!=='text'?l:null};
+const mvAt=e=>{const l=e.target.closest?.('.ln.has');return l&&!e.target.closest('.ck,.bl')&&e.target.type!=='text'?l:null};
 function lift(){
   if(!mv)return;clearTimeout(mv.t);mv.on=true;sw=null;mv.l.classList.add('lift');document.activeElement.blur?.();
   try{navigator.vibrate?.(20)}catch{}
@@ -740,7 +744,7 @@ $('mf').onsubmit=async e=>{
       const j=Math.floor(k/7);let h=-1;
       for(let n=0;n<21&&h<0;n++){const c=(j*7+n)%21;if(!N[c].t)h=c}
       if(h<0){full++;continue}
-      dst[h]={t:p.t,d:false,x:false,h:p.h??null,m:null,n:p.n??null};gone[h]={t:'',d:false,x:false,h:null,m:null,n:null};N[h]={...N[h],t:p.t,d:false,x:false};
+      dst[h]={t:p.t,d:false,x:false,h:p.h??null,m:null,n:p.n??null,al:p.al??null,ab:p.ab||null};gone[h]={t:'',d:false,x:false,h:null,m:null,n:null,al:null,ab:null};N[h]={...N[h],t:p.t,d:false,x:false};
     }
     src[k]={x:true,d:false,m:to.slice(2)};was[k]={x:p.x,d:false,m:p.m??null};
   }
@@ -769,17 +773,49 @@ function prayers(id){
     return m===null?[]:[{h,t:p.t,d:p.d||p.x,at:+new Date(d.getFullYear(),d.getMonth(),d.getDate(),3,m)}];
   });
 }
+// 시각은 새벽 3시부터 센 분
+const hm12=v=>{const m=(v+180)%1440,h=Math.floor(m/60);return(h<12?'오전 ':'오후 ')+(h%12||12)+':'+String(m%60).padStart(2,'0')};
+const when=(id,v)=>{const d=parse(id.slice(2));return+new Date(d.getFullYear(),d.getMonth(),d.getDate(),3,v)};
+const marks=id=>plans(id).flatMap((p,h)=>p.t&&p.al!=null?[{h,t:p.t,d:p.d||p.x,st:when(id,p.al),at:when(id,p.al)-p.ab*6e4,w:hm12(p.al),ab:p.ab,e:true}]:[]);
+const BEF=[[0,'그 시간에'],[10,'10분 전에'],[30,'30분 전에'],[60,'1시간 전에'],[1440,'하루 전에']];
+const said=q=>(q.ab===1440?'내일 ':'')+q.w+' 일정이에요';
+let ae=null;
+function askBell(i,h){
+  const id=did(i),p=plans(id)[h];if(!p.t)return;
+  const c=sects(id)[Math.floor(h/7)],v=p.al??clock(p.t,c)??(p.h!=null?p.h*60:c.a*10),z=(v+180)%1440;
+  ae={id,h};$('aln').textContent=p.t;$('alt').value=String(Math.floor(z/60)).padStart(2,'0')+':'+String(z%60).padStart(2,'0');
+  $('alb').innerHTML=BEF.map(b=>`<option value="${b[0]}"${b[0]===p.ab?' selected':''}>${b[1]}</option>`).join('');
+  $('ald0').textContent=dname(id);$('alx').hidden=p.al==null;$('ale').hidden=true;$('alw').hidden=$('alg').hidden=KK.native;
+  document.activeElement.blur?.();$('ald').showModal();
+}
+const bellAt=()=>{const[h,m]=$('alt').value.split(':').map(Number);return(h*60+m-180+1440)%1440};
+$('book').addEventListener('pointerdown',e=>{if(e.target.closest('.bl'))e.preventDefault()});
+$('book').addEventListener('mousedown',e=>{if(e.target.closest('.bl'))e.preventDefault()});
+$('book').addEventListener('click',e=>{const b=e.target.closest('.bl');if(b){const[i,h]=b.dataset.al.split('-');askBell(+i,+h)}});
+$('alc').onclick=()=>$('ald').close();
+$('alx').onclick=()=>{$('ald').close();putPlan(ae.id,{[ae.h]:{al:null,ab:null}},{},1);toast('알림을 지웠어요')};
+$('alg').onclick=()=>{
+  if(!$('alt').value)return;const a=when(ae.id,bellAt()),f=t=>iso(t).replace(/[-:]/g,'');
+  open('https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:$('aln').textContent,dates:f(a)+'/'+f(a+36e5),ctz:Intl.DateTimeFormat().resolvedOptions().timeZone}),'_blank','noopener');
+};
+$('alf').onsubmit=async e=>{
+  e.preventDefault();const v=bellAt(),b=+$('alb').value,{id,h}=ae;
+  if(when(id,v)-b*6e4<=Date.now()){$('ale').hidden=false;return}
+  $('ald').close();putPlan(id,{[h]:{al:v,ab:b}},{},1);
+  const ok=!KK.native||await KK.alarm.allow().catch(()=>false);
+  toast(ok?`${dname(id)} ${hm12(v)}${b?', '+BEF.find(x=>x[0]===b)[1]:'에'} 알려 드려요`:'휴대폰 설정에서 꿈양 앱의 알림을 허용해 주세요');
+};
 const iso=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return key(d)+'T'+z(d.getHours())+':'+z(d.getMinutes())+':00'};
 // 불러온 날 가운데 오늘부터 2주 동안의 기도 시간을 휴대폰 알림에 맞춘다
 let rt=0;
-const ringSync=()=>{if(!KK.alarm.on())return;clearTimeout(rt);rt=setTimeout(()=>{
+const ringSync=()=>{if(!KK.native)return;clearTimeout(rt);rt=setTimeout(()=>{
   if(!ready)return;const o={};
-  for(let n=0;n<14;n++){const d=key(add(now3(),n)),id='d-'+d;if(subs.includes(wOf(id)))o[d]=prayers(id).filter(q=>!q.d&&q.at>Date.now()).map(q=>({at:q.at,t:q.t}))}
+  for(const w of subs)if(/^\d{4}-\d\d-\d\d$/.test(w))for(let n=0;n<7;n++){const d=key(add(parse(w),n)),id='d-'+d;if(d<key(now3()))continue;const M=marks(id);o[d]=[...M.map(q=>({at:q.at,t:q.t,e:said(q),d:q.d})),...(KK.alarm.on()&&d<key(add(now3(),14))?prayers(id).filter(q=>!M.some(m=>m.h===q.h)).map(q=>({at:q.at,t:q.t,d:q.d})):[])].filter(q=>!q.d&&q.at>Date.now()).map(({d,...q})=>q)}
   KK.alarm.set(o);
 },800)};
 async function setAlarm(on){
   const ok=await KK.alarm.ask(on).catch(()=>false);
-  toast(!on?'기도 알림을 껐어요':ok?'플랜에 적은 기도 시간에 휴대폰 알림이 울려요':'휴대폰 설정에서 꿈양 앱의 알림을 허용한 뒤 다시 켜 주세요');paint();
+  toast(!on?'기도 알림을 껐어요':ok?'플랜에 적은 기도 시간에 휴대폰 알림이 울려요':'휴대폰 설정에서 꿈양 앱의 알림을 허용한 뒤 다시 켜 주세요');paint();ringSync();
 }
 // PC에서는 구글 캘린더의 일정 만들기 화면을 채워서 연다. 매일 하는 일로 정한 기도는 되풀이하는 일정으로 채운다
 function toCal(id){
@@ -889,12 +925,12 @@ function chime(){try{navigator.vibrate?.([300,150,300])}catch{}
   try{[523,659,784].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.45;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.5)})}catch{}}
 function bell(){
   if($('pray').open||drag||mv)return;
-  const n=Date.now(),id='d-'+key(now3());
-  for(const q of prayers(id)){
-    const k=id+q.h+q.t,at=rung[k]||q.at;
+  const n=Date.now(),id='d-'+key(now3()),M=marks(id);
+  for(const q of[...M,...marks('d-'+key(add(now3(),1))),...prayers(id).filter(q=>!M.some(m=>m.h===q.h))]){
+    const k=id+q.h+q.t+(q.e?q.st:''),at=rung[k]||q.at;
     if(q.d||n<at||n>at+6e5)continue;
-    due=k;rung[k]=Infinity;$('prp').textContent=q.t+'. 하던 일을 잠시 멈추고 기도해요.';
-    $('pray').showModal();if(!KK.alarm.on())chime();return;
+    due=k;rung[k]=Infinity;$('prt').textContent=q.e?said(q):'기도할 시간이에요';$('prgo').hidden=!!q.e;$('prp').textContent=q.e?q.t:q.t+'. 하던 일을 잠시 멈추고 기도해요.';
+    $('pray').showModal();if(q.e?!KK.native:!KK.alarm.on())chime();return;
   }
 }
 $('prl').onclick=()=>{rung[due]=Date.now()+6e5;$('pray').close()};

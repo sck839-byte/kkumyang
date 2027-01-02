@@ -53,7 +53,7 @@ h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cols>em{font-style:normal;border-bottom:1px solid var(--line)}.cols>em button{display:block;width:100%;font-size:12px;line-height:26px;color:var(--soft);white-space:nowrap}.cols>em{display:flex}.cols>em .tm{position:relative;width:auto;flex:none;padding:0 9px;color:var(--act);font-weight:600}.cols>em .tm::after{content:"";position:absolute;inset:-8px 0 -10px}.cols>em b{font-weight:600;color:var(--ink);margin-left:4px}
 .ln{position:relative;height:var(--r);display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .ln input[type=text]{flex:1;border:0;background:none;height:100%;padding:0 4px 0 0;font-size:var(--fs);border-radius:0}
-.two .day .rd{flex-wrap:wrap;align-content:flex-start;height:57px}.two .day .rd>*{height:28px!important}.two .day .rd .rl{line-height:28px}.yr{display:flex;flex:0 0 100%;min-width:0}.yr[hidden]{display:none}.rd .rl i{display:inline-block;width:30px;font-style:normal;font-size:11px;color:var(--soft)}
+.yr{display:flex;flex:none;height:100%}.yr[hidden]{display:none}.yr .ck{width:25px}.rd.both .rl{flex:0 1 auto}.rd.both .yr .rl{flex:none}.rd.both .pr{padding:0 4px}.both .yr~.pr:not(.nt){margin-left:auto}
 .bl{display:none;flex:none;place-items:center;width:24px;height:100%;color:var(--soft)}.bl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ln.al .bl,.ln input[type=text]:focus:not(:placeholder-shown)~.bl{display:grid}.ln.al .bl{color:var(--act)}.ln.al .bl svg{fill:currentColor}
 #ald input[type=time]{width:100%;height:46px;font-size:16px;border:1px solid var(--bar);border-radius:8px;background:var(--paper);padding:0 10px;margin-top:4px}#aln{overflow-wrap:anywhere}#alg{color:var(--act);min-height:44px}#ale{color:var(--red)}
 .ck{width:36px;height:100%;flex:none;display:grid;place-items:center;cursor:pointer}
@@ -259,7 +259,7 @@ nav .wk3{border:0;font-size:14px;color:var(--ink);min-height:44px}
 <input type="file" id="iof" accept=".json,.txt,application/json,text/plain" aria-label="기록 파일"><textarea id="iot" aria-label="기록 붙여 넣기" placeholder="여기에 붙여 넣기"></textarea><p id="ioe" role="alert" style="color:var(--red)" hidden></p>
 <div class="act"><button type="button" id="ioc" style="margin-left:auto">취소</button><button id="iok" style="background:var(--act);color:var(--onact)">가져오기</button></div></form></dialog>
 <script src="./config.js"></script>
-<script>window.KK_V=29980986;window.KK_PAGE="diary"</script>
+<script>window.KK_V=29981010;window.KK_PAGE="diary"</script>
 <script src="./app.6eaa91f105.js"></script>
 <script>
 {
@@ -508,7 +508,7 @@ function paintPlan(){
 function daily(i){
   const d=add(week,i);
   return`<section class="day d${i}"><h2 id="t${i}">${EN[i]} <span>· ${d.getMonth()+1} / ${d.getDate()}</span><span id="n${i}"></span></h2>
-<div class="rd"><label class="ck" id="rk${i}"><input type="checkbox" id="rc${i}" aria-label="성경읽기 완료"></label><a class="rl" id="ra${i}" ></a><a class="pr" id="pg${i}" href="./pray/index.html#note" ></a><button class="pr" id="pb${i}" hidden>${KK.native?'기도 알림 켜기':'캘린더에 넣기'}</button><a class="pr nt" href="./note/index.html">묵상노트</a><div class="yr" id="yr${i}" hidden><label class="ck" id="yk${i}"><input type="checkbox" id="yc${i}" aria-label="1년 1독 완료"></label><a class="rl" id="ya${i}"></a></div></div>
+<div class="rd"><label class="ck" id="rk${i}"><input type="checkbox" id="rc${i}" aria-label="성경읽기 완료"></label><a class="rl" id="ra${i}" ></a><div class="yr" id="yr${i}" hidden><label class="ck" id="yk${i}"><input type="checkbox" id="yc${i}" aria-label="1년 1독 완료"></label><a class="rl" id="ya${i}"></a></div><a class="pr" id="pg${i}" href="./pray/index.html#note" ></a><button class="pr" id="pb${i}" hidden>${KK.native?'기도 알림 켜기':'캘린더에 넣기'}</button><a class="pr nt" href="./note/index.html">묵상노트</a></div>
 <div class="cols"><em><button data-sum="${i}">PLAN<b id="r${i}"></b></button><button class="tm" id="tm${i}" hidden></button></em><em></em><em><button data-sum="${i}">DO<b id="s${i}"></b></button></em>
 <div class="pl">${[0,1,2].map(j=>`<div class="sc w${j}"><p id="sh${i}-${j}" role="button" tabindex="0"></p>${Array.from({length:7},(_,h)=>line(i,j*7+h,SEC[j].n+' 플랜 '+(h+1))).join('')}</div>`).join('')}</div>
 <div class="hrs">${Array.from({length:24},(_,h)=>`<button id="h${i}-${h}" class="${h12(h)===12?'noon':''}" aria-label="${tlab(h*6)} 실제로 한 일 적기">${h12(h)}${h===0||h===21?'<small>am</small>':h===9?'<small>pm</small>':''}</button>`).join('')}</div>
@@ -551,7 +551,7 @@ function paint(){
     const g=Object.values(w.g||{}).filter(x=>T(x?.t));
     $('ws').textContent=(n?`일일 플랜 ${n}개 중 ${d}개 완료. `:'')+(g.length?`주간계획 ${g.length}개 중 ${g.filter(x=>x.d).length}개 완료. `:'')+(all?`기록한 시간의 ${Math.round(on/all*100)}%를 플랜대로.`:'')||'이번 주에 이룰 일을 아래 줄에 적으세요.';
   }
-  const t=key(now3()),ch=now3().getHours();$('book').classList.toggle('two',[0,1,2,3,4,5,6].some(i=>(!one()||i===pan-1)&&readings(did(i)).length>1));
+  const t=key(now3()),ch=now3().getHours();
   if(one()){
     const d=add(week,pan-1),nt=note(d),h=`${d.getMonth()+1} / ${d.getDate()} ${W[d.getDay()]}${nt?` <small>· ${esc(nt)}</small>`:''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>`;
     if($('day')._h!==h){$('day')._h=h;$('day').innerHTML=h}$('day').className='s'+d.getDay();
@@ -561,9 +561,10 @@ function paint(){
     const id=did(i),x=doc(id),P=plans(id),c=calc(id);
     const nt=note(add(week,i));$('n'+i).textContent=nt?' · '+nt:'';
     const RR=readings(id),R=RR[0],Y=RR[1],pr=prayers(id),al=KK.alarm.on();
-    $('rk'+i).hidden=!R;$('rc'+i).checked=!!R&&isOn(R);$('yr'+i).hidden=!Y;if(Y){$('yc'+i).checked=isOn(Y);const y=$('ya'+i);y.innerHTML='<i>1독</i>'+esc(Y.t);y.href=BIBLE+Y.go}const ra=$('ra'+i);ra.classList.toggle('x',!R);
-    if(Y)ra.innerHTML='<i>꿈양</i>'+esc(no(R)+R.t);else ra.textContent=R?no(R)+R.t:LK.start||LK.year?'이날은 읽을 분량이 없어요':'주간계획에서 성경읽기 시작일을 정하세요';
+    $('rk'+i).hidden=!R;$('rc'+i).checked=!!R&&isOn(R);$('yr'+i).hidden=!Y;if(Y){$('yc'+i).checked=isOn(Y);const y=$('ya'+i);y.textContent=Y.t;y.href=BIBLE+Y.go}const ra=$('ra'+i);ra.classList.toggle('x',!R);
+    ra.parentNode.classList.toggle('both',!!Y);ra.textContent=R?R.t:LK.start||LK.year?'이날은 읽을 분량이 없어요':'주간계획에서 성경읽기 시작일을 정하세요';
     if(R)ra.href=BIBLE+(R.y?R.go:'#day-'+R.a+'-1');else ra.removeAttribute('href');
+    const fk=ra.textContent+'|'+(Y?Y.t:'')+ra.parentNode.clientWidth;if(ra._f!==fk&&ra.clientWidth){ra._f=fk;ra.style.fontSize='';for(let f=parseFloat(getComputedStyle(ra).fontSize)-.5;f>=10&&ra.scrollWidth>ra.clientWidth;f-=.5)ra.style.fontSize=f+'px'}
     const ask=!al&&!KK.native&&pr.some(q=>q.at>Date.now());$('pb'+i).hidden=!ask;$('pg'+i).hidden=ask;$('pg'+i).textContent='기도하기';
     const left=id<='d-'+t?undone(id).length:0;$('tm'+i).hidden=!left;$('tm'+i).textContent=id==='d-'+t?'내일로 ›':'옮기기 ›';
     lines(i,slots(id));P.sc.forEach((c,j)=>{const t=esc(c.n)+`<span>(${han(c.s)}~${han(c.e)})</span>`,e=$('sh'+i+'-'+j);if(e.innerHTML!==t)e.innerHTML=t});val($('see'+i),x.see||'');

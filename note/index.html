@@ -182,7 +182,7 @@ h2{margin:26px 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em}h2 sma
  <div id="isc"><div id="ish"><canvas id="icv"></canvas><canvas id="itv"></canvas></div></div>
 </div>
 <script src="../config.js"></script>
-<script>window.KK_V=29976489;window.KK_PAGE="note"</script>
+<script>window.KK_V=29980979;window.KK_PAGE="note"</script>
 <script src="../app.c782ce4a04.js"></script>
 <script>
 {
@@ -337,8 +337,8 @@ $('ks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.te
 function chips(){
   // 읽기표에서 정한 그날의 분량
   const k=$('fd').value||today(),L=[];if(cur.n.k==='s')return void($('chips').hidden=true);
-  if(LK?.year){const i=Math.round((day(k)-new Date(2027,0,1))/864e5);if(Y27[i])L.push(Y27[i])}
-  else if(LK?.start){const a=Math.round((day(k)-day(LK.start))/864e5)*LK.pace;if(a>=0)for(let i=a;i<a+LK.pace;i++)if(PLAN[i])L.push(...PLAN[i])}
+  if(LK?.year||LK?.ydone.size){const i=Math.round((day(k)-new Date(2027,0,1))/864e5);if(Y27[i])L.push(Y27[i])}
+  if(LK?.start){const a=Math.round((day(k)-day(LK.start))/864e5)*LK.pace;if(a>=0)for(let i=a;i<a+LK.pace;i++)if(PLAN[i])L.push(...PLAN[i])}
   $('chips').hidden=!L.length||!!cur.n.ps;$('chips').innerHTML='<p>이날 읽을 말씀</p>'+L.map(x=>`<button class="bt" type="button" data-ps="${x.s.map(s=>s.join('.')).join('_')}">${esc(x.l)}</button>`).join('');
 }
 async function passage(){
